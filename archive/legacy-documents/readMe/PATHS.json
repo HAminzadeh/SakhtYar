@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "baseline": "129e62912f968bb0a24cc8be39d03423a8529220",
+  "historical_manifest": "MANIFEST.json",
+  "files": [
+    {
+      "old_path": "readMe/README-IDENTITY-ACCESS-CONTROL.md",
+      "path": "archive/legacy-documents/readMe/README-IDENTITY-ACCESS-CONTROL.md",
+      "sha256": "731bf145f319a41e16ff5a08a712716e7f7623f62216b4e58bff6c6a4b2d2773"
+    },
+    {
+      "old_path": "readMe/README-LOCAL-AI-OLLAMA.md",
+      "path": "archive/legacy-documents/readMe/README-LOCAL-AI-OLLAMA.md",
+      "sha256": "6de3ff737f1e599663c455b866a10b9be3a65140757d43a594cec22d3ebd2c81"
+    },
+    {
+      "old_path": "readMe/README-PHASE1-UI.txt",
+      "path": "archive/legacy-documents/readMe/README-PHASE1-UI.txt",
+      "sha256": "48202e2efc4fcc733005b1c73316fa4e6966eff89bf101a5002bee7bc61edf99"
+    },
+    {
+      "old_path": "readMe/README-PHASE1.txt",
+      "path": "archive/legacy-documents/readMe/README-PHASE1.txt",
+      "sha256": "c03b20bb497ec195f7f387836bd09fbfa2d9465e28086ce858504350dedf83a4"
+    },
+    {
+      "old_path": "readMe/README-PHASE2-GEOCODING-PATCH.md",
+      "path": "archive/legacy-documents/readMe/README-PHASE2-GEOCODING-PATCH.md",
+      "sha256": "08942f056b745f7beba27c1f83bb57ebf3c5f68fa3d677cbf0657418ca0405ca"
+    },
+    {
+      "old_path": "readMe/README-PHASE2-GEOCODING-URI-FIX.md",
+      "path": "archive/legacy-documents/readMe/README-PHASE2-GEOCODING-URI-FIX.md",
+      "sha256": "6894d0dea99adb1a1757555d32b6d1c5256c388bec4c9a5ae3bc9d5e3019a38c"
+    },
+    {
+      "old_path": "readMe/README-PHASE2-MODULAR-BACKEND.md",
+      "path": "archive/legacy-documents/readMe/README-PHASE2-MODULAR-BACKEND.md",
+      "sha256": "f013de970e052cb8c5500962a4d2dcd081b2c2a2d3a4c793c1e8c967a60ee81f"
+    },
+    {
+      "old_path": "readMe/README-PHASE2-UI.md",
+      "path": "archive/legacy-documents/readMe/README-PHASE2-UI.md",
+      "sha256": "6387b0c28b3be759bcd76b3fd4671ac78e0c6c6f3d0ce636bb42bd77a1b7f77d"
+    },
+    {
+      "old_path": "readMe/README-PHASE3-REPOSITORY-FIX.md",
+      "path": "archive/legacy-documents/readMe/README-PHASE3-REPOSITORY-FIX.md",
+      "sha256": "4e38a8e5cba8c3902e2c8709d6f3ae4e182f09da2ed6706c6f1225792bb8e575"
+    },
+    {
+      "old_path": "readMe/README-PHASE3.md",
+      "path": "archive/legacy-documents/readMe/README-PHASE3.md",
+      "sha256": "18acd51c5730ad4a5f6a694db842fe2483e23dd7276aa8c792885e10334feb15"
+    },
+    {
+      "old_path": "readMe/README-PROPERTY-FLEXIBLE-JSONB.md",
+      "path": "archive/legacy-documents/readMe/README-PROPERTY-FLEXIBLE-JSONB.md",
+      "sha256": "df68d18e4aff045cf4ba59ace4dedb0cb6c07b891c5bc2f9fbf04da7f48201ee"
+    },
+    {
+      "old_path": "readMe/README-UI-MOBILE-FIRST.md",
+      "path": "archive/legacy-documents/readMe/README-UI-MOBILE-FIRST.md",
+      "sha256": "660a6a414dd22a73242c9d824f28148219b3dbe4e785c4fe8645e8d5a16a01d7"
+    },
+    {
+      "old_path": "readMe/README.md",
+      "path": "archive/legacy-documents/readMe/README.md",
+      "sha256": "f3d8970e742a6c322617c6b6a929cd2149b1b87b138df9fddeb4cf75a97219a1"
+    }
+  ]
+}
