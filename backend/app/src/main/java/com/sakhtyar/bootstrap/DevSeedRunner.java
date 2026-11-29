@@ -13,7 +13,7 @@ import org.springframework.jdbc.datasource.init.ResourceDatabasePopulator;
 import org.springframework.stereotype.Component;
 
 @Component
-@Profile("!development & !production")
+@Profile("!local & !development & !production")
 @Order(100)
 @ConditionalOnProperty(
         prefix = "app.dev-seed",

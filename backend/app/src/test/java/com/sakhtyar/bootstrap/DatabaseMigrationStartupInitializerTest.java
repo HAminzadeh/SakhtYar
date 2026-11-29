@@ -50,6 +50,12 @@ class DatabaseMigrationStartupInitializerTest {
                 () -> DatabaseMigrationStartupInitializer.validate(wrongDb));
     }
 
+    @Test void JDBCOverridesAreRejected() {
+        MockEnvironment env = local();
+        env.setProperty("spring.datasource.url", "jdbc:postgresql://localhost:5432/sakhtyar?user=other");
+        assertThrows(IllegalStateException.class, () -> DatabaseMigrationStartupInitializer.validate(env));
+    }
+
     @Test void flywayMustRemainDisabled() {
         MockEnvironment env = local();
         env.setProperty("spring.flyway.enabled", "true");

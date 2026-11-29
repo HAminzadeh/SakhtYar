@@ -30,9 +30,16 @@ class Phase09ProfileSafetyInitializerTest {
         env.setProperty("spring.flyway.enabled","false");
         assertDoesNotThrow(()->Phase09ProfileSafetyInitializer.validate(env));
     }
-    @Test void legacyLocalRemainsUnchanged() {
+    @Test void localLegacyDemoIsBlockedBeforeInfrastructure() {
         var local=new MockEnvironment();local.setActiveProfiles("local");
         local.setProperty("app.dev-seed.enabled","true");
+        assertThrows(IllegalStateException.class,()->Phase09ProfileSafetyInitializer.validate(local));
+        local.setProperty("app.dev-seed.enabled","false");
         assertDoesNotThrow(()->Phase09ProfileSafetyInitializer.validate(local));
+    }
+    @Test void defaultLocalLegacyDemoIsBlocked() {
+        var local=new MockEnvironment();local.setDefaultProfiles("local");
+        local.setProperty("app.dev-seed.enabled","true");
+        assertThrows(IllegalStateException.class,()->Phase09ProfileSafetyInitializer.validate(local));
     }
 }

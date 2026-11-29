@@ -327,7 +327,11 @@ class Operator:
         import role_lifecycle as r
         require(self.role==r.ROLE,'Use dedicated sakhtyar_runtime and reviewed role policy')
         policy=r.read_policy(self.root); objects=r.catalog(self.c,self.owner)
-        require(policy.get('pending_versions')==[x['version'] for x in self.pending],'Reviewed policy pending versions differ')
+        versions = [x['version'] for x in self.pending]
+        if self.a.mode == 'Startup' and policy.get('pending_versions') != versions:
+            import startup_policy_draft as draft
+            draft.generate(self, policy, objects, migration_module=sys.modules[__name__], role_module=r)
+        require(policy.get('pending_versions')==versions,'Reviewed policy pending versions differ')
         r.validate(policy,objects,self.requirements([x['version'] for x in self.pending]),allow_future=True)
         r.verify(self.c,self.owner,objects,policy); self.role_policy_digest=r.digest(policy)
         self.gate('reviewed_role_policy','PASS')

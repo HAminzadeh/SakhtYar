@@ -15,7 +15,6 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.Locale;
 
 public final class LocalInfrastructureInitializer
         implements ApplicationContextInitializer<ConfigurableApplicationContext> {
@@ -48,20 +47,23 @@ public final class LocalInfrastructureInitializer
 
         checkDocker(docker);
         checkImages(docker, cache, composePath);
-        logCurrentServices(docker, composePath);
-        startOrRepairServices(docker, composePath);
-        validateServices(docker, composePath);
+        long serviceStart = System.nanoTime();
+        List<String> services = composeServices(docker, composePath);
+        LocalInfrastructureLog.step("[3/6] Resolved Compose service inventory; checking convergence...");
+        startOrRepairServices(docker, composePath, services);
+        validateServices(docker, composePath, services);
+        LocalInfrastructureLog.info("Compose convergence and validation ms: " + (System.nanoTime() - serviceStart) / 1_000_000L);
         verifyEndpoints(docker, composePath);
 
         LocalInfrastructureLog.ok("============================================================");
         LocalInfrastructureLog.ok("Core local infrastructure is READY; observability may be degraded.");
-        LocalInfrastructureLog.ok("UI (start from IntelliJ npm dev): http://localhost:5173");
-        LocalInfrastructureLog.ok("Backend will start next on: http://localhost:8080");
+        LocalInfrastructureLog.ok("UI (start from IntelliJ npm dev): " + LocalStartupReporter.safeAddress(environment.getProperty("app.local-startup.frontend-url", "http://localhost:5175")));
+        LocalInfrastructureLog.ok("Backend configured port: " + environment.getProperty("server.port", "8080"));
         LocalInfrastructureLog.ok("============================================================");
     }
 
     private void checkDocker(DockerCommandRunner docker) {
-        LocalInfrastructureLog.step("[1/7] Checking Docker Desktop...");
+        LocalInfrastructureLog.step("[1/6] Checking Docker Desktop...");
 
         DockerCommandRunner.Result result = docker.docker(
                 SHORT,
@@ -83,7 +85,7 @@ public final class LocalInfrastructureInitializer
             Path composePath
     ) {
         LocalInfrastructureLog.step(
-                "[2/7] Comparing required images with cached known-good images..."
+                "[2/6] Comparing required images with cached known-good images..."
         );
 
         DockerCommandRunner.Result result = docker.docker(
@@ -108,37 +110,14 @@ public final class LocalInfrastructureInitializer
         }
     }
 
-    private void logCurrentServices(
-            DockerCommandRunner docker,
-            Path composePath
-    ) {
-        LocalInfrastructureLog.step("[3/7] Checking current SakhtYar containers...");
-
-        for (String service : composeServices(docker, composePath)) {
-            String id = composeContainerId(docker, composePath, service);
-
-            if (id.isBlank()) {
-                LocalInfrastructureLog.warn(
-                        service + ": container missing; it will be created."
-                );
-                continue;
-            }
-
-            LocalInfrastructureLog.info(
-                    service + ": " + containerState(docker, id)
-            );
-        }
-    }
-
     private void startOrRepairServices(
             DockerCommandRunner docker,
-            Path composePath
+            Path composePath, List<String> allServices
     ) {
         LocalInfrastructureLog.step(
-                "[4/7] Starting mandatory services first; optional observability is best-effort..."
+                "[4/6] Starting mandatory services first; optional observability is best-effort..."
         );
 
-        List<String> allServices = composeServices(docker, composePath);
         List<String> required = allServices.stream()
                 .filter(LocalInfrastructurePolicy::isRequired)
                 .toList();
@@ -192,12 +171,12 @@ public final class LocalInfrastructureInitializer
 
     private void validateServices(
             DockerCommandRunner docker,
-            Path composePath
+            Path composePath, List<String> services
     ) {
-        LocalInfrastructureLog.step("[5/7] Validating mandatory and optional service states...");
+        LocalInfrastructureLog.step("[5/6] Validating mandatory and optional service states...");
         boolean failedRequired = false;
 
-        for (String service : composeServices(docker, composePath)) {
+        for (String service : services) {
             String id = composeContainerId(docker, composePath, service);
             if (id.isBlank()) {
                 if (LocalInfrastructurePolicy.isRequired(service)) {
@@ -308,45 +287,6 @@ public final class LocalInfrastructureInitializer
         return result.firstLine();
     }
 
-    private static String resolveUiUrl(
-            DockerCommandRunner docker,
-            Path composePath
-    ) {
-        List<String> services = composeServices(docker, composePath);
-        String frontend = services.stream()
-                .filter(service -> service.toLowerCase(Locale.ROOT).contains("frontend"))
-                .findFirst()
-                .orElse(null);
-
-        if (frontend == null) {
-            return "http://localhost:5173";
-        }
-
-        DockerCommandRunner.Result result = docker.docker(
-                SHORT,
-                "compose",
-                "-f",
-                composePath.toString(),
-                "port",
-                frontend,
-                "5173"
-        );
-
-        if (result.exitCode() == 0) {
-            String line = result.firstLine();
-            int colon = line.lastIndexOf(':');
-
-            if (colon >= 0 && colon < line.length() - 1) {
-                String port = line.substring(colon + 1).trim();
-                if (port.chars().allMatch(Character::isDigit)) {
-                    return "http://localhost:" + port;
-                }
-            }
-        }
-
-        return "http://localhost:5173";
-    }
-
     private static void waitForHttp(
             String name,
             String url,
@@ -374,7 +314,7 @@ public final class LocalInfrastructureInitializer
                 );
 
                 if (response.statusCode() >= 200
-                        && response.statusCode() < 500) {
+                        && response.statusCode() < 300) {
                     LocalInfrastructureLog.ok(name + " is reachable.");
                     return;
                 }

@@ -5,6 +5,14 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
 
 import java.io.IOException;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
+import java.sql.DriverManager;
+import java.sql.SQLException;
+import java.util.Properties;
+import java.util.Map;
+import org.springframework.core.env.MapPropertySource;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -21,7 +29,7 @@ public final class DatabaseMigrationStartupInitializer
     private static final String ENABLED = "app.database-migration.startup-enabled";
     private static final String RUNTIME_ROLE = "sakhtyar_runtime";
     private static final Pattern LOCAL_DATABASE_URL = Pattern.compile(
-            "^jdbc:postgresql://(?:localhost|127\\.0\\.0\\.1):5432/sakhtyar(?:\\?.*)?$",
+            "^jdbc:postgresql://(?:localhost|127\\.0\\.0\\.1):5432/sakhtyar$",
             Pattern.CASE_INSENSITIVE
     );
     private static final String MIGRATION_RUNNER = "scripts/database/startup_migration.py";
@@ -90,7 +98,10 @@ public final class DatabaseMigrationStartupInitializer
                 "--app-runtime-password-present", Boolean.toString(!runtimePassword.isBlank())
         );
         builder.directory(root.toFile());
-        builder.inheritIO();
+        // The reviewed lifecycle emits sanitized gates; raw Flyway logs remain private.
+        builder.redirectErrorStream(true);
+        builder.environment().put("PYTHONUNBUFFERED", "1");
+        builder.environment().put("PYTHONIOENCODING", "utf-8");
         builder.environment().put("SAKHTYAR_STARTUP_MIGRATION_PROFILE", "local");
 
         System.out.println("[SakhtYar Migration] Local startup migration gate started.");
@@ -98,8 +109,24 @@ public final class DatabaseMigrationStartupInitializer
         System.out.println("[SakhtYar Migration] Runtime role: " + RUNTIME_ROLE);
         System.out.println("[SakhtYar Migration] Backup and isolated clone are required before live apply.");
 
+        // Do not promote a database if the actual application credential cannot log in.
+        // Missing first-run policy must still reach the clone-only draft path.
+        if (Files.isRegularFile(root.resolve("scripts/database/runtime_privileges.reviewed.json"))
+                && RUNTIME_ROLE.equals(runtimeUser) && !runtimePassword.isBlank()) {
+            verifyRuntimeLogin(environment, runtimeUser, runtimePassword);
+        }
+        long started = System.nanoTime();
+        String outcome = "VERIFIED";
         try {
             Process process = builder.start();
+            try (BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    System.out.println(line);
+                    if (line.startsWith("[Migration] startup_migration: NOOP")) outcome = "NOOP";
+                    if (line.startsWith("[Migration] live_apply: PASS")) outcome = "APPLIED";
+                }
+            }
             // Do not forcibly terminate Flyway while it may be applying a transactional/non-transactional
             // migration. Each Docker/Git/SQL operation already has a bounded timeout in migration_lifecycle.py.
             int exitCode = process.waitFor();
@@ -111,7 +138,10 @@ public final class DatabaseMigrationStartupInitializer
                                 + "the private MigrationLifecycle report."
                 );
             }
-            System.out.println("[SakhtYar Migration] Local database is verified and current.");
+            context.getEnvironment().getPropertySources().addFirst(new MapPropertySource("sakhtyarMigrationEvidence", Map.of(
+                    "app.local-startup.migration-outcome", outcome,
+                    "app.local-startup.migration-ms", (System.nanoTime() - started) / 1_000_000L)));
+            System.out.println("[SakhtYar Migration] Local database is verified and current: " + outcome);
         } catch (IOException e) {
             throw new IllegalStateException(
                     "Could not start the configured Python migration runner. "
@@ -126,6 +156,29 @@ public final class DatabaseMigrationStartupInitializer
                             + "Inspect the lifecycle lock and private report before retrying.",
                     e
             );
+        }
+    }
+
+    static void verifyRuntimeLogin(Environment environment, String user, String password) {
+        Properties properties = new Properties();
+        properties.setProperty("user", user);
+        properties.setProperty("password", password);
+        properties.setProperty("connectTimeout", "5");
+        properties.setProperty("socketTimeout", "10");
+        try (var connection = DriverManager.getConnection(environment.getRequiredProperty("spring.datasource.url"), properties)) {
+            connection.setReadOnly(true);
+            try (var statement = connection.prepareStatement("SELECT current_user, session_user, current_database(), has_table_privilege(current_user,'public.flyway_schema_history','SELECT')")) {
+                statement.setQueryTimeout(5);
+                try (var rs = statement.executeQuery()) {
+                    if (!rs.next() || !RUNTIME_ROLE.equals(rs.getString(1)) || !RUNTIME_ROLE.equals(rs.getString(2))
+                            || !"sakhtyar".equals(rs.getString(3)) || !rs.getBoolean(4)) {
+                        throw new IllegalStateException("Runtime JDBC identity/history privilege check failed before migration.");
+                    }
+                }
+            }
+            System.out.println("[SakhtYar Migration] Actual runtime JDBC login: PASS (read-only)");
+        } catch (SQLException ex) {
+            throw new IllegalStateException("Runtime JDBC login failed before migration (SQLSTATE=" + ex.getSQLState() + "). Check private runtime credentials.");
         }
     }
 

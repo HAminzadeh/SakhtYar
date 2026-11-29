@@ -10,6 +10,8 @@ public final class Phase09ProfileSafetyInitializer implements ApplicationContext
     static void validate(Environment e) {
         boolean official=Arrays.stream(e.getActiveProfiles())
             .anyMatch(s->"development".equals(s)||"production".equals(s));
+        if(e.matchesProfiles("local") && e.getProperty("app.dev-seed.enabled",Boolean.class,false))
+            throw new IllegalStateException("Local legacy demo seed denied: set APP_DEV_SEED_ENABLED=false; use isolated TEST workspace fixtures.");
         if(!official) return;
         if(e.getProperty("app.dev-seed.enabled",Boolean.class,false))
             throw new IllegalStateException("Phase09 startup denied: app.dev-seed.enabled must be false");

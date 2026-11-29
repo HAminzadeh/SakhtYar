@@ -1,6 +1,8 @@
 spring:
   config:
-    import: optional:file:./.env.observability.local[.properties]
+    import:
+      - optional:file:./.env.observability.local[.properties]
+      - optional:file:./.local/runtime-db.properties
 
   docker:
     compose:
@@ -11,13 +13,15 @@ spring:
     username: ${SAKHTYAR_RUNTIME_DB_USER:sakhtyar_runtime}
     password: ${SAKHTYAR_RUNTIME_DB_PASSWORD:}
 
-  # Phase13: do not apply V67/V68 to the user's shared database on IDE startup.
-  # Run migrations separately on an isolated clone and explicitly approve promotion.
+  # Guarded local startup lifecycle applies only committed reviewed migrations.
+  # Spring Flyway stays disabled; Hibernate validates the resulting schema.
   flyway:
     enabled: false
 
   data:
     redis:
+      repositories:
+        enabled: false
       host: localhost
       port: 6379
       password: ${REDIS_PASSWORD:}
@@ -37,12 +41,15 @@ management:
         http.server.requests: 50ms,100ms,250ms,500ms,1s,2s,5s
 
 app:
+  local-startup:
+    frontend-url: ${SAKHTYAR_FRONTEND_URL:http://localhost:5175}
+    minio-console-url: ${SAKHTYAR_MINIO_CONSOLE_URL:http://localhost:19001}
   database-migration:
     startup-enabled: ${APP_DATABASE_MIGRATION_STARTUP_ENABLED:true}
     python-executable: ${SAKHTYAR_DATABASE_MIGRATION_PYTHON:python}
 
   storage:
-    endpoint: http://localhost:19000
+    endpoint: ${SAKHTYAR_LOCAL_MINIO_ENDPOINT:http://localhost:19000}
     access-key: ${MINIO_ROOT_USER:sakhtyar}
     secret-key: ${MINIO_ROOT_PASSWORD:change-me-minio}
     bucket: ${MINIO_BUCKET:sakhtyar-documents}

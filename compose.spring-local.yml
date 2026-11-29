@@ -131,10 +131,13 @@ services:
 
 volumes:
   sakhtyar_pg_data:
+    external: true
     name: source_sakhtyar_pg_data
   sakhtyar_redis_data:
+    external: true
     name: source_sakhtyar_redis_data
   sakhtyar_minio_data:
+    external: true
     name: source_sakhtyar_minio_data
   sakhtyar_frontend_node_modules:
     name: source_sakhtyar_frontend_node_modules

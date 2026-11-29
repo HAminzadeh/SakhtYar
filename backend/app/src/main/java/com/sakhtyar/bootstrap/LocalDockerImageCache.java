@@ -32,8 +32,9 @@ final class LocalDockerImageCache {
     void ensureKnownGoodImage(String image) {
         Entry entry = entries.get(image);
 
+        String currentId = findImageId(image);
         if (entry == null) {
-            if (imageExists(image)) {
+            if (currentId != null) {
                 LocalInfrastructureLog.warn(
                         "No cached known-good entry for %s; existing local image will be used.".formatted(image)
                 );
@@ -45,14 +46,13 @@ final class LocalDockerImageCache {
             );
         }
 
-        if (!imageExists(image)) {
+        if (currentId == null) {
             LocalInfrastructureLog.warn("Image is missing: " + image);
             restore(entry);
             verifyExpectedId(entry);
             return;
         }
 
-        String currentId = imageId(image);
         if (entry.imageId().equals(currentId)) {
             LocalInfrastructureLog.ok("Image OK: " + image);
             return;
@@ -103,31 +103,18 @@ final class LocalDockerImageCache {
         }
     }
 
-    private boolean imageExists(String image) {
-        DockerCommandRunner.Result result = docker.docker(
-                Duration.ofSeconds(20),
-                "image",
-                "inspect",
-                image
-        );
-        return result.exitCode() == 0;
+    private String findImageId(String image) {
+        DockerCommandRunner.Result result = docker.docker(Duration.ofSeconds(20),
+                "image", "inspect", image, "--format", "{{.Id}}");
+        if (result.exitCode() != 0) return null;
+        String id = result.firstLine();
+        if (!id.startsWith("sha256:")) throw new IllegalStateException("Invalid local image identity: " + image);
+        return id;
     }
-
     private String imageId(String image) {
-        DockerCommandRunner.Result result = docker.docker(
-                Duration.ofSeconds(20),
-                "image",
-                "inspect",
-                image,
-                "--format",
-                "{{.Id}}"
-        );
-
-        if (result.exitCode() != 0) {
-            throw new IllegalStateException("Could not inspect Docker image: " + image);
-        }
-
-        return result.firstLine();
+        String id = findImageId(image);
+        if (id == null) throw new IllegalStateException("Could not inspect Docker image: " + image);
+        return id;
     }
 
     private static Map<String, Entry> readManifest(Path manifestPath) {

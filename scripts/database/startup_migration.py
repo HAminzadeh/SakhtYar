@@ -41,20 +41,9 @@ def git(root: Path, *args: str) -> str:
 
 
 def run_child(command: list[str], root: Path, environment: dict[str, str]) -> int:
-    result = subprocess.run(
-        command,
-        cwd=str(root),
-        env=environment,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-        check=False,
-    )
-    if result.stdout:
-        print(result.stdout, end="" if result.stdout.endswith("\n") else "\n", flush=True)
-    return result.returncode
+    # Inherit the parent's live stdout/stderr. Do not accumulate logs in memory.
+    environment = dict(environment, PYTHONUNBUFFERED="1", PYTHONIOENCODING="utf-8")
+    return subprocess.run(command, cwd=str(root), env=environment, check=False).returncode
 
 
 def execute(
