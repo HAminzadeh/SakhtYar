@@ -8,4 +8,6 @@ public interface CostEstimateRepository extends JpaRepository<CostEstimateEntity
     List<CostEstimateEntity> findByAssemblyIdOrderByCalculatedAtDesc(UUID assemblyId);
     java.util.Optional<CostEstimateEntity> findByAssemblyIdAndCalculatedByAndRequestKey(
             UUID assemblyId, String calculatedBy, UUID requestKey);
+    org.springframework.data.domain.Slice<CostEstimateEntity> findByAssemblyIdOrderByCalculatedAtDescIdDesc(
+            UUID assemblyId, org.springframework.data.domain.Pageable pageable);
 }

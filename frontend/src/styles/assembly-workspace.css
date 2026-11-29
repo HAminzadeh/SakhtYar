@@ -1,0 +1,20 @@
+.assembly-page .assembly-panel { padding: 1rem; margin-block: 1rem; border: 1px solid var(--border-color, #9996); border-radius: 8px; min-width: 0; }
+.assembly-page .assembly-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-block: 16px; }
+.assembly-page .assembly-kpis > div { border: 1px solid #8886; border-radius: 8px; padding: 12px; overflow-wrap: anywhere; }
+.assembly-page .assembly-kpis strong { display: block; margin-block-start: 8px; font-size: 1.15rem; }
+.assembly-page .assembly-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px; }
+.assembly-page button[aria-pressed="true"] { outline: 2px solid currentColor; font-weight: bold; }
+.assembly-page fieldset { border: 0; padding: 0; min-width: 0; }
+.assembly-page .assembly-error { color: #b42318; background: #fff1f0; padding: 10px; border-radius: 6px; }
+.assembly-page button:focus-visible, .assembly-page input:focus-visible, .assembly-page select:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.assembly-page td { overflow-wrap: anywhere; }
+.assembly-page .mat-table-wrap { overflow-x: auto; }
+@media print {
+ body:has(.assembly-report) * { visibility: hidden; }
+ body:has(.assembly-report) .assembly-report, body:has(.assembly-report) .assembly-report * { visibility: visible; }
+ body:has(.assembly-report) .assembly-report { position: absolute; top: 0; left: 0; width: 100%; margin: 0; padding: 0; background: white; color: black; }
+ body:has(.assembly-report) .assembly-report .assembly-no-print, body:has(.assembly-report) .assembly-report button { display: none; }
+ body:has(.assembly-report) .assembly-report .mat-table-wrap { overflow: visible; }
+ body:has(.assembly-report) .assembly-report table { width: 100%; font-size: 9pt; }
+ body:has(.assembly-report) .assembly-report tr { break-inside: avoid; }
+}
