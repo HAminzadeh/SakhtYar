@@ -62,4 +62,5 @@ app:
   bootstrap-admin:
     reset-password-on-startup: ${APP_BOOTSTRAP_ADMIN_RESET_PASSWORD_ON_STARTUP:false}
   dev-seed:
-    enabled: ${APP_DEV_SEED_ENABLED:false}
+    # Local shares REAL/TEST data; legacy demo SQL must never run here.
+    enabled: false

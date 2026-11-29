@@ -71,6 +71,73 @@ class SecretsTest(unittest.TestCase):
             old=shared.read_bytes()
             with self.assertRaisesRegex(c.Blocked, "Conflicting runtime passwords"): c.configure(root / ".." / root.name)
             self.assertEqual(shared.read_bytes(),old)
+class CredentialFormatRegressionTest(unittest.TestCase):
+    def test_verbatim_special_assignments(self):
+        for value in ('synthetic!@#$%^&*()+=:;?[]{}<>|', '"synthetic!quoted"',
+                      "'synthetic!quoted'", r'synthetic\:escaped\u0021',
+                      'synthetic=inline # comment-like', 'synthetic trailing  ',
+                      '${EXISTING_SECRET}', 'short!existing', 'escaped'+chr(92)*2):
+            with self.subTest(case=len(value)):
+                raw='  '+c.PASSWORD+' = '+value
+                payload=c.private_payload(raw+'\r\n'+c.SEED+'=true\r\n','')
+                self.assertEqual(c.assignments(payload,{c.PASSWORD})[c.PASSWORD][0],raw)
+    def test_empty_and_ambiguous_are_rejected(self):
+        for raw in ('',c.PASSWORD+'=  ', c.PASSWORD+'=one\n'+c.PASSWORD+'=two',
+                    c.PASSWORD+':one', 'export '+c.PASSWORD+'=one',
+                    c.PASSWORD+'=one\\\ncontinued', 'spring.datasource.password=one',
+                    c.PASSWORD+'=one\n'+c.USER+'=another'):
+            with self.assertRaises(c.Blocked): c.private_payload(raw,'')
+    def test_private_conflicting_alias_or_seed_rejected(self):
+        shared=c.PASSWORD+'=existing!secret'
+        for private in ('spring.datasource.password=different',c.SEED+'=true',
+                        c.PASSWORD+'=different!secret'):
+            with self.assertRaises(c.Blocked): c.private_payload(shared,private)
+    def test_preserves_unrelated_private_entries(self):
+        shared=c.PASSWORD+'=synthetic!secret\r\n'
+        old='# private settings\r\nUNRELATED=keep  \r\n'
+        out=c.private_payload(shared,old)
+        self.assertTrue(out.startswith(old))
+        self.assertEqual(c.private_payload('',out),out)
+    def fixture(self, tmp):
+        root=Path(tmp).resolve(); subprocess.run(['git','init','-q',str(root)],check=True)
+        (root/'.gitignore').write_text('.local/\n.env.observability.local\n*.tmp\n')
+        shared=root/'.env.observability.local'; private=root/'.local/runtime-db.properties'
+        shared.write_bytes(b'\xef\xbb\xbfPOSTGRES_PASSWORD=unrelated\r\n'+c.PASSWORD.encode()+b'=synthetic!@#:=abc  \r\n'+c.SEED.encode()+b'=true\r\n')
+        return root,shared,private
+    def test_move_bom_crlf_and_idempotence(self):
+        # On Windows these content assertions do not depend on icacls privileges
+        # in the test runner. The actual ConfigureLocal invocation applies ACLs.
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c,'restrict'):
+            root,shared,private=self.fixture(tmp)
+            with contextlib.redirect_stdout(__import__('io').StringIO()) as out:
+                c.configure(root); first=private.read_bytes(); c.configure(root)
+            self.assertEqual(private.read_bytes(),first)
+            self.assertIn(b'=synthetic!@#:=abc  \r\n',first)
+            self.assertEqual(shared.read_bytes(),b'\xef\xbb\xbfPOSTGRES_PASSWORD=unrelated\r\nAPP_DEV_SEED_ENABLED=false\r\n')
+            self.assertNotIn('synthetic',out.getvalue())
+    def test_private_write_failure_keeps_shared(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c,'protected_write',side_effect=OSError('synthetic failure')):
+            root,shared,private=self.fixture(tmp); original=shared.read_bytes()
+            with self.assertRaises(OSError): c.configure(root)
+            self.assertEqual(shared.read_bytes(),original); self.assertFalse(private.exists())
+    def test_shared_write_failure_keeps_verified_private(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(c,'restrict'):
+            root,shared,private=self.fixture(tmp); original=shared.read_bytes(); write=c.protected_write
+            def fail_shared(path, data):
+                if path==shared: raise OSError('synthetic failure')
+                return write(path,data)
+            with patch.object(c,'protected_write',side_effect=fail_shared):
+                with self.assertRaises(OSError): c.configure(root)
+            self.assertEqual(shared.read_bytes(),original)
+            self.assertIn(b'synthetic!@#:=abc',private.read_bytes())
+            c.configure(root)
+    def test_tracked_shared_file_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root,shared,private=self.fixture(tmp); original=shared.read_bytes()
+            subprocess.run(['git','-C',str(root),'add','-f',shared.name],check=True)
+            with self.assertRaises(c.Blocked): c.configure(root)
+            self.assertEqual(shared.read_bytes(),original); self.assertFalse(private.exists())
+
 class StreamTest(unittest.TestCase):
     def test_child_uses_inherited_streams(self):
         with patch.object(s.subprocess,'run',return_value=SimpleNamespace(returncode=7)) as run:
