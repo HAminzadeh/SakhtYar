@@ -1,0 +1,1830 @@
+{
+  "format": 1,
+  "role": "sakhtyar_runtime",
+  "reviewed": true,
+  "pending_versions": [
+    69,
+    70,
+    71,
+    72,
+    73
+  ],
+  "pending_objects": [
+    "routine:sakhtyar_assembly_component_revision()",
+    "routine:sakhtyar_assembly_definition(p_id uuid)",
+    "routine:sakhtyar_assembly_revision()",
+    "routine:sakhtyar_assembly_revision_guard()",
+    "routine:sakhtyar_cost_scope_guard()",
+    "routine:sakhtyar_cost_snapshot_seal()",
+    "routine:sakhtyar_estimate_definition()",
+    "routine:sakhtyar_estimate_definition_seal()",
+    "routine:sakhtyar_material_guard()",
+    "routine:sakhtyar_material_price_evidence_guard()",
+    "routine:sakhtyar_material_scope_ok(p_scope character varying, p_workspace uuid)",
+    "routine:sakhtyar_phase19b_calculation_guard()",
+    "routine:sakhtyar_phase19b_definition_write_guard()",
+    "routine:sakhtyar_phase19b_line_guard()",
+    "table:cost_assembly_revision"
+  ],
+  "objects": {
+    "routine:sakhtyar_assembly_component_revision()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_assembly_definition(p_id uuid)": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_assembly_revision()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_assembly_revision_guard()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_block_test_external_queue()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_builder_review_immutable()": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "Existing non-PUBLIC routine; deny direct runtime EXECUTE"
+    },
+    "routine:sakhtyar_builder_workflow_guard()": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "Existing non-PUBLIC routine; deny direct runtime EXECUTE"
+    },
+    "routine:sakhtyar_contract_revision_guard()": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "Existing non-PUBLIC routine; deny direct runtime EXECUTE"
+    },
+    "routine:sakhtyar_core_guard()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_core_scope_ok(p_scope character varying, p_workspace uuid)": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_cost_scope_guard()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_cost_snapshot_seal()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_currency_id(code_text text)": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_estimate_definition()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_estimate_definition_seal()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_material_guard()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_material_price_evidence_guard()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_material_scope_ok(p_scope character varying, p_workspace uuid)": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_phase02_fixture_ledger_guard()": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "Existing non-PUBLIC routine; deny direct runtime EXECUTE"
+    },
+    "routine:sakhtyar_phase19b_calculation_guard()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_phase19b_definition_write_guard()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_phase19b_line_guard()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sakhtyar_sync_currency_fk()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "routine:sync_property_geography()": {
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "reason": "Existing PUBLIC EXECUTE in migrated catalog; retain effective access, not a security certification"
+    },
+    "sequence:knowledge_dataset_package_event_id_seq": {
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "reason": "Sequence nextval required for knowledge_dataset_package_event"
+    },
+    "sequence:knowledge_pipeline_event_id_seq": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "No reviewed insert path for knowledge_pipeline_event; deny sequence access"
+    },
+    "sequence:knowledge_resumable_pipeline_event_id_seq": {
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "reason": "Sequence nextval required for knowledge_resumable_pipeline_event"
+    },
+    "sequence:knowledge_usage_event_id_seq": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "No reviewed insert path for knowledge_usage_event; deny sequence access"
+    },
+    "sequence:platform_config_activation_id_seq": {
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "reason": "Sequence nextval required for platform_config_activation"
+    },
+    "sequence:platform_config_audit_id_seq": {
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "reason": "Sequence nextval required for platform_config_audit"
+    },
+    "sequence:platform_config_value_id_seq": {
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "reason": "Sequence nextval required for platform_config_value"
+    },
+    "sequence:simulation_audit_id_seq": {
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "reason": "Sequence nextval required for simulation_audit"
+    },
+    "table:agent_conversation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: AgentConversationEntity.java"
+    },
+    "table:agent_message": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AgentMessageEntity.java"
+    },
+    "table:agent_run": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: AgentRunEntity.java"
+    },
+    "table:ai_agent_route": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "AiAdminController INSERT ON CONFLICT DO UPDATE; AiGateway SELECT"
+    },
+    "table:ai_budget_policy": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Explicit source mapping; references: AiAdminController.java"
+    },
+    "table:ai_guardrail_policy": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Explicit source mapping; references: AiAdminController.java"
+    },
+    "table:ai_model": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AiAdminController.java"
+    },
+    "table:ai_prompt": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AiAdminController.java"
+    },
+    "table:ai_prompt_version": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AiAdminController.java"
+    },
+    "table:ai_provider": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: AiAdminController.java; AiGateway.java"
+    },
+    "table:ai_usage_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AiAdminController.java; AiGateway.java"
+    },
+    "table:analysis_snapshot": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AnalysisSnapshotEntity.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:app_user": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "AdminBootstrap, AuthService and UserAdminService repository writes; V68 SELECT minimum; V68-V73 migration policy minimum retained"
+    },
+    "table:audit_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AuditEventEntity.java"
+    },
+    "table:auth_session": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "AuthSessionService repository save/saveAll for session state"
+    },
+    "table:builder_account_binding": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: BuilderAccountBindingEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:builder_invitation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: BuilderInvitationEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:builder_profile": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: BuilderProfileEntity.java; SimulationController.java; SimulationScenarioPlans.java; V68-V73 migration policy minimum retained"
+    },
+    "table:builder_proposal": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: BuilderProposalEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:builder_proposal_revision": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: BuilderProposalRevisionEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:builder_verification_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: BuilderVerificationEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:case_document": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: DocumentEntity.java; Phase02RestrictedIsolationProbe.java; Phase02SharedDatabaseAuditController.java; Phase09RestrictedLoginInspector.java; SimulationController.java; SimulationCoreFixtureService.java"
+    },
+    "table:construction_case": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "CaseService save; JurisdictionService UPDATE; SimulationCoreFixtureService INSERT; V68-V73 migration policy minimum retained"
+    },
+    "table:construction_case_access": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: CaseAccessService.java; CaseMembershipService.java; CaseRepository.java; GeoSpatialRepository.java; SimulationController.java; SimulationScenarioChecks.java"
+    },
+    "table:construction_catalog_candidate": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java"
+    },
+    "table:construction_catalog_version": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeGovernanceService.java; CatalogResolver.java"
+    },
+    "table:construction_concept": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Explicit source mapping; references: CatalogResolver.java; KnowledgeGraphBuilder.java"
+    },
+    "table:construction_concept_alias": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Explicit source mapping; references: CatalogResolver.java"
+    },
+    "table:construction_concept_relation": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:construction_scenario": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: SimulationController.java; SimulationScenarioPlans.java; ConstructionScenarioEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:construction_scenario_item": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "Explicit source mapping; references: ConstructionScenarioItemEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:contract_record": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: ContractRecordEntity.java; SimulationController.java"
+    },
+    "table:contract_revision": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "ContractService revisions.saveAndFlush; immutable trigger"
+    },
+    "table:cost_assembly": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: AssemblyDefinitionService.java; CostAssemblyEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:cost_assembly_component": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "Explicit source mapping; references: CostAssemblyComponentEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:cost_assembly_revision": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AssemblyDefinitionService.java; V68-V73 migration policy minimum retained"
+    },
+    "table:cost_estimate": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: AssemblyDefinitionService.java; CostEstimateEntity.java; SimulationController.java; SimulationScenarioPlans.java; V68-V73 migration policy minimum retained"
+    },
+    "table:cost_estimate_line": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: CostEstimateLineEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:crawl_job": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: CrawlJobEntity.java; Phase02SharedDatabaseAuditController.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:crawl_source": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: CrawlSourceEntity.java; JurisdictionService.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:crawl_url": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: CrawlUrlEntity.java"
+    },
+    "table:crawled_document": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: CrawledDocumentEntity.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:data_lineage": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: DataLineageEntity.java"
+    },
+    "table:feasibility_assessment": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: FeasibilityAssessmentEntity.java; SimulationController.java; SimulationScenarioPlans.java; V68-V73 migration policy minimum retained"
+    },
+    "table:feasibility_reason": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: FeasibilityReasonEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:financial_analysis": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: FinancialAnalysisEntity.java; SimulationController.java; SimulationScenarioPlans.java; V68-V73 migration policy minimum retained"
+    },
+    "table:financial_participation_allocation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: FinancialParticipationAllocationEntity.java; SimulationController.java; SimulationScenarioChecks.java; SimulationScenarioPlans.java; V68-V73 migration policy minimum retained"
+    },
+    "table:flyway_schema_history": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Read-only history preflight; no runtime migration or history mutation"
+    },
+    "table:global_administrative_division": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: CatalogService.java; GeoNamesImporter.java; JurisdictionService.java; MasterDataAdminService.java"
+    },
+    "table:global_city": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: CatalogService.java; GeoNamesImporter.java; JurisdictionService.java; MasterDataAdminService.java"
+    },
+    "table:global_country": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: CatalogService.java; GeoNamesImporter.java; JurisdictionService.java; MasterDataAdminService.java; UserPreferenceService.java"
+    },
+    "table:global_country_currency": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "GeoNamesImporter INSERT ON CONFLICT DO NOTHING"
+    },
+    "table:global_country_language": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "GeoNamesImporter INSERT ON CONFLICT DO NOTHING"
+    },
+    "table:global_currency": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "CurrencyCatalogBootstrap INSERT ON CONFLICT DO UPDATE; FxService reads; V68-V73 migration policy minimum retained"
+    },
+    "table:global_fx_rate": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: FxService.java"
+    },
+    "table:global_language": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "GeoNamesImporter INSERT ON CONFLICT DO NOTHING and catalog reads"
+    },
+    "table:global_master_data_import": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: GeoNamesImporter.java; MasterDataAdminService.java"
+    },
+    "table:intelligence_workflow_execution": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: WorkflowExecutor.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:intelligence_workflow_step": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: WorkflowExecutor.java"
+    },
+    "table:knowledge_agent_snapshot": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_ai_baseline": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAiLifecycleService.java"
+    },
+    "table:knowledge_ai_delete_backup": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAiLifecycleService.java"
+    },
+    "table:knowledge_ai_import_batch": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "Knowledge AI import/curation/lifecycle SQL; explicit deletion or replacement workflow (application authorization still required)"
+    },
+    "table:knowledge_ai_import_document": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "Knowledge AI import/curation/lifecycle SQL; explicit deletion or replacement workflow (application authorization still required)"
+    },
+    "table:knowledge_ai_import_issue": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "KnowledgeAiImportService INSERT and KnowledgeAiLifecycleService update/delete"
+    },
+    "table:knowledge_ai_import_item": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "Knowledge AI import/curation/lifecycle SQL; explicit deletion or replacement workflow (application authorization still required)"
+    },
+    "table:knowledge_ai_import_review_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeAiImportService INSERT and KnowledgeAiLifecycleService controlled delete"
+    },
+    "table:knowledge_ai_lifecycle_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAiCurationController.java; KnowledgeAiTextEditController.java; KnowledgeAiLifecycleService.java"
+    },
+    "table:knowledge_ai_publication": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "Knowledge AI import/curation/lifecycle SQL; explicit deletion or replacement workflow (application authorization still required)"
+    },
+    "table:knowledge_ai_text_revision": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAiTextEditController.java; QualityService.java"
+    },
+    "table:knowledge_assertion_candidate": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT and explicit deleteDatasetContent allowlist"
+    },
+    "table:knowledge_candidate": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "IngestionPipeline and KnowledgeService save; JurisdictionService UPDATE"
+    },
+    "table:knowledge_chunk": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT and explicit deleteDatasetContent allowlist"
+    },
+    "table:knowledge_conflict": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java; KnowledgeDatasetPackageService.java"
+    },
+    "table:knowledge_current_output": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_dataset": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java; KnowledgeDatasetPackageService.java"
+    },
+    "table:knowledge_dataset_artifact": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_dataset_package": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeDatasetPackageService.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:knowledge_dataset_package_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT and SELECT; event history"
+    },
+    "table:knowledge_dedup_cluster": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_dedup_member": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_dirty_dependency": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_document": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT and deleteDatasetContent allowlisted table"
+    },
+    "table:knowledge_document_classification": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "KnowledgeCatalogController INSERT ON CONFLICT DO UPDATE"
+    },
+    "table:knowledge_document_classification_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeCatalogController.java"
+    },
+    "table:knowledge_document_diff": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_document_node": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_document_relation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT and explicit deleteDatasetContent allowlist"
+    },
+    "table:knowledge_document_source_location": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT and explicit deleteDatasetContent allowlist"
+    },
+    "table:knowledge_embedding_model": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT ON CONFLICT DO UPDATE and deleteDatasetContent"
+    },
+    "table:knowledge_evidence": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT and explicit deleteDatasetContent allowlist"
+    },
+    "table:knowledge_execution_version": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java"
+    },
+    "table:knowledge_extraction_quality": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java"
+    },
+    "table:knowledge_fact": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeFinalPipelineService SELECT and DELETE; no source INSERT identified"
+    },
+    "table:knowledge_feedback": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java"
+    },
+    "table:knowledge_golden_question": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java; KnowledgeDatasetPackageService.java"
+    },
+    "table:knowledge_graph_community": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; GraphRagIndexService.java"
+    },
+    "table:knowledge_graph_community_member": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java"
+    },
+    "table:knowledge_graph_edge": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeGovernanceService.java; GraphRagIndexService.java; KnowledgeGraphBuilder.java; PostgresKnowledgeRetrievalEngine.java"
+    },
+    "table:knowledge_graph_node": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeGovernanceService.java; GraphRagIndexService.java; KnowledgeGraphBuilder.java; PostgresKnowledgeRetrievalEngine.java"
+    },
+    "table:knowledge_graph_version": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeGovernanceService.java"
+    },
+    "table:knowledge_graphrag_version": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeGovernanceService.java"
+    },
+    "table:knowledge_impact_analysis": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeDatasetPackageService.java"
+    },
+    "table:knowledge_intake_execution": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeOcrPageReviewService.java; KnowledgeSelectedExecutionService.java; ResumableKnowledgePipelineService.java"
+    },
+    "table:knowledge_intake_inventory": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeOcrPageReviewService.java; ResumableKnowledgePipelineService.java; KnowledgeCatalogController.java"
+    },
+    "table:knowledge_intake_selection_version": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeSelectedExecutionService.java; ResumableKnowledgePipelineService.java"
+    },
+    "table:knowledge_legal_segment": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeLegalSegmentController.java; KnowledgeFinalPipelineService.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:knowledge_lineage_edge": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_llm_export": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_manual_override": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_node_classification": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_node_entity": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_node_reference": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_ocr_page_review": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeOcrPageReviewService.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:knowledge_output_version": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_pinned_item": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_pipeline_checkpoint": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: ResumableKnowledgePipelineService.java; SimulationController.java; SimulationScenarioChecks.java; SimulationScenarioPlans.java"
+    },
+    "table:knowledge_pipeline_event": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_pipeline_profile": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java"
+    },
+    "table:knowledge_pipeline_run": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java; ResumableKnowledgePipelineService.java; KnowledgePreparationRunRepository.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:knowledge_pipeline_run_document": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_pipeline_step_run": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_preparation_candidate": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_processed_source": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: ResumableKnowledgePipelineService.java"
+    },
+    "table:knowledge_provenance_activity": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_provenance_link": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_quality_run": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java"
+    },
+    "table:knowledge_reference": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_relation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeRelationEntity.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:knowledge_release": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeGovernanceService.java; RegulationCandidateBridgeService.java; KnowledgeQueryService.java; PostgresKnowledgeRetrievalEngine.java; RegulationEvidenceService.java"
+    },
+    "table:knowledge_release_component": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeGovernanceService.java; KnowledgeReleaseService.java"
+    },
+    "table:knowledge_resumable_pipeline_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: ResumableKnowledgePipelineService.java"
+    },
+    "table:knowledge_review_batch": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_review_item": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java"
+    },
+    "table:knowledge_rule": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "KnowledgeFinalPipelineService INSERT/DELETE and KnowledgeGovernanceService UPDATE"
+    },
+    "table:knowledge_rule_candidate": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeDatasetPackageService INSERT and explicit deleteDatasetContent allowlist"
+    },
+    "table:knowledge_rule_condition": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_rule_review": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "KnowledgeGovernanceService INSERT ON CONFLICT DO UPDATE"
+    },
+    "table:knowledge_rule_review_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeGovernanceService.java; SimulationController.java; SimulationScenarioChecks.java; SimulationScenarioPlans.java"
+    },
+    "table:knowledge_search_regression_case": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeDatasetPackageService.java"
+    },
+    "table:knowledge_semantic_relation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "DELETE"
+      ],
+      "reason": "KnowledgeFinalPipelineService DELETE; SELECT retained for scoped cleanup"
+    },
+    "table:knowledge_source": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "KnowledgeSourceEntity and source read paths; V69 SELECT minimum; V68-V73 migration policy minimum retained"
+    },
+    "table:knowledge_source_artifact": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "KnowledgeFinalPipelineService INSERT and UPDATE quality_score"
+    },
+    "table:knowledge_source_document": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "KnowledgeFinalPipelineService INSERT and query/governance SELECT"
+    },
+    "table:knowledge_source_node": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "KnowledgeFinalPipelineService INSERT; retrieval SELECT"
+    },
+    "table:knowledge_source_page": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:knowledge_source_policy": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeAdminService.java"
+    },
+    "table:knowledge_term": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "KnowledgeService repository save; V69 minimum SELECT; V68-V73 migration policy minimum retained"
+    },
+    "table:knowledge_term_alias": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeTermAliasEntity.java"
+    },
+    "table:knowledge_term_revision": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeTermRevisionEntity.java"
+    },
+    "table:knowledge_usage_event": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:learning_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: LearningEventEntity.java; JurisdictionService.java"
+    },
+    "table:market_observation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: MarketIntelligenceService.java; SimulationController.java"
+    },
+    "table:market_snapshot": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: MarketIntelligenceService.java"
+    },
+    "table:material_item": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: MaterialItemEntity.java; MaterialPriceAggregateRepository.java; MaterialPriceObservationRepository.java; V68-V73 migration policy minimum retained"
+    },
+    "table:material_price_aggregate": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: MaterialPriceAggregateEntity.java; MaterialPriceAggregateRepository.java; V68-V73 migration policy minimum retained"
+    },
+    "table:material_price_anomaly": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: MaterialPriceAggregateRepository.java; MaterialPriceAnomalyEntity.java; MaterialPriceAnomalyRepository.java; V68-V73 migration policy minimum retained"
+    },
+    "table:material_price_observation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: MaterialPriceAggregateRepository.java; MaterialPriceAnomalyRepository.java; MaterialPriceObservationEntity.java; SimulationController.java; SimulationScenarioPlans.java; V68-V73 migration policy minimum retained"
+    },
+    "table:material_variant": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: MaterialPriceAggregateRepository.java; MaterialVariantEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:monitoring_event": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: MonitoringService.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:monitoring_rule": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: MonitoringService.java"
+    },
+    "table:notification_outbox": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: NotificationService.java; Phase02SharedDatabaseAuditController.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:operations_incident": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:persian_glossary_entry": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: GlossaryEntryEntity.java"
+    },
+    "table:persian_input_request": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: PersianInputRequestEntity.java"
+    },
+    "table:platform_config_activation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: PlatformConfigService.java"
+    },
+    "table:platform_config_audit": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: PlatformConfigService.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:platform_config_value": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: PlatformConfigService.java"
+    },
+    "table:platform_config_version": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: ConfigStartupReporter.java; PlatformConfigService.java; SimulationController.java; SimulationScenarioPlans.java"
+    },
+    "table:project_builder": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: ProjectBuilderEntity.java; SimulationController.java; SimulationScenarioChecks.java; SimulationScenarioPlans.java; V68-V73 migration policy minimum retained"
+    },
+    "table:property": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "PropertyService repository save and JurisdictionService SQL update; SimulationCoreFixtureService insert"
+    },
+    "table:property_owner": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "OwnerService save/delete and SimulationCoreFixtureService insert"
+    },
+    "table:quality_package": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: QualityPackageEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:quality_package_selection": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "reason": "Explicit source mapping; references: QualityPackageSelectionEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:quality_test_result": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: QualityService.java"
+    },
+    "table:quality_test_run": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: QualityService.java"
+    },
+    "table:scenario_cost_snapshot": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: SimulationController.java; SimulationScenarioChecks.java; SimulationScenarioPlans.java; ScenarioCostSnapshotEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:scenario_cost_snapshot_line": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: ScenarioCostSnapshotLineEntity.java; V68-V73 migration policy minimum retained"
+    },
+    "table:sensitivity_analysis": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: SimulationController.java; SimulationScenarioPlans.java; SensitivityAnalysisEntity.java"
+    },
+    "table:sensitivity_point": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: SensitivityPointEntity.java"
+    },
+    "table:simulation_audit": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: SimulationController.java; SimulationPreflightRunner.java"
+    },
+    "table:simulation_core_fixture": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: SimulationCoreFixtureService.java"
+    },
+    "table:simulation_e2e_result": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: SimulationBusinessE2EController.java"
+    },
+    "table:simulation_e2e_run": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: SimulationBusinessE2EController.java"
+    },
+    "table:simulation_e2e_step": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: E2E14FixtureExecutor.java; SimulationBusinessE2EController.java"
+    },
+    "table:simulation_fixture_contract_ledger": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:simulation_result": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: SimulationController.java; SimulationPreflightRunner.java"
+    },
+    "table:simulation_run": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: SimulationController.java; SimulationPreflightRunner.java"
+    },
+    "table:simulation_run_step": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: SimulationController.java; SimulationPreflightRunner.java"
+    },
+    "table:simulation_workspace": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "SimulationController INSERT ON CONFLICT DO NOTHING and workspace authorization SELECT; V68-V73 migration policy minimum retained"
+    },
+    "table:structured_knowledge_version": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: KnowledgeFinalPipelineService.java; KnowledgeGovernanceService.java"
+    },
+    "table:t10_e2e_run": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:t10_e2e_scenario_run": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:t10_e2e_step": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "DENY by default: no verified application DML/read requirement; metadata-only or unused object"
+    },
+    "table:urban_evaluation": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "RegulationService evaluationRepo.save; V71 SELECT minimum; V68-V73 migration policy minimum retained"
+    },
+    "table:urban_evaluation_result": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "reason": "Explicit source mapping; references: UrbanEvaluationResultEntity.java"
+    },
+    "table:urban_rule": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "Explicit source mapping; references: JurisdictionService.java; RegulationCandidateBridgeService.java; SimulationController.java; SimulationScenarioPlans.java; RegulationEvidenceService.java; UrbanRuleEntity.java"
+    },
+    "table:user_preference": {
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "reason": "UserPreferenceService INSERT ON CONFLICT DO UPDATE"
+    }
+  }
+}
