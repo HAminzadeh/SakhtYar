@@ -12,6 +12,6 @@ For each case, have an independent qualified Tehran planning/legal expert check 
 
 Generate machine outputs in `predictions.json` with `{ "predictions": [{"id": "THR-G-001", "value": ..., "operator": ..., "unit": ..., "sourceSha256": ..., "sourcePage": ..., "abstained": false}] }`.
 
-Run `python scripts/golden_evaluate.py --dataset <reviewed>.json --predictions predictions.json`. The evaluator refuses to compute scores unless there are expert-reviewed rows. It reports precision/recall and abstention accuracy, but **no thresholds are claimed as already achieved**.
+Run `python scripts/testing/golden_evaluate.py --dataset <reviewed>.json --predictions predictions.json`. The evaluator refuses to compute scores unless there are expert-reviewed rows. It reports precision/recall and abstention accuracy, but **no thresholds are claimed as already achieved**.
 
 The repository source PDF is not by itself evidence of current effective municipal rules: check superseding amendments, official authority, parcel zoning and local exceptions before production use.

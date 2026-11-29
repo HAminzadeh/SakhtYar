@@ -76,9 +76,6 @@ jar-check/
 models/persian/
 !models/persian/.gitkeep
 
-# Python bytecode/cache
-**/__pycache__/
-*.py[cod]
 
 
 # Python bytecode/cache
@@ -87,5 +84,20 @@ models/persian/
 .local/config-secrets.properties
 .sakhtyar/repository/
 .sakhtyar/runtime/
-.final-e2e-reports/
+artifacts/e2e/
 *.final-e2e-backup
+
+# REF-01: local markers and generated Vite config
+/artifacts/test-results/t10/
+/frontend/vite.config.js
+/frontend/vite.config.d.ts
+/artifacts/build/
+/artifacts/logs/
+/artifacts/test-results/
+
+# Launcher local state: only existing versioned config files remain trackable
+/engineering/launcher/*
+!/engineering/launcher/control-center-settings.json
+!/engineering/launcher/launcher-settings.json
+!/engineering/launcher/provider-profiles.json
+/artifacts/e2e/

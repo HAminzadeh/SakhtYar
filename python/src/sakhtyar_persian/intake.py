@@ -2,6 +2,7 @@ from __future__ import annotations
 import hashlib, json, re
 from dataclasses import dataclass, asdict
 from pathlib import Path
+from .source_paths import alias_corpus_path, project_root
 
 @dataclass
 class DocumentDecision:
@@ -23,7 +24,7 @@ class DocumentIntakeEngine:
         import fitz
         p=Path(p); sha=self.sha256(p)
         old=self.index.get(sha)
-        if old and Path(old).resolve()!=p.resolve(): return DocumentDecision(str(p),sha,'SKIP_DUPLICATE_EXACT',f'exact duplicate of {old}')
+        if old and alias_corpus_path(project_root(self.root),Path(old))!=p.resolve(): return DocumentDecision(str(p),sha,'SKIP_DUPLICATE_EXACT',f'exact duplicate of {old}')
         if p.stat().st_size<1024:return DocumentDecision(str(p),sha,'SKIP_LOW_QUALITY','file too small')
         try: doc=fitz.open(p)
         except Exception as e:return DocumentDecision(str(p),sha,'SKIP_BROKEN',str(e)[:200])

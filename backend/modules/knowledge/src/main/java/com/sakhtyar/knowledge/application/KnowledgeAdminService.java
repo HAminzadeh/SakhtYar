@@ -426,7 +426,7 @@ public class KnowledgeAdminService {
         return """
                 param(
                     [string]$RepoRoot = ".",
-                    [string]$SourcePath = "DocumentationOfLawsAndRegulations"
+                    [string]$SourcePath = "knowledge/raw-documents"
                 )
 
                 $ErrorActionPreference = "Stop"
@@ -442,7 +442,15 @@ public class KnowledgeAdminService {
                 $RepoRootResolved = (Resolve-Path $RepoRoot).Path
                 Set-Location $RepoRootResolved
 
-                $source = Join-Path $RepoRootResolved $SourcePath
+                # Preserve existing profile paths after the corpus relocation.
+                $source = if ([System.IO.Path]::IsPathRooted($SourcePath)) { [System.IO.Path]::GetFullPath($SourcePath) } else { [System.IO.Path]::GetFullPath((Join-Path $RepoRootResolved $SourcePath)) }
+                $oldRoot = [System.IO.Path]::GetFullPath((Join-Path $RepoRootResolved 'DocumentationOfLawsAndRegulations'))
+                $newRoot = [System.IO.Path]::GetFullPath((Join-Path $RepoRootResolved 'knowledge/raw-documents'))
+                $oldPrefix = $oldRoot + [System.IO.Path]::DirectorySeparatorChar
+                if (($source -eq $oldRoot -or $source.StartsWith($oldPrefix,[StringComparison]::OrdinalIgnoreCase)) -and (Test-Path -LiteralPath $newRoot -PathType Container)) {
+                    if (Test-Path -LiteralPath $oldRoot) { throw 'Ambiguous corpus roots' }
+                    $source = if ($source -eq $oldRoot) { $newRoot } else { Join-Path $newRoot $source.Substring($oldPrefix.Length) }
+                }
                 if (-not (Test-Path $source)) {
                     throw "Source path not found: $source"
                 }

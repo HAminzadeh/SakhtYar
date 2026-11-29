@@ -20,7 +20,7 @@ public class PythonKnowledgePreparationProcess {
 
     public PythonKnowledgePreparationProcess(
         @Value("${app.knowledge.preparation.python:.local/venv-knowledge-preparation/Scripts/python.exe}") String python,
-        @Value("${app.knowledge.preparation.engine:tools/knowledge-preparation/pipeline.py}") String engine,
+        @Value("${app.knowledge.preparation.engine:python/knowledge-preparation/pipeline.py}") String engine,
         @Value("${app.knowledge.preparation.timeout-minutes:120}") long timeoutMinutes) {
         this.python = Path.of(python).toAbsolutePath().normalize();
         this.engine = Path.of(engine).toAbsolutePath().normalize();

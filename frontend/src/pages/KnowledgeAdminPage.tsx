@@ -122,12 +122,12 @@ const color = (s?: string) => s === 'COMPLETED' ? 'green' : s === 'FAILED' ? 're
 
 export function KnowledgeAdminPage() {
   const {message} = AntdApp.useApp()
-  const [source, setSource] = useState('DocumentationOfLawsAndRegulations')
+  const [source, setSource] = useState('knowledge/raw-documents')
   const [id, setId] = useState<string | null>(localStorage.getItem('knowledgeExecutionId'))
   const [selected, setSelected] = useState<Key[]>([])
   const [selectionSearch, setSelectionSearch] = useState('')
   const [selectionCategory, setSelectionCategory] = useState('ALL')
-  const [browsePath, setBrowsePath] = useState('DocumentationOfLawsAndRegulations')
+  const [browsePath, setBrowsePath] = useState('knowledge/raw-documents')
   const [now, setNow] = useState(Date.now())
   const [selectedReviewRule, setSelectedReviewRule] = useState<RuleRow | null>(null)
   const [knowledgeTab, setKnowledgeTab] = useState(() => localStorage.getItem('knowledgeExecutionId') ? 'overview' : 'source')

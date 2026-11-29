@@ -25,7 +25,7 @@ public class AutomationPlatformService {
     out.put("checkedAt",Instant.now().toString());return out;
   }
   public Map<String,Object> run(boolean checkOnly) throws Exception {
-    Path r=resolveRoot(), script=r.resolve("tools/bootstrap/Start-SakhtYar.ps1");
+    Path r=resolveRoot(), script=r.resolve("scripts/development/Start-SakhtYar.ps1");
     if(!Files.exists(script)) throw new IllegalStateException("Bootstrap script missing");
     List<String> cmd=new ArrayList<>(List.of("powershell.exe","-NoProfile","-ExecutionPolicy","Bypass","-File",script.toString(),"-RepoRoot",r.toString()));
     if(checkOnly) cmd.add("-CheckOnly");

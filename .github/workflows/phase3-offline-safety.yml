@@ -35,11 +35,11 @@ jobs:
       - name: Existing release fail-closed gate regression
         run: node tests/phase06/release_gate.contract.test.mjs
       - name: Save source inventory only, never release approval
-        run: node scripts/phase3_release_readiness.mjs
+        run: node scripts/testing/phase3_release_readiness.mjs
       - uses: actions/upload-artifact@v4
         with:
           name: phase3-offline-readiness-blocked
-          path: .final-e2e-reports/phase3-offline-readiness.json
+          path: artifacts/e2e/phase3-offline-readiness.json
           retention-days: 7
   synthetic-browser:
     runs-on: ubuntu-24.04

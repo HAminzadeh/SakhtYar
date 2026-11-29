@@ -44,11 +44,11 @@ jobs:
         with:
           python-version: '3.12'
       - name: Golden evaluation regression tests
-        run: python scripts/test_phase515.py
+        run: python scripts/testing/test_phase515.py
       - name: Validate Quality Center scenario registry
-        run: python scripts/check_quality_catalog.py
+        run: python scripts/testing/check_quality_catalog.py
       - name: Validate Golden Dataset draft without claiming expert truth
-        run: python scripts/golden_evaluate.py --validate-only --dataset docs/phase-5/phase-5.15-golden/tehran-golden-draft.json
+        run: python scripts/testing/golden_evaluate.py --validate-only --dataset docs/phase-5/phase-5.15-golden/tehran-golden-draft.json
       - name: Validate compose syntax without starting production services
         env:
           SAKHTYAR_DOMAIN: example.invalid
@@ -75,7 +75,7 @@ jobs:
           GRAFANA_ADMIN_PASSWORD: ci-only-grafana
         run: docker compose -f docker-compose.yml config --quiet
       - name: Validate Flyway naming and ordering
-        run: python scripts/validate_migrations.py
+        run: python scripts/testing/validate_migrations.py
       - name: Test database migration lifecycle safety contracts
         run: python -B -m unittest discover -s tests/database -p test_migration_lifecycle.py -v
       - name: Check Phase03 DevOps offline security contracts

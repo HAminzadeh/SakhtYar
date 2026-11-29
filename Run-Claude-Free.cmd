@@ -8,13 +8,13 @@ where mvn.cmd >nul 2>nul
 if errorlevel 1 (echo [ERROR] Maven is required. & exit /b 1)
 where java.exe >nul 2>nul
 if errorlevel 1 (echo [ERROR] Java 17+ is required. & exit /b 1)
-call :sakhtyarMaven -q -f "%~dp0claude-context-engine\pom.xml" -DskipTests install dependency:copy-dependencies -DincludeScope=runtime
+call :sakhtyarMaven -q -f "%~dp0engineering\context-engine\pom.xml" -DskipTests install dependency:copy-dependencies -DincludeScope=runtime
 if errorlevel 1 (echo [ERROR] Context engine build failed. & exit /b 1)
-java -Dfile.encoding=UTF-8 -cp "%~dp0claude-context-engine\target\classes;%~dp0claude-context-engine\target\dependency\*" ir.sakhtyar.context.ContextCli bootstrap "%~dp0."
+java -Dfile.encoding=UTF-8 -cp "%~dp0engineering\context-engine\target\classes;%~dp0engineering\context-engine\target\dependency\*" ir.sakhtyar.context.ContextCli bootstrap "%~dp0."
 if errorlevel 1 (echo [ERROR] Local memory MCP registration failed. & exit /b 1)
-call :sakhtyarMaven -q -f "%~dp0claude-launcher-ui\pom.xml" -DskipTests compile dependency:copy-dependencies -DincludeScope=runtime
+call :sakhtyarMaven -q -f "%~dp0engineering\launcher-ui\pom.xml" -DskipTests compile dependency:copy-dependencies -DincludeScope=runtime
 if errorlevel 1 (echo [ERROR] JavaFX launcher build failed. & exit /b 1)
-java -Dfile.encoding=UTF-8 -cp "%~dp0claude-launcher-ui\target\classes;%~dp0claude-launcher-ui\target\dependency\*" ir.sakhtyar.launcher.LauncherEntry
+java -Dfile.encoding=UTF-8 -cp "%~dp0engineering\launcher-ui\target\classes;%~dp0engineering\launcher-ui\target\dependency\*" ir.sakhtyar.launcher.LauncherEntry
 exit /b %ERRORLEVEL%
 
 

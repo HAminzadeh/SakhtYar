@@ -16,8 +16,8 @@
 | `docker-compose.yml` | سرویس‌های API/worker/collector/agent و DB | کاربرد `POSTGRES_USER` برای JVM؛ عدم فعال‌سازی Production؛ env رمز Redis در command | نقش مستقل، `production`، ممنوعیت Flyway/seed، Healthcheck آماده‌بودن API و بستن exporter host-mode به پروفایل دستی | offline guard + `docker compose config` |
 | `backend/app/.../application-production.yml` | secrets الزامی و Flyway خاموش | `DB_URL` در application.yml استفاده نشده و احتمال اتصال به `localhost`؛ سامپلینگ ۱۰۰٪ | تعریف datasource URL و role guard، نمونه‌برداری trace ۵٪ | source gate + Maven |
 | `deploy/caddy/Caddyfile` | TLS reverse proxy | انتشار `/actuator/*` از اینترنت | فقط `/api/*` در مسیر API عمومی؛ Actuator صرفاً داخلی | source gate + smoke محافظت‌شده |
-| `scripts/deploy-server.sh` | Deploy | اشاره به `docker-compose.server.yml` ناموجود | reference صحیح و preflight/تأیید دستی/backup proof و `docker compose up --wait` | shell syntax/manual deployment review |
-| `scripts/backup-server.sh` | pg_dump | `source .env` و نبود بررسی dump و SHA256 | دریافت env از container، dump اتمیک، `pg_restore --list`، sha256 | syntax + restore drill مستقل |
+| `scripts/deployment/deploy-server.sh` | Deploy | اشاره به `docker-compose.server.yml` ناموجود | reference صحیح و preflight/تأیید دستی/backup proof و `docker compose up --wait` | shell syntax/manual deployment review |
+| `scripts/maintenance/backup-server.sh` | pg_dump | `source .env` و نبود بررسی dump و SHA256 | دریافت env از container، dump اتمیک، `pg_restore --list`، sha256 | syntax + restore drill مستقل |
 | `compose.spring-local.yml`, `docker-compose.observability.local.yml` | پورت‌های local | binding همه اینترفیس‌ها | اتصال به `127.0.0.1` | Compose config |
 | `.env.server.example` | راهنمای secrets | عدم تعریف runtime login مستقل و نام منقضی JWT expiration | افزودن keys جدید و منع placeholder در preflight | Python tests |
 | `.env.observability.local.example` | راهنمای dev | `APP_DEV_SEED_ENABLED=true` | false مطابق عدم درج خودکار داده‌های تست | contract |
@@ -55,11 +55,11 @@
 python3 scripts/devops/phase03_deploy_preflight.py --env-file .env
 python3 scripts/devops/phase03_infra_contracts.py --root .
 docker compose --env-file .env -f docker-compose.yml config --quiet
-bash scripts/backup-server.sh
+bash scripts/maintenance/backup-server.sh
 ```
 فایل `.env` باید خارج از Git و دارای secrets منحصر به فرد باشد. اسکریپت Backup فقط `pg_dump` می‌گیرد و **جایگزین backup کامل MinIO، Redis و Restore Drill نیست**. خروجی `sha256sum` و آرشیو غیر خالی تنها صحت حداقلی dump را ثابت می‌کنند، نه بازیابی موفق.
 
-پس از بررسی انسانی و تهیه backup خارج از Repo، استقرار **دستی** با `SAKHTYAR_DEPLOY_CONFIRM=YES_DEPLOY` و در صورت وجود DB با `SAKHTYAR_BACKUP_PROOF` به دستور `bash scripts/deploy-server.sh` سپرده می‌شود. اسکریپت Docker را روی سیستم ChatGPT اجرا نمی‌کند. هیچ `docker compose down -v`, `prune`, `reset`, `flyway migrate` یا دستور مخرب اضافه نشده است.
+پس از بررسی انسانی و تهیه backup خارج از Repo، استقرار **دستی** با `SAKHTYAR_DEPLOY_CONFIRM=YES_DEPLOY` و در صورت وجود DB با `SAKHTYAR_BACKUP_PROOF` به دستور `bash scripts/deployment/deploy-server.sh` سپرده می‌شود. اسکریپت Docker را روی سیستم ChatGPT اجرا نمی‌کند. هیچ `docker compose down -v`, `prune`, `reset`, `flyway migrate` یا دستور مخرب اضافه نشده است.
 
 ## Smoke / Recovery / Rollback
 - **Preflight**: بررسی `.env` بدون چاپ مقدار secret، بررسی `docker compose config`, `docker image inspect`, نبود role admin در JVM.

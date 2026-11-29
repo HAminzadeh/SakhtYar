@@ -84,11 +84,16 @@ function Write-Step([string]$Message) {
 function Resolve-SourcePath {
     param([string]$Root,[string]$Source)
 
-    if ([System.IO.Path]::IsPathRooted($Source)) {
-        return [System.IO.Path]::GetFullPath($Source)
+    $Resolved = if ([System.IO.Path]::IsPathRooted($Source)) { [System.IO.Path]::GetFullPath($Source) } else { [System.IO.Path]::GetFullPath((Join-Path $Root $Source)) }
+    $OldRoot = [System.IO.Path]::GetFullPath((Join-Path $Root 'DocumentationOfLawsAndRegulations'))
+    $NewRoot = [System.IO.Path]::GetFullPath((Join-Path $Root 'knowledge/raw-documents'))
+    $OldPrefix = $OldRoot + [System.IO.Path]::DirectorySeparatorChar
+    if (($Resolved -eq $OldRoot -or $Resolved.StartsWith($OldPrefix,[StringComparison]::OrdinalIgnoreCase)) -and (Test-Path -LiteralPath $NewRoot -PathType Container)) {
+        if (Test-Path -LiteralPath $OldRoot) { throw 'Ambiguous corpus roots' }
+        if ($Resolved -eq $OldRoot) { return $NewRoot }
+        return (Join-Path $NewRoot $Resolved.Substring($OldPrefix.Length))
     }
-
-    return [System.IO.Path]::GetFullPath((Join-Path $Root $Source))
+    return $Resolved
 }
 
 function Get-SafeRelativePath {

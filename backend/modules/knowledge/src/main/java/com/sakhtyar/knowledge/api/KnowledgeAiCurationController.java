@@ -405,10 +405,10 @@ public class KnowledgeAiCurationController {
         if(name.isBlank()||!name.toLowerCase(Locale.ROOT).endsWith(".pdf")||name.contains(".."))
             throw new IllegalArgumentException("No verifiable PDF filename is recorded for this document");
         Path dir=Paths.get("").toAbsolutePath().normalize();
-        Path docs=dir.resolve("DocumentationOfLawsAndRegulations");
-        if(!Files.isDirectory(docs))docs=dir.resolve("..").resolve("DocumentationOfLawsAndRegulations").normalize();
-        if(!Files.isDirectory(docs))docs=dir.resolve("../..").resolve("DocumentationOfLawsAndRegulations").normalize();
-        if(!Files.isDirectory(docs))docs=dir.resolve("../../..").resolve("DocumentationOfLawsAndRegulations").normalize();
+        Path docs=dir.resolve("knowledge/raw-documents");
+        if(!Files.isDirectory(docs))docs=dir.resolve("..").resolve("knowledge/raw-documents").normalize();
+        if(!Files.isDirectory(docs))docs=dir.resolve("../..").resolve("knowledge/raw-documents").normalize();
+        if(!Files.isDirectory(docs))docs=dir.resolve("../../..").resolve("knowledge/raw-documents").normalize();
         if(!Files.isDirectory(docs))throw new IllegalArgumentException("PDF source folder not deployed on the server");
         Path selected=null;
         final String pdfName=name;

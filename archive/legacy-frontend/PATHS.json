@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "old_path": "ontend/public/assets/sakhtyar/heroes/account-hero.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/heroes/account-hero.jpg",
+      "sha256": "2ad15e33754dda51b881b9408e2b6e598afe1a10a7eb7799869f391291d11dda",
+      "active_candidate": "frontend/public/assets/sakhtyar/heroes/account-hero.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/heroes/cases-hero.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/heroes/cases-hero.jpg",
+      "sha256": "c4a48eda6f0035d2be6a03fa977f641fa6628904ef16ea1bbf4918d74773099b",
+      "active_candidate": "frontend/public/assets/sakhtyar/heroes/cases-hero.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/heroes/detail-hero.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/heroes/detail-hero.jpg",
+      "sha256": "475a607d7320c532bcd4dcf115e06ba20421c7dc3f610a7eea995170fa65e8ee",
+      "active_candidate": "frontend/public/assets/sakhtyar/heroes/detail-hero.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/heroes/users-hero.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/heroes/users-hero.jpg",
+      "sha256": "9ec612cb03c1ce0f9f4820ba0a07eb1f108712eb4b2f44eaf5dcbda3003323d8",
+      "active_candidate": "frontend/public/assets/sakhtyar/heroes/users-hero.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-01.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-01.jpg",
+      "sha256": "510dbb1f4fd79d94d2268a484de6077b22918e08ce59f03050abd92d9bd72bd9",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-01.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-02.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-02.jpg",
+      "sha256": "fc3eb99c347939eb40604e12033f3e64c12d3e37ceb506e284ab000ce67e3f97",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-02.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-03.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-03.jpg",
+      "sha256": "d5261feb625018081152094a637ee70d230e3c925ea16902fef9cdbedcd29b07",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-03.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-04.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-04.jpg",
+      "sha256": "13ae74d8ce5920c3bda3e47d22a4b075f3c43be97d4dfc99f882861753ddd190",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-04.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-05.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-05.jpg",
+      "sha256": "4fb0bb293b8d2c71b5f1aa9bcecb41e32bb3e671f5fe7c4e224327f252d33e76",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-05.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-06.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-06.jpg",
+      "sha256": "671078c0279fe826987119ca168f8f9fe64048729f74237e02d721afc646f67b",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-06.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-07.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-07.jpg",
+      "sha256": "f1770e1eed202cfed178231cb96f5f0c45006a326c541e49f4e633ccc169b5c4",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-07.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-08.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-08.jpg",
+      "sha256": "24de48404e8953a587d6488e73f8d31eb13e2e6f0d504791e5ea8fa6b58943fd",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-08.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-09.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-09.jpg",
+      "sha256": "3bec8c0e9fbe1fbc2b7b792d6ab0b80e1a836a9a36db721c5a6048f285986c92",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-09.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/public/assets/sakhtyar/projects/project-10.jpg",
+      "archive_path": "archive/legacy-frontend/ontend/public/assets/sakhtyar/projects/project-10.jpg",
+      "sha256": "061855923df4c606ccf9d3e18acecfc421fde3b3c231b8fb6938e8eaad7773dd",
+      "active_candidate": "frontend/public/assets/sakhtyar/projects/project-10.jpg",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/app/AppShell.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/app/AppShell.tsx",
+      "sha256": "2dd4f9b53db1252e8b1c7631e39309dcbc9bde18bdaa26071231bdb014b80a6d",
+      "active_candidate": "frontend/src/app/AppShell.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/features/case/CaseOverview.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/features/case/CaseOverview.tsx",
+      "sha256": "47b9bb6673e62a7ec4841047a00b7ab5567321665e5b61d97e162d282caa39e7",
+      "active_candidate": "frontend/src/features/case/CaseOverview.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/features/case/PropertyMap.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/features/case/PropertyMap.tsx",
+      "sha256": "d330b1baf0559db843dd5b2aeca9d153bafd351cabf4006ea283f5cb5352a3f8",
+      "active_candidate": "frontend/src/features/case/PropertyMap.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/features/case/PropertyPanel.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/features/case/PropertyPanel.tsx",
+      "sha256": "68458c8cdd129f707e18c9cb1d06f46c9f13041b3b81600a53edea120e6a9c60",
+      "active_candidate": "frontend/src/features/case/PropertyPanel.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/pages/AccountPage.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/pages/AccountPage.tsx",
+      "sha256": "e35f0f6364fff4efd8640d7457008532b3d4bf458a3631fbc7aa31e136eb3089",
+      "active_candidate": "frontend/src/pages/AccountPage.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/pages/CaseDetailPage.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/pages/CaseDetailPage.tsx",
+      "sha256": "e172fc69398efa7943619f0f31bb32137f8e1a211aad0ae966b8d053f6a4811a",
+      "active_candidate": "frontend/src/pages/CaseDetailPage.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/pages/CasesPage.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/pages/CasesPage.tsx",
+      "sha256": "5b64e442c25bae08bc43e93bbcf4158e72905092aa9cbd5e612f295b0ad19db2",
+      "active_candidate": "frontend/src/pages/CasesPage.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/pages/UsersPage.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/pages/UsersPage.tsx",
+      "sha256": "ce79d960dbc3dccf660e869b6a6a02eb85c28175c953f48cfb55328057ea4b03",
+      "active_candidate": "frontend/src/pages/UsersPage.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/styles/global.css",
+      "archive_path": "archive/legacy-frontend/ontend/src/styles/global.css",
+      "sha256": "5e8ac786f8fae91f422b4fbd91a57f3cc6c23126c7a7ed926c072e897e11fdef",
+      "active_candidate": "frontend/src/styles/global.css",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/ui/PageHero.tsx",
+      "archive_path": "archive/legacy-frontend/ontend/src/ui/PageHero.tsx",
+      "sha256": "a1be6dae35926ae4e65f3d7e305c02ad9256263ddd01a3986d2a8b8798cd6c18",
+      "active_candidate": "frontend/src/ui/PageHero.tsx",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/ui/antdTheme.ts",
+      "archive_path": "archive/legacy-frontend/ontend/src/ui/antdTheme.ts",
+      "sha256": "111c1df0b7221f92396dcd19b5423a88440c506c6da1b985a8dc42d18df93b45",
+      "active_candidate": "frontend/src/ui/antdTheme.ts",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/ui/presentation.ts",
+      "archive_path": "archive/legacy-frontend/ontend/src/ui/presentation.ts",
+      "sha256": "e3cc6449c00260989004d50292db2678d21b1aa47fe19b5acf544ad4c7357475",
+      "active_candidate": "frontend/src/ui/presentation.ts",
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    },
+    {
+      "old_path": "ontend/src/ui/projectImages.ts",
+      "archive_path": "archive/legacy-frontend/ontend/src/ui/projectImages.ts",
+      "sha256": "364bb4b9f81373d810b983413ef23f1d296efb57a458067ed048ba9bfc7a0d8d",
+      "active_candidate": null,
+      "decision": "preserve-inactive-alternative-no-overwrite"
+    }
+  ]
+}

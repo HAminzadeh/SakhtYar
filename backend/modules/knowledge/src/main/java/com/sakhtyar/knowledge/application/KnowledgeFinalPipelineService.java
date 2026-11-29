@@ -61,14 +61,15 @@ public class KnowledgeFinalPipelineService {
         List<Map<String, Object>> docs = selected(executionId);
         int processed = 0;
         for (Map<String, Object> d : docs) {
-            Path file = Path.of(String.valueOf(d.get("absolute_path")));
+            String inventoryPath = String.valueOf(d.get("absolute_path"));
+            Path file = KnowledgeSourcePathResolver.physical(repo, Path.of(inventoryPath));
             String hash = String.valueOf(d.get("sha256"));
-            UUID documentId = ensureDocument(executionId, file, hash);
+            UUID documentId = ensureDocument(executionId, file, hash, inventoryPath);
             List<Page> pages = runProcessor("native", file, List.of());
             for (Page p : pages)
                 upsertArtifact(executionId, documentId, "RAW_PAGE", "document.extract.native", "0.19.0", p.page, p.quality, p.text, null);
             int chars = pages.stream().mapToInt(p -> p.text.length()).sum();
-            jdbc.update("update knowledge_intake_inventory set document_id=?,page_count=?,native_chars=?,updated_at=now() where execution_id=? and absolute_path=?", documentId, pages.size(), chars, executionId, file.toString());
+            jdbc.update("update knowledge_intake_inventory set document_id=?,page_count=?,native_chars=?,updated_at=now() where execution_id=? and absolute_path=?", documentId, pages.size(), chars, executionId, inventoryPath);
             processed++;
         }
         return processed;
@@ -93,7 +94,7 @@ public class KnowledgeFinalPipelineService {
         int pagesDone = 0;
         for (Map<String, Object> d : docs) {
             UUID doc = (UUID) d.get("document_id");
-            Path path = Path.of(String.valueOf(d.get("absolute_path")));
+            Path path = KnowledgeSourcePathResolver.physical(repo, Path.of(String.valueOf(d.get("absolute_path"))));
             List<Integer> pages = jdbc.queryForList("select distinct page_from from knowledge_source_artifact where execution_id=? and document_id=? and artifact_type='RAW_PAGE' and coalesce(quality_score,0)<0.25 order by page_from", Integer.class, executionId, doc);
             for (Integer pageNo : pages) {
                 List<String> decisions = jdbc.queryForList("select status from knowledge_ocr_page_review where execution_id=? and document_id=? and page_no=?", String.class, executionId, doc, pageNo);
@@ -396,8 +397,8 @@ public class KnowledgeFinalPipelineService {
     // V33 created the physical table first. V39's CREATE TABLE IF NOT EXISTS never
     // replaced it. V48 adds the optional V39 metadata; V33's required identity,
     // source path and version fields remain authoritative.
-    private UUID ensureDocument(UUID executionId, Path file, String hash) throws Exception {
-        String canonical = file.toAbsolutePath().normalize().toString();
+    private UUID ensureDocument(UUID executionId, Path file, String hash, String inventoryPath) throws Exception {
+        String canonical = KnowledgeSourcePathResolver.historicalKey(repo, file).toString();
         List<Map<String, Object>> prior = jdbc.queryForList("""
             select id,sha256,document_version
               from knowledge_source_document where canonical_path=?
@@ -407,7 +408,7 @@ public class KnowledgeFinalPipelineService {
             if (hash.equals(row.get("sha256"))) {
                 UUID existingId = (UUID) row.get("id");
                 jdbc.update("update knowledge_intake_inventory set document_id=? where execution_id=? and absolute_path=?",
-                    existingId, executionId, file.toString());
+                    existingId, executionId, inventoryPath);
                 return existingId;
             }
         }
@@ -430,7 +431,7 @@ public class KnowledgeFinalPipelineService {
             """, id, correlationId, canonical, name, extension, hash, Files.size(file),
                 nextVersion, previousId, media(file), file.toUri().toString());
         jdbc.update("update knowledge_intake_inventory set document_id=? where execution_id=? and absolute_path=?",
-            id, executionId, file.toString());
+            id, executionId, inventoryPath);
         return id;
     }
 

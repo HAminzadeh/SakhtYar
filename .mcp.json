@@ -9,7 +9,7 @@
     "sakhtyar-context" : {
       "type" : "stdio",
       "command" : "cmd.exe",
-      "args" : [ "/d", "/c", "claude-context-engine\\context-server.cmd" ]
+      "args" : [ "/d", "/c", "engineering\\context-engine\\context-server.cmd" ]
     }
   }
 }

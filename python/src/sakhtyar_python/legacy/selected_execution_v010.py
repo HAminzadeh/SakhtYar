@@ -7,9 +7,8 @@ if str(_SAKHTYAR_PYTHON_SRC) not in _sakhtyar_sys.path:
 import argparse, json, os, sys, uuid
 from pathlib import Path
 
-REPO=Path(__file__).resolve().parents[2]
-sys.path.insert(0,str(REPO/"tools"/"knowledge-preparation"))
-sys.path.insert(0,str(REPO/"tools"/"persian-intelligence"))
+REPO=Path(__file__).resolve().parents[4]
+sys.path.insert(0,str(REPO/"python"/"knowledge-preparation"))
 
 from sakhtyar_knowledge.db import Database
 from sakhtyar_knowledge.config import PIPELINE_VERSION

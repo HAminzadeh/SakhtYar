@@ -20,7 +20,7 @@
 | `Phase02RestrictedIsolationProbe` | اثبات محدود چهار جدول با principal فیزیکی TEST | هویت SQL عمومی/`set_config` جایگزین login restricted نیست | P0 | reuse؛ محدود به CORE | مشاهده دو Workspace مستقل |
 | `SecurityConfig` | کیفیت برای QUALITY_VIEW، سایر عملیات کنترل شده | catalog امنیتی جدید باید USER_MANAGE را مستقل بررسی کند | P1 | controller با deny-before-query | Mock MVC/controller tests |
 | `application-production.yml` | Flyway خاموش؛ اسرار explicit و cookie امن | deploy migration باید operator-approved باقی بماند | P0 | بدون تغییر | source audit |
-| `scripts/validate_migrations.py` | بررسی نسخه‌های پیوسته و duplicate | محافظت از ۶۶ نسخه committed و drift محلی مستقل نیست | P1 | ابزار جدید هشِ Git و نسخه | unit/offline test |
+| `scripts/testing/validate_migrations.py` | بررسی نسخه‌های پیوسته و duplicate | محافظت از ۶۶ نسخه committed و drift محلی مستقل نیست | P1 | ابزار جدید هشِ Git و نسخه | unit/offline test |
 
 ## طبقه‌بندی ابتدایی جداول
 

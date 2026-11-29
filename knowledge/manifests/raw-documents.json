@@ -1,0 +1,2036 @@
+{
+  "schema": 1,
+  "baseline": "129e62912f968bb0a24cc8be39d03423a8529220",
+  "files": [
+    {
+      "id": "fb2533b4346ee02d5dbdd3d05e3494c8d1dabfda8b153df75e183ee4ccf67580",
+      "old_path": "DocumentationOfLawsAndRegulations/DetailedPlan/tarh-tafsili-tehran-1.pdf",
+      "path": "knowledge/raw-documents/DetailedPlan/tarh-tafsili-tehran-1.pdf",
+      "sha256": "06d1ea3b3168d733ed82a2d0d14a3767c5ed832d24a95aca6e14d3ee86fc185c",
+      "size": 2937118,
+      "category": "DetailedPlan",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "1b3b5dc94b21ba0176d211658c61ccb5da90f28b5c778d2b730c76296b136ca5",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/AnalyzeSaghfArshefooladi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/AnalyzeSaghfArshefooladi(DrMostafaNajafi.ir).pdf",
+      "sha256": "f2986131d929722d556b09b680ef2a3eeae4514db1824221e2aa1210eade5732",
+      "size": 448433,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f28f82c136e9cb6a746aa696401260b7d5c20c76f742f13dfd5c8c68275ceabd",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Arazi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Arazi(DrMostafaNajafi.ir).pdf",
+      "sha256": "31d9fa92a4f0b49fbc0ab77cdad920b227f2b71ea936c023f2906660fb93b832",
+      "size": 415506,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "463ff6cb83014f46216a6556deae993a94422044f29544feb03c3bd6f2071e68",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/ChNezaratFuladi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/ChNezaratFuladi(DrMostafaNajafi.ir).pdf",
+      "sha256": "964faa293357c93fc26b8174a6a03cd8d7d4d951db16819653daa34bde47a8a7",
+      "size": 542963,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "526781811a1528056440a5bea4ce26cb8ce0d963f7395c25bc9fdfb8758068ae",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/FMEAProject(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/FMEAProject(DrMostafaNajafi.ir).pdf",
+      "sha256": "ff655c5f21e1165737979924ab1641d53340a92d6a4c723104b4dea88e7f76e3",
+      "size": 485786,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "70b98254f11026664ea3189b76ad7657cc595eff81350094e092bd211a55eb51",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Javdvaltirchekargahi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Javdvaltirchekargahi(DrMostafaNajafi.ir).pdf",
+      "sha256": "d1f937d66814405c8500b6dad559eed57fa3bbf18815515d0aa9292fa806703a",
+      "size": 352687,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "cbd19945bb113428cd0b8f97459117d7c12127b3d22824273f26d1e4aec01548",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/KalafArzi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/KalafArzi(DrMostafaNajafi.ir).pdf",
+      "sha256": "9f054e7eef7efc617ff68d9515766c847d363332837488b8bd7baf8482ce2f87",
+      "size": 211637,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "4d9a92869b5dbe762bdc0b74651ebeb5c0edb40c446c39a44186af86a40d4757",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Kolliatbar(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Kolliatbar(DrMostafaNajafi.ir).pdf",
+      "sha256": "2dce766ce8dc60fdb55a280fbc6f8dfdac93eea691f4945eb06b12220345b1c0",
+      "size": 329887,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "cc387d4fe46e56e75cbafd38661f6c3eb3b03686085503383ee4a062f7bf98ae",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Made100(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Made100(DrMostafaNajafi.ir).pdf",
+      "sha256": "100d8ad275f150e79a63f33cc05210cafc9325ed87824695379467a3d45b3f1f",
+      "size": 616526,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "d629ad40c78a5b383a15dcc359b0b8bbb0b03ff454253d50749f01e0470521cb",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/NilingKhak(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/NilingKhak(DrMostafaNajafi.ir).pdf",
+      "sha256": "6c706c30dcc8158f2f92be96c1bda696e384366ca44eea5e7d787324858c9e2e",
+      "size": 487831,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "e82ddebf58cc8e0e01661c7ddd97c6584b2d4964a3d70668ad1ea07360a943b3",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/RahnamaSazeh(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/RahnamaSazeh(DrMostafaNajafi.ir).pdf",
+      "sha256": "6a8355b147b82dacdfad5ab96c75844dc9535a12cd86000562e4c8f9357c421e",
+      "size": 626170,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "fdf388b4329aeb2171d4623969b0f1f1c4f25255d8005be41fd6d1bd40970e7c",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Rusta(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Rusta(DrMostafaNajafi.ir).pdf",
+      "sha256": "199a9a57671a143cdde1a002d450300afa8983a2936c0fdc8ec1248fd8662967",
+      "size": 342732,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "59c24408dc79863f0501dcc3bc843a1990678f8522de106843011d2c3f48f9f3",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Sabt(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Sabt(DrMostafaNajafi.ir).pdf",
+      "sha256": "ff3de958e38a94e5fb0e826b38378b41e6ebcc604c4b096b2239747708a0123c",
+      "size": 613693,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0598b82cd3ad67428c2e577b34986786f55d8baf212dd9197eb980230e981bd6",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/SabteMelk(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/SabteMelk(DrMostafaNajafi.ir).pdf",
+      "sha256": "3fb67df5c2c2b4be679d34ec846315099962e9f902e7fd3a15cdbba63de9cc0f",
+      "size": 208834,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0abeedab3d7763beeac268628476540f2825f14591ef1246642099b7c7729279",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Sabti(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Sabti(DrMostafaNajafi.ir).pdf",
+      "sha256": "f7b8ccafc57fd693e508060ee0a8aa86b411650757d04f78dc7a4a50307388a4",
+      "size": 178994,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "024aa0f4337fb24f0b85fc38e1bdfb2f7cac52949c528ce8de75333b93265ae0",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Tirdahaneh(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/Tirdahaneh(DrMostafaNajafi.ir).pdf",
+      "sha256": "1f6a7f27fd13a1052a0c5f933c554a4aa8cb1a1a3ce7da7a275b2d6ce3f0f7f5",
+      "size": 319929,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "bda215d7ae3336c5712aeff142a56bcaec23645a80826e0dda4bacefc06707e3",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/bargozarivatoziasansor(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/bargozarivatoziasansor(DrMostafaNajafi.ir).pdf",
+      "sha256": "4918e8ca2d292e8d870429eed80264e2785698d49fc94c75735512d85be6a1be",
+      "size": 479410,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ae8bbe2d7f47cd9e6663903bb1f199a6a833edc669de1c4288df030d2370f345",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/charttarahaisham(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/charttarahaisham(DrMostafaNajafi.ir).pdf",
+      "sha256": "8075a512969744c6854426724e2321eb007e4cb818a1963d54e97f5213bd7a0b",
+      "size": 24188,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "d6f0233ac79d42340e835bb27b284e3665a59198df82d82d6ee9a31dafaf1673",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/prijeh,eterevabaravord.mesalMAli(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/prijeh,eterevabaravord.mesalMAli(DrMostafaNajafi.ir).pdf",
+      "sha256": "5716bdfa70078db3f92d2e5ec07578ed2a11357e45ca495a9d52fe80e93e774d",
+      "size": 272887,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "31eef8249efb8fe45268419232673cc148e729f2000dbd037935d3c997d6cb80",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/tarahisaghfkampozit(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/tarahisaghfkampozit(DrMostafaNajafi.ir).pdf",
+      "sha256": "a960574aec64648b76f6482b2891f0d96b2a34f81fee7cfebf024eff049e6996",
+      "size": 335027,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "e7fd3338d86053ab7a9bbed94e51b6165e95550ad9eac49a5d048694bd33cb26",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/tarakfoghisabzsaze(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/01/tarakfoghisabzsaze(DrMostafaNajafi.ir).pdf",
+      "sha256": "37f6a8e5862a6b3018db09ec2a62b4eda627f8a0a0b8f000d8a215f53d22cd03",
+      "size": 245883,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "5b963ebbadca10f55cef852dd9adfd2890bfdaa415cfa3d77cb6ac45f3251fe4",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Anvapey(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Anvapey(DrMostafaNajafi.ir).pdf",
+      "sha256": "bb81a8b3246bd171ef58aebc427af31b2fc817844649789e2b1f93226db9f76c",
+      "size": 1304400,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "382d964a16c85d31556972f267386027c95cb3dd36c9a9773091afd8018d97f5",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/BahrevariEnergy(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/BahrevariEnergy(DrMostafaNajafi.ir).pdf",
+      "sha256": "2a9166400d4309f889d11b14a1f7d3ac992f0e5f2d9d1b9a88ccdadf0bb0893f",
+      "size": 1429355,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "55da8a5e99865bc3d5d716efd0fcc545042270bf93cc917c27ad91fc24e71ac5",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Beton2(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Beton2(DrMostafaNajafi.ir).pdf",
+      "sha256": "16f5e2b0554100873fecdd1863fd1c56ae192cd4df386eaabc635575c196c3fe",
+      "size": 1002593,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "261eb28b8af5715a4c09ae91a47d3d9ff861cb04eb04f5872d7ff71e3c7df5c1",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/BimeMasuliatMadani(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/BimeMasuliatMadani(DrMostafaNajafi.ir).pdf",
+      "sha256": "4b50f35a92bf4dfcaf0d21ee2f116f5d159780d6057ae0f9414e660fc7ba4528",
+      "size": 1099530,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "b072452dae0fe1f10055c413752cf4da2eadad1c0c85f748dc7e4a9d7bd42977",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/DesignofTimberStructure(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/DesignofTimberStructure(DrMostafaNajafi.ir).pdf",
+      "sha256": "f09549720e04f0a2b706e17129311bf9a5e89c72adb7c60f832a81b234f843a3",
+      "size": 731629,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "8612f43e0ea02f1867f137ca9f1d6d485d61b43d34fe9b9de9c98652b14289dd",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/DivarBoreshiSazehFooladi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/DivarBoreshiSazehFooladi(DrMostafaNajafi.ir).pdf",
+      "sha256": "d6691486a796f9a405eecd990466cffefac37061a8b6c482fc01e3464aba5759",
+      "size": 1102943,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ee099a52949ab0613e6a956f198e85d2f912a87b2a334e03b72b99565578f700",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Driftsakhtemancontrol(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Driftsakhtemancontrol(DrMostafaNajafi.ir).pdf",
+      "sha256": "b0870046938cd130876267437df134ad5ddbd514a953c118af07b2bf569a6c73",
+      "size": 942291,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "1e08ee81bbb678d9d66900dfaad5f74d2374d3135aa7dee94823aa6b31515db8",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/EjrashamDarja(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/EjrashamDarja(DrMostafaNajafi.ir).pdf",
+      "sha256": "18e7fe7d23b91d258dbf0b68cc36e1d3052a05bb6c2d9837d379de689d57a43a",
+      "size": 653039,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "3237ff1f7e850f1aa5125478aa2d0b43f24511c5d489be106ee8299b4f2929a5",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/FireFightersVol3(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/FireFightersVol3(DrMostafaNajafi.ir).pdf",
+      "sha256": "20a319fcf22b8f036f1a16993054f6663e2ec413d53c22bb7237f1bd09ca6606",
+      "size": 859611,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "afe5f662919d0e7370612c189387c646754daba877c9a9b03845473898646f0f",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Foladimorakabdivarboreshi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Foladimorakabdivarboreshi(DrMostafaNajafi.ir).pdf",
+      "sha256": "6d6854ce395dc8071db14c2a2e63f9838b61830438ddbae5ecfdf1e24d8159e5",
+      "size": 1164951,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ae90b050ae525e783bcd41e6d0a1fbcdf15403cde546e257d85d9dd0e441d853",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Masaleh(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Masaleh(DrMostafaNajafi.ir).pdf",
+      "sha256": "e3bf036db133db6d86beb6e25fd81fee4d04f109c9d1a0a63af93830018bdd6c",
+      "size": 854223,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "3c9e20eba4ffe5c3de09984b47baa7007cf88ef1bff84b23a8d2c1f7ec0b9e97",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/NalDargahi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/NalDargahi(DrMostafaNajafi.ir).pdf",
+      "sha256": "ade46fab14886f8b9e7a2b8e74de35334dd5e8d1df4e6d169cd05d0c55fae0c2",
+      "size": 1183739,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "dd36bb9b1afeb3de300489ed85547fc85f2bda3ea1deec5eeefd9ce63f04985b",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/NezaratBarEjra(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/NezaratBarEjra(DrMostafaNajafi.ir).pdf",
+      "sha256": "2886dbc266b877b812eb36f1202934d26817490c2679636d76551e68f5c630e9",
+      "size": 766680,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "64688cdf85f58362d317a0b13e47e5f82590506f08c152c857f4421a609361eb",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/RahnamaNazer(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/RahnamaNazer(DrMostafaNajafi.ir).pdf",
+      "sha256": "6533e9ea49285e089aa977704642e563e557a1230bbdebccffa0d26337fe9d56",
+      "size": 1133120,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f6c5ad433a243faf18d68422f753e9daceac660f1396bed9965b748763fbf642",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Tarahikhiztarak(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/Tarahikhiztarak(DrMostafaNajafi.ir).pdf",
+      "sha256": "67643cca3943ca4192da753d940b85fbae823d1b6772ca8b4c5ec7b1e31a220b",
+      "size": 768626,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "63f141ae2eea988eb6328a53f56d803d34b1781cbae3c8db29656bb7efb62d23",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/VasleMekanikiArmator(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/VasleMekanikiArmator(DrMostafaNajafi.ir).pdf",
+      "sha256": "e4233503e4821ee7d369f08fc9c0c218c44b5574fac2bd49f6312a38f584bbea",
+      "size": 890281,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "b1f4a3ed183d372fcfc8e56bd05f59b0b3e35b8467cfc000046ad079cd9e04ab",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/VazayefMojri(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/VazayefMojri(DrMostafaNajafi.ir).pdf",
+      "sha256": "58aec63c0f9044bd1779454b55de2fe84380117d0a6b52dc5e519d4a612c635f",
+      "size": 1328172,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "cb82d84d46eccb427eee5b5d037b2b5da527095e84b64a5340f9b26b1e2f3ffe",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/asarzelzelehvapaslarzehh(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/asarzelzelehvapaslarzehh(DrMostafaNajafi.ir).pdf",
+      "sha256": "6d3b1006d03dc139ac0d15e45a32789d6aea608a0d1d6256f48875d553371802",
+      "size": 845569,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "9b4da5b1c1505a9f57574917361d3cd01a18e606071992e96f1d169a27fed801",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/shedSabzsaze(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/02/shedSabzsaze(DrMostafaNajafi.ir).pdf",
+      "sha256": "375f86830a92179486f2834f598e0064a117fd63a46f4d324c15e1e785c4dbdc",
+      "size": 983778,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "2bbaa615119aa6823a24ed7931e29f145e9b6d97daa78bcd07662021115445fd",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/AnvaDivarHaeeel(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/AnvaDivarHaeeel(DrMostafaNajafi.ir).pdf",
+      "sha256": "d73b4d88a70bca283de2a951bbea09a0895604a5f76bd97550629dfb596b79c3",
+      "size": 2190684,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "3674533b5b5a78a04ab76d58c39f110d59547dee504bdf6bc047969df230d050",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/ChGod(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/ChGod(DrMostafaNajafi.ir).pdf",
+      "sha256": "2420c0d5a8237916a3bec77f8c2c08e53a539e8fc91e2d22520bf2fb60476dfd",
+      "size": 1540227,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "1bc11ebd06d5fbe13d73cbed5b142930b47ad6c40be3a2301b62a02c82725143",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/ConstructionMethods(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/ConstructionMethods(DrMostafaNajafi.ir).pdf",
+      "sha256": "ee0056e9c20f363996099a1f8dcf85d658efda983a51196825592f3795e681d7",
+      "size": 2425843,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "7f48a05b1541f80800385324ac804faeda5ffcd9c568233a74674199bfe4ae6d",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/DitailEjraei(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/DitailEjraei(DrMostafaNajafi.ir).pdf",
+      "sha256": "5226dbc0464909e5ae38e9313e5c0560d426160fe510360b1481d2edc1822149",
+      "size": 2233574,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "982992775bff1a08dc5c1790f627195cf198b5bdf4894cf7a33f3f1f35b3ca8c",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/DivarBoreshiii(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/DivarBoreshiii(DrMostafaNajafi.ir).pdf",
+      "sha256": "82623141e78c6ed6b099d13019f33b346b2267faa30446f704e4d2c90ab1da45",
+      "size": 2056673,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "9aaf2808f968c63702b4c59d4325a412f11a7a2c9c3a2023d0c4c7dc2f4bddd5",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/Ghabfoladisabok(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/Ghabfoladisabok(DrMostafaNajafi.ir).pdf",
+      "sha256": "afd2b773d2b40ec414a55c1c773ebcc870da06dc1b18bc3dbb30e14c0326e948",
+      "size": 1528151,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "c7c12ec590bf1b53712952d3d4e11f4f1cbe2228d58ddae8a1d22877b4ed2c00",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/M16(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/M16(DrMostafaNajafi.ir).pdf",
+      "sha256": "b2832d542c2456f209fa77928044b45b8671e37cca505b000c84a9b7fe595b26",
+      "size": 1853792,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "27ec260b491231c37251d6a4f9ecd7ea2d07d2e2de2e6d73957cc0c7c82f1c82",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/MetrevaBaravordBaha(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/MetrevaBaravordBaha(DrMostafaNajafi.ir).pdf",
+      "sha256": "459339d7b9097d46a636553650db842c6cf5402dc2b3be3b8305da5fb1b900d3",
+      "size": 2092678,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "588df5e270cf0c1f5825261ddaa7183606f27b262561adda1d80257203d09c3c",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/NokatBetonMosalahSazeh(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/NokatBetonMosalahSazeh(DrMostafaNajafi.ir).pdf",
+      "sha256": "5eb199c68dafab7b3c1b72b5f606483d50cf71f4295a98887be9ce0c94b26a80",
+      "size": 1791970,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "978774249fa15587660eb1ac39fdfd4c5a893d855c0528fffb18786e65bb18ed",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/ReBuildFoundation(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/ReBuildFoundation(DrMostafaNajafi.ir).pdf",
+      "sha256": "2c4052ef580687ffb90d4cffba65b37363b82d54b27e92fb73cf98d456cea158",
+      "size": 1624503,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "96412d4368a04276fb104dc69dddf6079597f129de2c73d5ea933a360b7a9a79",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/Rudkhane(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/Rudkhane(DrMostafaNajafi.ir).pdf",
+      "sha256": "7608672e7deca762c56c95ecb697311fdf81d890f550ade4f12719de2e816f2c",
+      "size": 1986176,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "6de11ec7d6c66fb8290d20c8480a61d8e45136eaa2d995c1359c7997be22476e",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/SHWALL(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/SHWALL(DrMostafaNajafi.ir).pdf",
+      "sha256": "c1e64d7427cb73a018cdd5d1a86a9646962d8486632a5381e9474e8103d544ea",
+      "size": 2149291,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "4658192d28cb98461b69c910940160bc2809de8f158ea67bb741c36a9f7e5417",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/Shahrsazi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/Shahrsazi(DrMostafaNajafi.ir).pdf",
+      "sha256": "4c304645778874531d4ba6f2e44c78a2691236b0b8bd04cf0245747ff0919838",
+      "size": 2198355,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "56d1214420038f618c6010871753f1c96b77022069cd6cbad21a2089ca50cc85",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/Suratvaziat(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/Suratvaziat(DrMostafaNajafi.ir).pdf",
+      "sha256": "08dab5c8505264220f98f5625a609234a15b3aecb04d8490df4df2dd739a3b8a",
+      "size": 2033271,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "c75128751d9509a08b5542fa070bbf459ab15972e4a0cac0daa84299516e2810",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/TajzieTakhirat(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/TajzieTakhirat(DrMostafaNajafi.ir).pdf",
+      "sha256": "841f7fa182766db70fffd5cf2a77c129b5986928a99f77ed9618b792761fe4b6",
+      "size": 1711273,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "50a2546797cb39771246058e9b96bfd853ee169fca9fc3b7138dac6e095a8756",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/etesalatmafsaliejraeii(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/etesalatmafsaliejraeii(DrMostafaNajafi.ir).pdf",
+      "sha256": "d4a47fc1f6b0590095647b175545139ca1a49af0671023beb052ed54f7b41a3f",
+      "size": 2161136,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "3a39e01da32d553ebda8328df2cbce48b3212ad0a063a96267e53feabd98efd3",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/jozvehkamelnailing(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/jozvehkamelnailing(DrMostafaNajafi.ir).pdf",
+      "sha256": "824300fe19f6608ff51f84a7864e44406603220cb85241ad0b4c6ae8d83c0455",
+      "size": 1862047,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "b3891262a652e533af9eecbaf2147a4acab9d2522f9762a1ae504cbd4a1b39b7",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/saghfhayepishtanidehh(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/saghfhayepishtanidehh(DrMostafaNajafi.ir).pdf",
+      "sha256": "ba78653c01d0656a31a36c176508b449906942b5151b722f7173a4cc94621f83",
+      "size": 1696877,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "02eb110363807e3239112a2b27fae894b6f4123b6e459539a7aa9113555afd51",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/tadilesaywaytolearn(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/03/tadilesaywaytolearn(DrMostafaNajafi.ir).pdf",
+      "sha256": "4fbad3b9cd449c73c4c1169fdb3fe7e257657a9c5003d468eb0cc188a6e59bf4",
+      "size": 2120195,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "308829d09c62ab74dc6671349cca0a7cc1a61738f52ab92d44906ed9dbf1fda6",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/AnalyzDivarBoreshi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/AnalyzDivarBoreshi(DrMostafaNajafi.ir).pdf",
+      "sha256": "eec516928219de40e6b0892fea46dad52c7799e3165aec935e2a39cdbd7df7b6",
+      "size": 3033589,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "4b24885f3d5cc7207eec7011f77d34e085456e70c099a0186d681f5597ad9681",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/BetonMoghadasi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/BetonMoghadasi(DrMostafaNajafi.ir).pdf",
+      "sha256": "82e0371a1a6238243942854c9ce52ef7adfd58e4057038643e229c5bd96b0524",
+      "size": 2495249,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0bef23e154c452ec787c71aac0ce50562a84fc2f9eb2a7a8d0236a007aeb83d2",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Betonibuldingerror(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Betonibuldingerror(DrMostafaNajafi.ir).pdf",
+      "sha256": "92f2fa74bd7b143a2ddb3989f7a2cf75f7e298113a646e4b21e7b274a4688f33",
+      "size": 3039821,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ea62aa3bb8cb11cae92cf4a561302b03e7f95b271380904416baa679de273d86",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/ControlProjectMusavi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/ControlProjectMusavi(DrMostafaNajafi.ir).pdf",
+      "sha256": "f10e1000f711bf679207ffa22933158a19e4ea6079a7aa806f875a2210ef682f",
+      "size": 3062631,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "c593185b9faa72e84db1e723bbf574321404c58c16427cd474862784a654fb6e",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Enfejaratotal(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Enfejaratotal(DrMostafaNajafi.ir).pdf",
+      "sha256": "9068976ed2c028bfa28c5c67428d391a7b9bbc8591df23a1f8f84eceafaf1b53",
+      "size": 2705076,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "21fedcd17c45d027390d7539c496da33c5439b1ceb111acc4554d7d6e4a0a654",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/JareSaghils(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/JareSaghils(DrMostafaNajafi.ir).pdf",
+      "sha256": "db40a6c4645dfa65d4a7ac8d372af387344450d719213c7e77a3bab2a982b604",
+      "size": 3388122,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "6354da5acdaee03483b72f688e5eed734bc2d3c4458536a43f2de1c8fcd73c61",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/KholasePeyrizi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/KholasePeyrizi(DrMostafaNajafi.ir).pdf",
+      "sha256": "09667c409531ff661343274e11a5ad5eb746f107a80cf286637a5a2aaa9fd862",
+      "size": 2428800,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "e6bb09fdd5beaacec701f7ff89853d4f898992b7fa7987bf78a59aca4cf2427c",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Kubiax(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Kubiax(DrMostafaNajafi.ir).pdf",
+      "sha256": "c806bb452be6487a1fecf553fb70748a60ccb25052523fd2ad917af8a4013b8c",
+      "size": 3574704,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "38d5b72a8f4e042c9bca3caa8a355385004a08d827deb10c3b2b56875574c1b7",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Moshabak(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Moshabak(DrMostafaNajafi.ir).pdf",
+      "sha256": "2489669a1bd657b20fcd0cedeff1604eacb95d6e76de3777ef651a948c3739cb",
+      "size": 3247969,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "3a22a809fd0b2ee53c9120c5e71760b1da0fc99a16f03675825dc97a6d990ffb",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/NamonazamiSakhtemanHa(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/NamonazamiSakhtemanHa(DrMostafaNajafi.ir).pdf",
+      "sha256": "ccc6be973012316b87e4c13c5f940ff14ec8806417c6e7dd6afb3a4118a5bea1",
+      "size": 2945857,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "1e0c2e0dd8faddd00dddddd41d2e39139e00a7d62a1d878c8c6081883a9bc554",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/PeysathiDastoramal(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/PeysathiDastoramal(DrMostafaNajafi.ir).pdf",
+      "sha256": "55b8cd9f182b53a9ec28f98cc321dd5dda2e599026736cd4e04a4de39d631719",
+      "size": 3069251,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "2de4f8123776ee723e7626f7484803be0b62ded77932acd72c9af5a7bf837e3a",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Pichomohre(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Pichomohre(DrMostafaNajafi.ir).pdf",
+      "sha256": "709f19d4a626a6c1968694d15f08c83aed8cbab76f75933b7da3b4daa8ea6824",
+      "size": 3149519,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "4fa120024da714c2a63acfdf5de0ac246b3fcad72bf5d8dd54f829d995b14106",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Sakhtemantasisatt(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Sakhtemantasisatt(DrMostafaNajafi.ir).pdf",
+      "sha256": "1c9f33491780f8daebd964d5167ccda298ce18418553d8c01d00cb0c3b969034",
+      "size": 4067994,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "405b5fce3741807563f6efb8fb6e14862fbc11054f2465c9f385a4d96011e63b",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/SazehayeFooladiTir(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/SazehayeFooladiTir(DrMostafaNajafi.ir).pdf",
+      "sha256": "bc0c39db936b2e6c7544e994a6ce600e109789988a209e0826bbd2f86fa4efeb",
+      "size": 2881359,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "746f2b42ad1c83cc10c62c6dc0babdab5173f2698372de5ee85bc1d18558545d",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/TarahiMemari(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/TarahiMemari(DrMostafaNajafi.ir).pdf",
+      "sha256": "db793b4c44460f3a1228373354199066ec4bc3801ca60832e276e4824445264c",
+      "size": 2531167,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "aad5a182e37786a217e4c88659e4ce843cffc128ec68565f055d01bfa0335bf0",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Tarahifooladisazeh(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/Tarahifooladisazeh(DrMostafaNajafi.ir).pdf",
+      "sha256": "e3a2b7506ff6f3c0ab9e436eeceb5fcadba66b909f756026eaf32e8ef0440f5c",
+      "size": 2472397,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f396b9c5c48850e2e1456953b33debe98f0121394c7874131273d6b8f5cd6488",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/ajzasakhtemannn(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/ajzasakhtemannn(DrMostafaNajafi.ir).pdf",
+      "sha256": "5ddae73383325826769760fc649990154d5236cdcd3d2a2a6aa8b13a8587bcd4",
+      "size": 3792915,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "7e3840909622f9d75bc5990e3b644d89b4c8093a931fd0f2af88a0949acb9de1",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/metreroozbehanii(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/04/metreroozbehanii(DrMostafaNajafi.ir).pdf",
+      "sha256": "c29d3496c78b02ecb7e45ce02648d2344e31cbf55c0fe658c8330c39b2e84cde",
+      "size": 2466857,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "004efb09734fd7bf8335cc2d80560c95f9cc0647a55b96d0085c2fa71ae74b3b",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/1tamimSAzeha(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/1tamimSAzeha(DrMostafaNajafi.ir).pdf",
+      "sha256": "82b3577e1048e33c13d0a3ef2d3e38255f7714a332f1224e1da9519fb43aa2cd",
+      "size": 6964205,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "45c77820ed05a3d83ac99e0f36b69cdeec9007d8e1fb7f4dcdc1d32cfdeb446e",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/AshnaeiBashahrSazi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/AshnaeiBashahrSazi(DrMostafaNajafi.ir).pdf",
+      "sha256": "568f51ff9cbd4e4b0982ee444a46c10bafbe44ab608b09f2312b394aeeb3eba4",
+      "size": 8172193,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "99cbd293ef399f159d5c1ba10641e0b2b0b835f3bdefd44dee4df9835b161004",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/AshnayiAsansor(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/AshnayiAsansor(DrMostafaNajafi.ir).pdf",
+      "sha256": "4556b3ae4d5da5737f94c8811912bc55c6b68f0ca54a3237fafeed4d08d5d31c",
+      "size": 5772671,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "c124b2674cbd54bd5d00eb1887427dedd1517ed94578a78e5584bc455fff762c",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/DalPasKeshide(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/DalPasKeshide(DrMostafaNajafi.ir).pdf",
+      "sha256": "d14055ffbfba5108bc53067e9498b1d5a45efedfc39818517a7bb95054510a84",
+      "size": 6526476,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f99517982359f8f874868eace530d5506832558d2a67190641dd8816ad7468a5",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/DarzEnbesat(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/DarzEnbesat(DrMostafaNajafi.ir).pdf",
+      "sha256": "11f35f73c6d1822bf383e033481de8345fcaa7d49f85a7026606888764efd6c4",
+      "size": 4392703,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "dace4533a2c495ff029c63937868627dc10154ca0ef9645d0bfeb368e11fdde6",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/EarthQuick(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/EarthQuick(DrMostafaNajafi.ir).pdf",
+      "sha256": "46a4f162aaaea276c8f7c536c46a6d919100220d1baf837409c20dcaf6091251",
+      "size": 4716186,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "52faf3c75abab76b5ed4a997aa98582f2e763c5747b4a4285882e7dff85b1776",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/ImenidarGodbardari(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/ImenidarGodbardari(DrMostafaNajafi.ir).pdf",
+      "sha256": "214c1ae5cec4f29302b4d5e0dd20b79b76f07dbd48091cce275e1a4b8b8f0f8a",
+      "size": 5545058,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "09810428ba981e793c50238b1a25a29531eca2bc3c72af5e99d754edc4337bef",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/JozveSteel(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/JozveSteel(DrMostafaNajafi.ir).pdf",
+      "sha256": "80a1956cb6b52c57d33d2dc565688c468ffdd71258bfbfa1774651aed9b6c0bd",
+      "size": 4930026,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ceaf0a9bc36fd6501a2bce4a9494ace0d483ad17145ec3398bab78050905ff44",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/JozvehHaltamirinMopey(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/JozvehHaltamirinMopey(DrMostafaNajafi.ir).pdf",
+      "sha256": "51bcac9d739a190970e5bc2660f9d2678efeb150f51c773ff39a4d14695d5131",
+      "size": 8140020,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "a0cc42e53583476ff4d530681136d61fb1aa0ed21f92a85dfc630f12afb0a460",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/M14(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/M14(DrMostafaNajafi.ir).pdf",
+      "sha256": "0a741ad7cdeeaf19c5bc807d3e14fc179510be0436d6d8de5c577a14a28eb5f8",
+      "size": 6150124,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f7b37595dd27a7c4aed5b1d57728352006b79362fceb47721ed000839c8665bf",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/MaharAjzaGheirSazehEi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/MaharAjzaGheirSazehEi(DrMostafaNajafi.ir).pdf",
+      "sha256": "d18757215dfb0f06169fbb45e264c6c00a7c2621f27cb83f7110a42ec25df367",
+      "size": 4198384,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "5a6410764df75550b1fe5c49f45f81aee02a529ffd75d8c532a94852a573c129",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/Miragar(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/Miragar(DrMostafaNajafi.ir).pdf",
+      "sha256": "c4b8350bc27df3650e758819241debd5d108c344db675a3830897078d229855c",
+      "size": 5436524,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "6a039e3c74439fe04ff61044976f073fff4184d3bd5a32eac1359d1721de66b0",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/Namasazi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/Namasazi(DrMostafaNajafi.ir).pdf",
+      "sha256": "f69d444229dbf7b60ef032843886029a566092842a1b34649031894e670578d3",
+      "size": 5691172,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "73b9397c7b577de389f5a92ce18b336371789d69cce372572bc6c6c6316eefe0",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/NezaratFelezi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/NezaratFelezi(DrMostafaNajafi.ir).pdf",
+      "sha256": "3f9b2cda5d04ed1f096685edc3a889467373ab8aa19a663a92e9b0c8384e860f",
+      "size": 6442093,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "9b8887cb967f45351388708f486c447d96da5625f1dc51f638394b03c328d341",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/PrestressedConcrete(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/PrestressedConcrete(DrMostafaNajafi.ir).pdf",
+      "sha256": "63b14ea86ffe434ee8fa76e29add869406a10845640bc8b9829524fcbbcbcadc",
+      "size": 5117741,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "77c6080e6e44f636e7e4c0b1225187be180821472f53fb21b34fcf2872291356",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/RahPele(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/RahPele(DrMostafaNajafi.ir).pdf",
+      "sha256": "f8513c3cff213e0f5a52d2f63d1751c7309ad2f4c975b0ffb9ddfb9545c812bb",
+      "size": 7151572,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "29f6f6d1b706c3bd61bed0d27ac82ab5ebe45aab0235b852af023eb41cdafd45",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/RahnamayeAnjamprojeFolad&beton(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/RahnamayeAnjamprojeFolad&beton(DrMostafaNajafi.ir).pdf",
+      "sha256": "49b31005c3beb7788c9e3a8ceaf492bbed51867d2e3a690e2b5b509ab2332924",
+      "size": 4080022,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "1e31ba86c28ec48b5cb1892f7b6a09f5104c9f3dca2533114e05a99efe7abd02",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/TasisateMekaniki(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/TasisateMekaniki(DrMostafaNajafi.ir).pdf",
+      "sha256": "f343dcfe746d276853592ffb31ffb858e5cb5b96a7506ce98eec96b2106a6ac0",
+      "size": 7944614,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0025aa4ad4d4cc7d98d5509a80b6117b94cb902d64e17c363c18749a98428215",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/golafshanitahlilsazehh(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/05/golafshanitahlilsazehh(DrMostafaNajafi.ir).pdf",
+      "sha256": "a9ed18af78003d1e9c59c3490c5529dd328babc768a8dcb2e5b1b265294c4d68",
+      "size": 4790283,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "75488670bded83e63fe25bb0ec58b7864549e433fbf6744bbe6e572b0807854c",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/0ta100(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/0ta100(DrMostafaNajafi.ir).pdf",
+      "sha256": "a965652f1ed5d2a0e2c7a2a6306b13357ba5648d4fd4045ae643ddb2086715ed",
+      "size": 19108288,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0e31673d0d2f63d68c66d95ee390fabd0f5ad2fc7825c736a90d8d9527f53c8a",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/2800(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/2800(DrMostafaNajafi.ir).pdf",
+      "sha256": "341c7bcd3e3185f125f1468d291132072f0e91435ee5a08d7cc1817e99bb9882",
+      "size": 12255505,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "45596d4754682a6cff5df7657bf87d4246d39e86bcb365ccb28fd8222bb26368",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/AnvaMasalehSakhtemani(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/AnvaMasalehSakhtemani(DrMostafaNajafi.ir).pdf",
+      "sha256": "752b7ab3ed9f06c36c158d529688c8fc92c32eb2664ea079570f2fa2ca1eeee2",
+      "size": 14793271,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "08ae1932f62df708f1db09a67f5c446eafafd4d56a2d32d6ab321cfa3baf5458",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/AshnaeeUboot(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/AshnaeeUboot(DrMostafaNajafi.ir).pdf",
+      "sha256": "46fe1802723c2a2a3aee1b54d8a7b3fc7841300c9a298a96eb1787749bfe9188",
+      "size": 13255452,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f3b18c1a8bd55acc0055bbd7e3a4e864d132b0266aadd84af634e826ce356c90",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/FluidMechanics(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/FluidMechanics(DrMostafaNajafi.ir).pdf",
+      "sha256": "01268b10bfe0935c78307ecf0420025589d6dd0cb2d8ff5237e058ab6c465ad5",
+      "size": 17078758,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "2bbadd53829ba737a703774614e8e743da93fee8a2dc4bf8fd37a12299dbf236",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/KarbariZamin(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/KarbariZamin(DrMostafaNajafi.ir).pdf",
+      "sha256": "e532d0c9842133398dc7903435e674ddc9ca81030d49363a73100c31d0a71d41",
+      "size": 10760728,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "a548765802234ebf8ce879a540fbffc98885cd086457fc3f6e1b9772566d7ec6",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/Mabhase19(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/Mabhase19(DrMostafaNajafi.ir).pdf",
+      "sha256": "88e1feea67ea2f6bde0c8fa9d50dfc252b679f9e7c6bb69033d860b1534e3e57",
+      "size": 8644721,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "aedf9486e31c3ffc533b6fb9bb17a756d437e5f69dc20651147150ba4439dc57",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/ModiritaVamoghararatPeyman(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/ModiritaVamoghararatPeyman(DrMostafaNajafi.ir).pdf",
+      "sha256": "f9d1458b3e74c5e935ac26712aea6e298e332c37679de0f523bb58b802f93ab6",
+      "size": 18523342,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "93e3d24b0bb9b5a9a67bea9a36497a2bc783c33a556583543b0ebc945f06da52",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/MolahezatiBar2800(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/MolahezatiBar2800(DrMostafaNajafi.ir).pdf",
+      "sha256": "3a96afa2ac1df0ad3f6326e9050698b331a5370b48b908cc2ef9b2922d3346a2",
+      "size": 9558882,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "8fc7b80184f161220b7a7af724a831fd4b3c711ce957364112e92ed79c9898e9",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/NamahayeSakhtemani(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/NamahayeSakhtemani(DrMostafaNajafi.ir).pdf",
+      "sha256": "bdb9934cbcf695d6c0e61d44776bdf6a61d278cc11d14095bfbec4851a71e41a",
+      "size": 11650229,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ad0d2deaab04719130c2cbee8bb8f4c67aee82b9e764738a70f58762b5dc4746",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/NokatejraeiDarnazokkardii(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/NokatejraeiDarnazokkardii(DrMostafaNajafi.ir).pdf",
+      "sha256": "6d86254d7c3d764326ea27bf94578cf0cbc87690921fc239143e68821f51bcc5",
+      "size": 19844796,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "24f96821603ed914b5f7fa8dffc345507754ef3e8a00a614d25c9cfee2041a2d",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/NovinSazei(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/NovinSazei(DrMostafaNajafi.ir).pdf",
+      "sha256": "68f52c3bea6e565473b99da8a619d5bf32435448d7dc4de5c54cc5842395b603",
+      "size": 9605059,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "1a3c222df01e05d9d406b430fa16dbfc624664db8648bbcc27aa28b840df030f",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/Paydarsazi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/Paydarsazi(DrMostafaNajafi.ir).pdf",
+      "sha256": "3f2fbca5a22b4b08ed0cae6c804cd16feeb985c3db0bdcda204fc5740ad94591",
+      "size": 9586732,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "24dfb6f5fedb0a3e87fe45a54733b37a6849b57d7b05d1e555103503503a5c9f",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/RaveshSakhtL(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/RaveshSakhtL(DrMostafaNajafi.ir).pdf",
+      "sha256": "91a262d2dc0ef07304b83e33f4c44ee0ebbf4771f648a719afbbf9e4d36941d5",
+      "size": 8832501,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "5e39580a64bc33e82a27e06b27945d77925778bfb705cbd4a0e5e6b47f9e3a3f",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/RaveshhayeEjra(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/RaveshhayeEjra(DrMostafaNajafi.ir).pdf",
+      "sha256": "df4f5e67fb25ece21a28c32a06d7da5eb6bd9105595a4a44e9a54bc000c4ec00",
+      "size": 9754694,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "9d7c1570928a116bfcbc86f051662df289f7d804403b136b898bb8328f39fa10",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/ResidegiPeiman(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/ResidegiPeiman(DrMostafaNajafi.ir).pdf",
+      "sha256": "4587b2af3bc79447cb61cf5c3698c34c9b584bef93407460e5dbcaa4980bbdb7",
+      "size": 8509276,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0da0b5fb346c0ad897472d26ac548987db7584efeed197e41f56f7503b48d5c6",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/SeismicRehabilitation(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/SeismicRehabilitation(DrMostafaNajafi.ir).pdf",
+      "sha256": "3594a7f4b4ad396266bbc9de2d775bba1940ba43e2189c5b8dfdcffeceb20b96",
+      "size": 16134539,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "a0ebfc9e6b7df599f4c5a340d08aa3ec22534414434b4d1e88f70959cc8a3545",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/TakhribFarsude(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/TakhribFarsude(DrMostafaNajafi.ir).pdf",
+      "sha256": "43884ec87613f7902a03cb055c6289bc99579b0b785df5a601c16c724ed1cf4c",
+      "size": 8239682,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "e864846b7c77d34e593f853645a3d3745c2bd6f379646ce1235f10d6dd417a4d",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/Tarahiwallpost(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/06/Tarahiwallpost(DrMostafaNajafi.ir).pdf",
+      "sha256": "ea35fe99d0bf8533f4542ba12cdd78f95447bccc15432cebd5166577520499aa",
+      "size": 9830391,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "506332d2605a359fa5ad919a47402cae3c507bfe7839eb82ca396606d89f0b04",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/26Saghf(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/26Saghf(DrMostafaNajafi.ir).pdf",
+      "sha256": "77390074e15eedde538ad039df8b6842970d05078042e4033644d74443598b98",
+      "size": 35909241,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "836f5a31081561a2bc88d30d861abeb179976a2ace87eebc9950cea7cad3e941",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/JozveMabhas10(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/JozveMabhas10(DrMostafaNajafi.ir).pdf",
+      "sha256": "4029d14c2131497ae67c48155afe94a749911b26c1db0089fb9a2da4bb7c9bfd",
+      "size": 26304509,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "af48f4469795cad9f2b8c91c4fd308597ef5b8d1bc0acfa2567abcfa71253248",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Loading(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Loading(DrMostafaNajafi.ir).pdf",
+      "sha256": "40817f501abbad301f1c7db13ff70c3b3e1437b48adfd697ae6aa6e08991f3a3",
+      "size": 48519812,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "90761ed1643359d838efc48c19f96abc88cd3925eb75935c7aac87741f05f124",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Pisht(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Pisht(DrMostafaNajafi.ir).pdf",
+      "sha256": "6e4acdba0cff1f1aed4f939bfa4c3f43e0a080f3c8e06ed5293192888d561f93",
+      "size": 40790872,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "6b9dbe7b6797df807257d0eabeb6837df7436ddc3781a490d3e86405e00f3ddc",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/SazebolanFirozi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/SazebolanFirozi(DrMostafaNajafi.ir).pdf",
+      "sha256": "f431f1e295bc83635f0131bc8efd93eb8be724214f794b9340a60fa1b79cbfeb",
+      "size": 79814283,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "51320617376237fbec471195ec731b508d103a317c53949f786b269b9d16fa60",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/TBanaee(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/TBanaee(DrMostafaNajafi.ir).pdf",
+      "sha256": "54c9c1b25971432ec2c7459a6311dcfe58545194d9ae7ca243d96ffd1074a08e",
+      "size": 8232167,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "2cfda6a9e9ca2e37c9f19baf127d55731b41d6f66d2fa3487b1c47d78c9582e4",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Tamir(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Tamir(DrMostafaNajafi.ir).pdf",
+      "sha256": "1a41cf8d000b7573b2603ba51368b8ff73f14bfbecdcab2a5b5e4f29bcdb8df4",
+      "size": 32077314,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "c9dcacbef2d0be81d50451c729cd305d22718f3cf9e97197bd621dc7641e2c3e",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/TarahiWallpost&Mesal(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/TarahiWallpost&Mesal(DrMostafaNajafi.ir).pdf",
+      "sha256": "e45b13f3fb2638bddb8f562754a157bcccd6d80fd40b9c1fa3f5ca293cc662d9",
+      "size": 2242685,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f5fd105c817a2944187f6d368647138246ccd32dd3291eda1a75722c694ba1af",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/TolidSanati(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/TolidSanati(DrMostafaNajafi.ir).pdf",
+      "sha256": "1e8e9a8b1c2d6a594d7bfb6b0944b32cfbc3fe656612dd1592960955a5414633",
+      "size": 8138701,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ea3b6b056b63480b385efb602ccce4c09947f249bc06d85b7aacae657ebcf5c9",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Uboot(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Uboot(DrMostafaNajafi.ir).pdf",
+      "sha256": "17b0f1c7282abf47074a097301d78fa90b00497012cbbd2e2684ac920ed86470",
+      "size": 2463465,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "c73c5e494bd2f5dd61521d6ae65a80cd909449b5b17955afbc21d153481a431d",
+      "old_path": "DocumentationOfLawsAndRegulations/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Zavabettarahipraking(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/EducationalHandoutsOnMaterialsConstructionAndRegulations/07/Zavabettarahipraking(DrMostafaNajafi.ir).pdf",
+      "sha256": "539e058f61688ccdb01b40a8a7505557990387a7913da7f0fc137efa9f0ec2f9",
+      "size": 1242860,
+      "category": "EducationalHandoutsOnMaterialsConstructionAndRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "560a909e02828dcaee1a7d5a2e3a1959a6bddf3ee56be528be440791e62c2bf1",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/AeenNameMali(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/AeenNameMali(DrMostafaNajafi.ir).pdf",
+      "sha256": "33a83b83999a49b1c98e86cd3544a9d79d222a64f165a1bd452ce38f9bfe76a0",
+      "size": 216386,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "79a0d6bc0d0f98d0e4cb383082e4e995d7c7c537dfc705fef4b471bfe7413ef3",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/AeenPasmand(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/AeenPasmand(DrMostafaNajafi.ir).pdf",
+      "sha256": "506c497580e510ff3723c34c63880832ff40b3aa58650fe71be5bf652b325fc9",
+      "size": 214433,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "c942bdb5a1f40dc91a40dd335aa94a958d1cfc8639f7c9afaf96ebc77aa49930",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Avarez(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Avarez(DrMostafaNajafi.ir).pdf",
+      "sha256": "65fef8b30d06ae300347d99794a93af058f2e4e67c2d4ea407c1093ff78fcef2",
+      "size": 21355,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "d9646ac79ff12efaa15948394f05cd712f677fe42a929b385e393d72d095cdfd",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/DaramadShahrdariVaDehyari(DrMostafaNajafi.ir).PDF",
+      "path": "knowledge/raw-documents/MunicipalRegulations/DaramadShahrdariVaDehyari(DrMostafaNajafi.ir).PDF",
+      "sha256": "92f6a2d0e6814d191edd929f313fb3d205c77641fa5acb8221efb33fe9547fd6",
+      "size": 1169582,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "8f6a0ece39a4f184d45d5b7a066316cc237e8cb4cf60ee4017166d655f9e5f67",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Efraz(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Efraz(DrMostafaNajafi.ir).pdf",
+      "sha256": "1793fc1ece1db3a531100b18c6b49dfe54dd9778e379001583c7c4d963b5f410",
+      "size": 71545,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ba0e8ef9864ddc44bfd2d7a126a195c3424887dff136d6bd5a57d027f90878fb",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/FazayeSabz(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/FazayeSabz(DrMostafaNajafi.ir).pdf",
+      "sha256": "6509d13df3a5e59897914fa8d5a9bc5e429605e156a82f870379ea3a12a60e76",
+      "size": 220057,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "822da2ab4651b1e7b69fe13944834f4c01bf89f6fbf851f5bc27a3bdc19ac64b",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Harim(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Harim(DrMostafaNajafi.ir).pdf",
+      "sha256": "95204fc952289a365dd4e407c55fe229f3d34f08c4ffed7fd7863ec487f59ce4",
+      "size": 138170,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "7a5b993aad1d994632e703c7761c9754a7bcbe21c79cc9ba6d5f807aaf52aa59",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/HefazatAzJangal(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/HefazatAzJangal(DrMostafaNajafi.ir).pdf",
+      "sha256": "da1e105a7817c0f79ac309c6c30d290bafa6d915c3512597193fe2f5f163b6d7",
+      "size": 1141962,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ca446e93ab6148a60cde2bccdf9e4925406196f2f93b13295a7474ac30768421",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Karbari(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Karbari(DrMostafaNajafi.ir).pdf",
+      "sha256": "47c174969c01903015514171b6ae244a6ab1c56694a657b4cb1f9eb3ee3d8a68",
+      "size": 134443,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ebb92f47e782a0cf8acb4c5588e79d050ca0b597d168cbeb39aabea8946843fa",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Nosazi(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Nosazi(DrMostafaNajafi.ir).pdf",
+      "sha256": "d21be2c28eedb3d97a4fb84ea29f401040a1e4c6ea17d01f354ca9e6349f80ec",
+      "size": 210426,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "b9dedec09ac9743dd9526b6b7ec7ec547ffffb9e19e892c6f726aff9c84a9d15",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/OmranMahali(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/OmranMahali(DrMostafaNajafi.ir).pdf",
+      "sha256": "c8ecd2987bfd48808b858287d9e234fc41468daf077e8ccf976743183c53dec2",
+      "size": 726325,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "03ca521583eb09d48a9d66df09f24b454690d4ea592274d6b9441711c2f8d1ee",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Pasmand(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Pasmand(DrMostafaNajafi.ir).pdf",
+      "sha256": "336663566f82d93564def30bff91711edb0c290ff9b5184029d459111228707b",
+      "size": 75744,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "6733b9cad76c304c243e9e6f679eddbe845f77be22f0db25f74d40152867b24f",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/RayHeiatavarezTamiratsakhteman(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/RayHeiatavarezTamiratsakhteman(DrMostafaNajafi.ir).pdf",
+      "sha256": "282faca73245e7633fb29ef9289f17b8174cf3ccc583c8cbc36a1e300bec6207",
+      "size": 81720,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "325072ca7c4e03eed309a9779149b89a4fc03a11b423db5d8b525ba25533775c",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Shahrdaran(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Shahrdaran(DrMostafaNajafi.ir).pdf",
+      "sha256": "311534410c9be5bd9f8432ccb4aec6c365302270396c33fd580772d47a116ada",
+      "size": 413951,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "1a12b338d100a318347c08bb6edab30704e42bfec001821debf9d168d888be65",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Shahrdari(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Shahrdari(DrMostafaNajafi.ir).pdf",
+      "sha256": "81d6337cea3678feb9af0ac54319c1ab7db12de3f6487a0441f74325c0ddd6d5",
+      "size": 447504,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "d926dc601eed53fb554b6c400fa74c6087889da28f797b708100757952ca5cf1",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Shora(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Shora(DrMostafaNajafi.ir).pdf",
+      "sha256": "62417af5a64467944c869b41caa1f4b32ac0d0bb5685ce1c17ad91cccedb4f5b",
+      "size": 158396,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ae137a52dc721fec53e12e8efedae213054202480ee20140bcf1ffb21f3a68df",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Sima(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Sima(DrMostafaNajafi.ir).pdf",
+      "sha256": "ed31018c5111f981318947c1a79e869de332b9f46a8cc57d92fcd3c348c540e8",
+      "size": 7631012,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "cc21a89960608acd2d699e0b942cb3212317102d430aa6b8e5e3fbc3842026d4",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/TRustaee(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/TRustaee(DrMostafaNajafi.ir).pdf",
+      "sha256": "cde5670eed736ac193ac19a0196267d3d114f6a2409bcea8f238ef06d0b088c9",
+      "size": 134828,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ba642ee019b8d958cb22efe4e5c59608b4578ff87a209edfda4f993e2257c868",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Tablo(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Tablo(DrMostafaNajafi.ir).pdf",
+      "sha256": "3bed7a7edd5376ed6c01a13863723804e1c6c748bdf75b2d5d20b4c8168fbe6d",
+      "size": 6846228,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "a24b07ff13935466107aef4190fa78d89d25be0f10bb961595a022d415bf8d50",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/TabsareTMade6(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/TabsareTMade6(DrMostafaNajafi.ir).pdf",
+      "sha256": "33ed4536131a437b08a94d82787c415dc09bd7b46120fe5cb21a5c396d8243f6",
+      "size": 2177821,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "678a2a174f6d198510dc79008d5d72f792a54f1f516b4355918e9645e14b8bc2",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/TaeenVaziat(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/TaeenVaziat(DrMostafaNajafi.ir).pdf",
+      "sha256": "9aa75f6e46c242dbec1fe428edfb0b5f2e3afbb5fb242930d2c6ba1fc8b01537",
+      "size": 124743,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "457f91812cae92bf71ab08eeca2ebcc556e8ba559bd18fdb4fc9d70e131fcd1e",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Taghsimat(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Taghsimat(DrMostafaNajafi.ir).pdf",
+      "sha256": "edc0e0afc004c99ecad57ad8344aa26d2d270b55b83c80825495cec7345e0736",
+      "size": 147770,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ae517a00b95f0ecd95802d347ff08b6d87cc74b18c651f432f7fb67ee1d8703e",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Taghvim(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Taghvim(DrMostafaNajafi.ir).pdf",
+      "sha256": "f0e5cd0bd20a3eda6cc34475628882a1ebe4b8a5cfcd570d42da604f04289102",
+      "size": 124601,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "04ff4a580255a4def325b111c1cf1dfa1723901d4a120a82c2bb56aa83a41151",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Tamalok(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Tamalok(DrMostafaNajafi.ir).pdf",
+      "sha256": "9ece8a9caae099fe4af1a47238bc0c9876eb09a6ddfc4166264651b77d1e95fc",
+      "size": 132912,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "db72892a7c25876475b8631fde492c1d4162ec2e01591b5a63bed1df0ec06b25",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/TamdidGharardadNezaratTaetmam(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/TamdidGharardadNezaratTaetmam(DrMostafaNajafi.ir).pdf",
+      "sha256": "45615a7f881314934e42dfb82ce208cc48e1505031237e4eccaa4323453053f0",
+      "size": 164895,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "5d51e8e49c81779f84e667a7521465a05a6be7053692ea52cc654b56b7f2cc8c",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/ToseeMaaber(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/ToseeMaaber(DrMostafaNajafi.ir).pdf",
+      "sha256": "2194e626350533289276c57fa76e6adcc4bc45521a6fdaf54014d29965205df7",
+      "size": 149165,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "7776a42035e620e326e1876962ebd5d97e019d22e137c39d9118cd11b3048d1c",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/Tunel(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/Tunel(DrMostafaNajafi.ir).pdf",
+      "sha256": "139824bb344c40ec990cd89b0415c116761bd54f2ee1f45efc99c78805ecb9d7",
+      "size": 146856,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "5819a5e0ebbcfcb3114ab72585921ee13c235a22d18e44262e43c1e2107f31a2",
+      "old_path": "DocumentationOfLawsAndRegulations/MunicipalRegulations/ZaminShahri(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/MunicipalRegulations/ZaminShahri(DrMostafaNajafi.ir).pdf",
+      "sha256": "3292f5771560cb661844969ea300e66c29f2dd9fb9efaaa1855383a1db68b6c9",
+      "size": 219766,
+      "category": "MunicipalRegulations",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "bef021cd357234a8c07114cce0c17b84c9180a71aec1ee7e0fcedb3e03544fe6",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/ShoraAliFani(DrMostafaNajafi.ir).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/ShoraAliFani(DrMostafaNajafi.ir).pdf",
+      "sha256": "7f8baacd6f2e0b71a80672e3fad18d5743c38978801b8d9602aa4d01434e1396",
+      "size": 3153115,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "279da9d384d4b8155739e1de7797c58183f29ba97fd23799b2077178e2f68e11",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/ضوابط صدور پروانه - شهرداری تهران.pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/ضوابط صدور پروانه - شهرداری تهران.pdf",
+      "sha256": "59c71a6cab0056e04215f049e10042939a45e369f0b352579c389f8c343b5115",
+      "size": 7648870,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "6ffca0ccb177b88ae95bf2076072abd707892f05e911a5d577c751c2235a1b48",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/طرح تفصیلی تهران.pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/طرح تفصیلی تهران.pdf",
+      "sha256": "b11e1d4228ae18b08810fc92bc2fa3c094d9df3658f994961d934dcf3db0f663",
+      "size": 1028195,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "8eaf8a62e543ffbf3b797918575d14d13b2237e13465d1675e00c9992c77f5f3",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (1).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (1).pdf",
+      "sha256": "e474fe98f8476430c8e0f0f158e16567f42b9ba890172afd90c8498319b52f2b",
+      "size": 800235,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "553d42bad2e94d0429517a1236aff573a10c1b7a76727b3faa3fc687122ca9a1",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (11).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (11).pdf",
+      "sha256": "3747fcdf8eefc6736578cb71f61338eb858cd59dd0ea816fa15a1031945377ca",
+      "size": 21359707,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "ec28a8125e2d380fbed5ae2fc36f3c5248173fe174913c71519b59ad73524d64",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (12).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (12).pdf",
+      "sha256": "57c58ba582961ccec03ecd3891bf083c58bcd839240fd0e6b712c72e32838412",
+      "size": 490881,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "bcbbf28d962b94749dbdc68760ea5856ed5bd455e20435b9889f40a3468cd1b4",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (13).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (13).pdf",
+      "sha256": "07119a626509420d68bad958d31b69bf962fa48abaa95f4496d2f2bfeb3972ed",
+      "size": 819786,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "33b58bce3b7c5f506fc4846372a5a9357d72df6588f2e3fd6878b7accfa598b3",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (14).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (14).pdf",
+      "sha256": "5a6ec8e94cc08c2a1349d1ef67bb6fcff6a4c9ac594052cce41701cbacfe569e",
+      "size": 1019862,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "24f10e076f3dc55573cb1efd4ef524de78213846acd0f2696ce6a58a490b8e3e",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (15).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (15).pdf",
+      "sha256": "e27e1d74e6ded86ecfe6399b524b612d2cf6fdd2da4c6a36df7d94a3ed6ea477",
+      "size": 1026762,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "df21672495f34bedb2692fd9ddf1fc31fc6a3ac304610a3d7ab8d12100c90254",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (16).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (16).pdf",
+      "sha256": "302a0cfb8c05baf7c7282508550fffb6e5bf71ca24658cd89cb5b4f90d0cc97b",
+      "size": 5658971,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "fbadddde6dab577de417a95a3a06520a2064f5ca746f65685a9442f7a5a4f55d",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (17).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (17).pdf",
+      "sha256": "8be5a15aabf687edc011503af522a13552c6db9083c1366b30fbc1728b71b644",
+      "size": 1555079,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "5a1a616c653b3ea67e8c83440b7a40ce6dfc06c5ff9d87f8cb20b2e121b9a721",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (18).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (18).pdf",
+      "sha256": "a4b155dc31345aa0629b2c967ddd06df8dc85ed5a72bbb9a65bb3e5ce6284dc8",
+      "size": 2269048,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "8ae443bb3f32c5fb896bc8c42da4896c37bf92437d40a20e7223e1d42ce253ed",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (19).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (19).pdf",
+      "sha256": "1ce84693274a0ff0613879a05851494cf1f06c0bbf1a1d4ebbd775be0d497dfe",
+      "size": 4200836,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "02ab6f63c72a45de6b794d9d542cfc50ae32358c6436e5ba28d4f104bc4ec003",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (2).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (2).pdf",
+      "sha256": "0947a7066398b348ea5c2aab2fc1b3c3c0e69ead5438c62b69409c941e4efd5f",
+      "size": 715973,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "27b521a4e2bd194fc575655bdcab7c921c9b8fb0c27448dbe2b535af9a954905",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (20).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (20).pdf",
+      "sha256": "42233207e15e7a9648532028ed66b9d04f25d31b3a5959d5fdf8bfeb29ed74cb",
+      "size": 6513080,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "725591e66fad2092795981e4dca6b2595435759b5c6b466dd23397f2dd28b219",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (21).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (21).pdf",
+      "sha256": "14fa2fcbffb3d8de57a0a3de908b2d6537ee2e20d5a4d815a43fa829014b6207",
+      "size": 391338,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "d54dded2c46871ed4ac65d286c3cbfa33dc6b99c1eb38db84d5da69838c159b9",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (22).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (22).pdf",
+      "sha256": "bc4bdbbfe03892b8ad037587d5e23d1e5105773b395390565b16546fd0b28b19",
+      "size": 430755,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0bd9cccfbe7854cea39800574d54b1195e66169ad58fb38e7db26dc7ad842e16",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (3).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (3).pdf",
+      "sha256": "dc2c5ea6fcdfd7a8797fa30942df616b95c12e20cceaa01616d17f528812ac35",
+      "size": 653886,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "a839f713b96ed6b72c1ccbbf6727e653dbd0aee1e2e995580ada8414da848d74",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (4).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (4).pdf",
+      "sha256": "fca8ab6b7e6190951ee8c503fce4c2c93a57067546154f116e84d84577304a43",
+      "size": 12899782,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "cdbbe7be0c0cda1926c9440f46fe9f9b6dfa597c88597070454c71e4b9554d9c",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (5).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (5).pdf",
+      "sha256": "e0f58227982d3ab3fbb33149ac289d4f3898370443bb6f59357a9fcef708dc1a",
+      "size": 1168733,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "cf2fc4de404c2b41336e8a9599e25891b492aa5d31ac7a33edce8f29891f4348",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (6).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (6).pdf",
+      "sha256": "2f08aa1c12cc03d5352f6b125239a065cd8d7da17adaf43b2137557e58108d69",
+      "size": 1957686,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "7bacf2b91d1137d62fe88177ee730cbe79baa32b7afeec97ff455350d0ee4ad7",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (7).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (7).pdf",
+      "sha256": "61f13f32e0a6ce044b4bef06785ffb3f970f2554d68edbdf6d52c77d4d36d3f2",
+      "size": 15629187,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "e2ecfd0fa445cba1858ee8b321952ee08a0f65fa6966ff83fd6864e7d9d321b3",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (8).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (8).pdf",
+      "sha256": "6593dd496e226a80bb23097f84c2444b9ac1707e96a5babd6520297287ebf76d",
+      "size": 16625133,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0fb8863829c3ca7f1eef4ab09575865b0ffd54c2f5e677840117f78a43e68261",
+      "old_path": "DocumentationOfLawsAndRegulations/OmidYosefi/مقررات ملی ساختمان (9).pdf",
+      "path": "knowledge/raw-documents/OmidYosefi/مقررات ملی ساختمان (9).pdf",
+      "sha256": "0480d7a4bbfd767654154cfbc014b6799bc046e0a55ac420f080655a21b5206e",
+      "size": 2230351,
+      "category": "OmidYosefi",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "854222edbd390f41dbc76dc6ee77837d72f28a3f3d180e6c6390fb9c3469aa0e",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/CommenRoofs(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/CommenRoofs(DrMostafaNajafi.ir).pptx",
+      "sha256": "c9b4cb36adb6e4214d87493dd035338b7dc6a6fa30adba9637c99028f1588711",
+      "size": 2413171,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "430fc207b7e67fe64fee6bc6a5ebe53e02b56f17086967ea0b0b6da630d85ed5",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Kazeb(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Kazeb(DrMostafaNajafi.ir).pptx",
+      "sha256": "45f128178267d1fa11f175cd9d31406fa3603cceda8d4a50f4a44d0bb45c2484",
+      "size": 2245696,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f7dcbd30f2ab808aa379e4d8be639f66c0c411261b353390ba72b7360a4afbf7",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Kubiaks(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Kubiaks(DrMostafaNajafi.ir).pptx",
+      "sha256": "49e9c32dadd05e3feff8b187965eadcf59e6f81537c01628f8006026b62d5c37",
+      "size": 10357833,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "386200b78767a9afea39de05c8719e67a168f48257690fbb4980bb04176e4e8f",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Lawpishforoshmaskan(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Lawpishforoshmaskan(DrMostafaNajafi.ir).pptx",
+      "sha256": "9b2b4827b66d29af7c43d8ad6348e1ebce5048693bffb8fe988dcfe0e3f5cabb",
+      "size": 1090981,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "a1768a7debf95fdc8a927586a68474eb41c70a6619d9e975617a354398047a1f",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Mabhase12(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Mabhase12(DrMostafaNajafi.ir).pptx",
+      "sha256": "23e62ca531d5dbb8382be10dbca283dba580cd968a1c9112ebc282b860e5f5c4",
+      "size": 55228983,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "9539f0e4ce2ce8bebf51e219b9497eb42edbf78775899f06f5981f857b983412",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Mabhase4(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Mabhase4(DrMostafaNajafi.ir).pptx",
+      "sha256": "10ddd81828e28d9be25ef8dfa5d81f0560975d56a3566be31af9967760d725ea",
+      "size": 7192942,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "0d695caa8360263d43946360d51dd58cb4dc44b80c9f925cdb822ae56c0a460f",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Mabhase5(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Mabhase5(DrMostafaNajafi.ir).pptx",
+      "sha256": "31a986809504dd24da8ddeaaa8e0a69b6860182fd6dc018da7cb8cc6f9404506",
+      "size": 4374389,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "8135e6d01c42d31a57d97abd7b4a29e39692b22f50e69fcddfe1894bb56c5ef0",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Mabhase8(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Mabhase8(DrMostafaNajafi.ir).pptx",
+      "sha256": "b5fc68193d06d925bdf902873df07fb58e38549c78d059030a44278e48aed9b5",
+      "size": 9449968,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "e7c2636510e2320b9ee5d73b69f9813b04698786c45e43e76c09b96dd09ccc26",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/MaharBand(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/MaharBand(DrMostafaNajafi.ir).pptx",
+      "sha256": "f2f5fe01c8fbfa27c021d85b2fec5c5d1c2012699698a2b1ee8419bcfc31289a",
+      "size": 9139541,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "040909923e56971ec235f869e90ce043fcccf969a822c22ccaadcceddd02d3e5",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/MasalehNovin(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/MasalehNovin(DrMostafaNajafi.ir).pptx",
+      "sha256": "ec0d9881838d23954072a352fa0ee211482923cca0a0b699417001054a736746",
+      "size": 26186620,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "c779b7247695948bd2e2d1b7b3bf5e2cebc8d314cf5f1fa0e1bfc914eada7677",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/MoghararatMelii(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/MoghararatMelii(DrMostafaNajafi.ir).pptx",
+      "sha256": "2915b09da37a55c9fe7e5c98c5e676f656ee7a438de76ae51c7fec7348d558ee",
+      "size": 10738755,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "9eb5a38047a81cf3e3f33b615d4db5d3eb42ae614bf5a90778e6cf63aeaaac76",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/NanoMavad(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/NanoMavad(DrMostafaNajafi.ir).pptx",
+      "sha256": "c435f67415125df494f5405b4791ac84bd9621e4d7a5c454ac71a735b5ffd781",
+      "size": 20672650,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "2d2edfa4def620e2c73ecd0721b536dedf1d8f7b65a00b5ce477d41a31df624c",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/NezamFani(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/NezamFani(DrMostafaNajafi.ir).pptx",
+      "sha256": "fecd829d21aea06cb592d1aacf5372479798ab2ed11367b8b819b517f10876bd",
+      "size": 322878,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "3c137ca62e8dae55313ce6c2e87862e977505e97d8fd9ae7a4de5a37de82d1c0",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/NezamFaniEjraei(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/NezamFaniEjraei(DrMostafaNajafi.ir).pptx",
+      "sha256": "3f4223e1d258d017ee604c8f16c5404f84bcb5389b4f7682907fc07a63b73cc9",
+      "size": 10432402,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "af23c3d35555f13baca5c2c6a924a8d1ed0ae355f28d1b109deaab926244d9fe",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Pey(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Pey(DrMostafaNajafi.ir).pptx",
+      "sha256": "167de40338177deafc8c99671bbb80387ad83239f8e705f09ab7a53c047989c8",
+      "size": 3119874,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "8d33e77cc365834277aada3eea4f56e5a2df6840f07c580d446d209997943c16",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/SazeNovin(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/SazeNovin(DrMostafaNajafi.ir).pptx",
+      "sha256": "11ba8fe20930a9c0295acb4602e621ab97faac839d0d6209635a77dd0dd026c1",
+      "size": 22503482,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "06d8f9e8446cbfa9d80a10e51c9fb530329bfe5193d13a25e038761a2d194148",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Sazei(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Sazei(DrMostafaNajafi.ir).pptx",
+      "sha256": "1439610ce6585fe47765a84de95b2ea1ba9e9e796a4f833d473816c0b74f89a0",
+      "size": 1270118,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "3440376b384829458e879ae55c5bda2d15a6db9c14380f57fecc5cfe73d648c2",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/ShahrdariVaShahrsazi(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/ShahrdariVaShahrsazi(DrMostafaNajafi.ir).pptx",
+      "sha256": "14aad29647b7bfdbd15c7d8774f59f8c72d35e008e61a858fd85ca794b7ebf45",
+      "size": 8556493,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "07a5b689e7e09bc7b9b4115b7f4d6ddbd06de509b6a1559338a114452cbebcbc",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Shahrdarishahrsazilaw(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Shahrdarishahrsazilaw(DrMostafaNajafi.ir).pptx",
+      "sha256": "db949a0f511f3eb2b0c8d83069bbe3b2f625d8484ba13c2adc0faaa8340f23fb",
+      "size": 16108469,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "9e2f36c5bc466233c672fbc427790331aac26a3848c10ec0b3457831b95294f7",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Standardsanatsakhtt(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Standardsanatsakhtt(DrMostafaNajafi.ir).pptx",
+      "sha256": "e9e27b7dc463e8c0ef854d92550c10b79770f7d9bbe23252b7d335088a2279e5",
+      "size": 16437717,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "67507196c35a98a4e1f3d4a18a5de29e217867970438515a38069c0d5768527f",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/SteelWall(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/SteelWall(DrMostafaNajafi.ir).pptx",
+      "sha256": "82f48a527ab8d209792e0dbe2fb67225fa9b23a02af71193f34a11ed49ec5994",
+      "size": 10893901,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "5d14f2f3d2efb75b000c086b16067c8d4164de0d817aae05cefaf3af30fd6ca0",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/System(DrMostafaNajafi.ir).ppt",
+      "path": "knowledge/raw-documents/PowerPoints/System(DrMostafaNajafi.ir).ppt",
+      "sha256": "2cb49cf23713de160e38ead625f5e15f2e536aca16e90bb3b84356e3444fbacc",
+      "size": 1713152,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "bd5c3a789834ade9e076e08c8ec24d545216639c9cbb3c9028ee043d2c3e8c50",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Tamalok(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Tamalok(DrMostafaNajafi.ir).pptx",
+      "sha256": "39f3964137ff5ce49855440841b8fedc641b2c8e35908347f7915993e60af37f",
+      "size": 589254,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "4431c085c86351b4bc12c39e41d8e4e72ad1df24d765536f4e53bad28de9d212",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/Tarhvasakhttt(DrMostafaNajafi.ir).pptx",
+      "path": "knowledge/raw-documents/PowerPoints/Tarhvasakhttt(DrMostafaNajafi.ir).pptx",
+      "sha256": "6c935d59766bcaa012bba154078b71942227b7e368bd4cff98dd2c2a4e188355",
+      "size": 3639524,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    },
+    {
+      "id": "f54fe91821cbcb5760aa0dfc6f5631a45e08e5e7188efc23ca2360b9dc0b849e",
+      "old_path": "DocumentationOfLawsAndRegulations/PowerPoints/WallPosts(DrMostafaNajafi.ir).ppt",
+      "path": "knowledge/raw-documents/PowerPoints/WallPosts(DrMostafaNajafi.ir).ppt",
+      "sha256": "bf0244886b2fa3483a4fd29ba46334b39b659e4a71fd7aa2ccb74e6a8127a2bb",
+      "size": 7534080,
+      "category": "PowerPoints",
+      "source": null,
+      "version": null
+    }
+  ]
+}

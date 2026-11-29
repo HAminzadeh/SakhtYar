@@ -21,11 +21,11 @@ jobs:
         with:
           node-version: '24'
       - name: Validate 24 plans, profiles, evidence gates and fail-closed behavior
-        run: node scripts/e2e_final_readiness.mjs --report .final-e2e-reports/source-readiness.json
+        run: node scripts/testing/e2e_final_readiness.mjs --report artifacts/e2e/source-readiness.json
       - name: Archive source-readiness evidence (not business E2E acceptance)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: e2e-source-readiness
-          path: .final-e2e-reports/source-readiness.json
+          path: artifacts/e2e/source-readiness.json
           if-no-files-found: warn

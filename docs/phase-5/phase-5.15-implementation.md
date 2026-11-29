@@ -29,14 +29,14 @@ Review flow: `/admin/knowledge` → pending rules → source PDF and page indepe
 - Assembly/material prices, sale comparables, owner and builder UUIDs, scenario assumptions and explicit finance assumptions.
 - Staging credentials, running PostGIS+pgvector PostgreSQL, Redis/MinIO, Flyway runtime check and real E2E execution.
 
-`python scripts/e2e_tehran.py --case-id <EXISTING_CASE_UUID>` requires an actual authenticated session provided via environment variables; it performs read-only checks and reports `INSUFFICIENT_DATA` instead of inventing numbers.
+`python scripts/testing/e2e_tehran.py --case-id <EXISTING_CASE_UUID>` requires an actual authenticated session provided via environment variables; it performs read-only checks and reports `INSUFFICIENT_DATA` instead of inventing numbers.
 
 ### Optional explicit write-through E2E example
 
 The following is intentionally a **template**; replace every `<...>` with real audited values and use a staging database, not production.
 
 ```bash
-python scripts/e2e_tehran.py --execute --case-id <CASE_UUID> --scenario-id <SCENARIO_UUID> --cost-snapshot-id <COST_UUID> --sellable-area-m2 <EXPERT_AREA> --sale-price-per-m2 <VERIFIED_PRICE> --owner-id <OWNER_UUID> --builder-id <BUILDER_UUID> --owner-percent <EXPERT_AGREED_PERCENT> --currency IRR
+python scripts/testing/e2e_tehran.py --execute --case-id <CASE_UUID> --scenario-id <SCENARIO_UUID> --cost-snapshot-id <COST_UUID> --sellable-area-m2 <EXPERT_AREA> --sale-price-per-m2 <VERIFIED_PRICE> --owner-id <OWNER_UUID> --builder-id <BUILDER_UUID> --owner-percent <EXPERT_AGREED_PERCENT> --currency IRR
 ```
 
 Requires `SAKHTYAR_SESSION_COOKIE` or `SAKHTYAR_BEARER_TOKEN` in environment. The script makes no API modifications unless `--execute` is present. Financial figures are only explicit scenarios, not certified market values.

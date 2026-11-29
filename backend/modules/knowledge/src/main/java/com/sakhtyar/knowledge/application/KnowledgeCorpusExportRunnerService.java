@@ -143,6 +143,9 @@ public class KnowledgeCorpusExportRunnerService {
 
             String script = String.valueOf(kit.get("script"));
             String sourcePath = String.valueOf(kit.get("sourcePath"));
+            Path requestedSource = Path.of(sourcePath);
+            if (KnowledgeSourcePathResolver.isCorpusPath(repoRoot, requestedSource))
+                sourcePath = KnowledgeSourcePathResolver.physical(repoRoot, requestedSource).toString();
             Path scriptPath = runtime.resolve(job.id + ".ps1");
             Files.writeString(scriptPath, "\uFEFF" + script, StandardCharsets.UTF_8);
 
@@ -240,7 +243,7 @@ public class KnowledgeCorpusExportRunnerService {
     private static Path locateRepoRoot() {
         Path p = Path.of(System.getProperty("user.dir")).toAbsolutePath().normalize();
         for (int i = 0; i < 10 && p != null; i++, p = p.getParent()) {
-            if (Files.isDirectory(p.resolve("DocumentationOfLawsAndRegulations"))
+            if (Files.isDirectory(KnowledgeSourcePathResolver.defaultRoot(p))
                 && Files.isDirectory(p.resolve("backend"))
                 && Files.isDirectory(p.resolve("frontend"))) return p;
         }

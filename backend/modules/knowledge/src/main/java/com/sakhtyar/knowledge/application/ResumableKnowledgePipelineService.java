@@ -79,7 +79,7 @@ public class ResumableKnowledgePipelineService {
    }catch(IOException e){throw new IllegalStateException("Cannot browse directory: "+base,e);}
    return result;
  }
- private Path resolveBrowsePath(String value){Path p=Path.of(value);if(!p.isAbsolute())p=repo.resolve(p);return checkedDirectory(p);}
+ private Path resolveBrowsePath(String value){Path p=Path.of(value);if(!p.isAbsolute())p=repo.resolve(p);return checkedDirectory(KnowledgeSourcePathResolver.physical(repo,p));}
  private void enqueue(UUID id){
    if(!activeJobs.add(id))throw new IllegalStateException("Pipeline execution already active");
    try{workers.execute(()->{try{advance(id);}finally{activeJobs.remove(id);}});}
@@ -154,7 +154,7 @@ public class ResumableKnowledgePipelineService {
  }
 
  private void discover(UUID id,UUID run)throws Exception{
-   Path root=Path.of(String.valueOf(jdbc.queryForObject("select source_root from knowledge_intake_execution where id=?",String.class,id)));
+   Path root=checkedDirectory(KnowledgeSourcePathResolver.physical(repo,Path.of(String.valueOf(jdbc.queryForObject("select source_root from knowledge_intake_execution where id=?",String.class,id)))));
    int n=0;try(Stream<Path>w=Files.walk(root)){for(Path p:(Iterable<Path>)w.filter(Files::isRegularFile).filter(this::supported)::iterator){
     if(stopRequested(id))return;String rel=root.relativize(p).toString();long size=Files.size(p);String fileName=p.getFileName().toString();int dot=fileName.lastIndexOf('.');String title=dot>0?fileName.substring(0,dot):fileName;String ext=dot>=0?fileName.substring(dot+1).toLowerCase(Locale.ROOT):"";Path relPath=Path.of(rel);String category=relPath.getNameCount()>1?relPath.getName(0).toString():"ROOT";
     String kind=classifySourceKind(rel);
@@ -164,7 +164,7 @@ public class ResumableKnowledgePipelineService {
  }
  private void hash(UUID id,UUID run)throws Exception{
    var rows=jdbc.queryForList("select relative_path,absolute_path,sha256 from knowledge_intake_inventory where execution_id=? order by relative_path",id);Map<String,String> seen=new HashMap<>();int done=0,skip=0;
-   for(var r:rows){if(stopRequested(id))return;String rel=(String)r.get("relative_path"),h=(String)r.get("sha256");if(h==null||h.isBlank())h=sha(Path.of((String)r.get("absolute_path")));
+   for(var r:rows){if(stopRequested(id))return;String rel=(String)r.get("relative_path"),h=(String)r.get("sha256");if(h==null||h.isBlank())h=sha(KnowledgeSourcePathResolver.physical(repo,Path.of((String)r.get("absolute_path"))));
     String first=seen.putIfAbsent(h,rel);
     Boolean prior=first==null?jdbc.queryForObject("select exists(select 1 from knowledge_processed_source where sha256=?)",Boolean.class,h):false;
     String status=first!=null?"SKIP_DUPLICATE_EXACT":Boolean.TRUE.equals(prior)?"SKIP_PROCESSED":"HASHED";
@@ -177,7 +177,7 @@ public class ResumableKnowledgePipelineService {
    Integer newFiles=jdbc.queryForObject("select count(*) from knowledge_intake_inventory where execution_id=? and intake_status='HASHED'",Integer.class,id);
    if(newFiles!=null && newFiles==0){int n=jdbc.queryForObject("select count(*) from knowledge_intake_inventory where execution_id=?",Integer.class,id);complete(id,run,"CLASSIFY_DOCUMENTS",n,0,n);return;}
    if(Files.isRegularFile(py)&&Files.isRegularFile(script)){ // Reuse proven intake classifier, then import its report.
-    Path sourcePath=Path.of((String)jdbc.queryForObject("select source_root from knowledge_intake_execution where id=?",String.class,id)).toAbsolutePath().normalize();
+    Path sourcePath=checkedDirectory(KnowledgeSourcePathResolver.physical(repo,Path.of((String)jdbc.queryForObject("select source_root from knowledge_intake_execution where id=?",String.class,id))));
     ProcessBuilder pb=new ProcessBuilder(py.toString(),script.toString(),"--root",sourcePath.toString());
     pb.directory(repo.toFile());pb.redirectErrorStream(true);Process p=pb.start();String log=new String(p.getInputStream().readAllBytes(),StandardCharsets.UTF_8);int code=p.waitFor();
     if(code!=0)throw new IllegalStateException("Intake classifier failed: "+log.substring(0,Math.min(4000,log.length())));
@@ -196,7 +196,9 @@ public class ResumableKnowledgePipelineService {
      String reason=item.path("reason").asText("");
      int pages=item.path("page_count").asInt(0),chars=item.path("native_chars").asInt(0);
      // Exact path match only: never update unrelated documents by basename.
-     int updated=jdbc.update("update knowledge_intake_inventory set intake_status=?,reason=?,page_count=?,native_chars=?,updated_at=now() where execution_id=? and (absolute_path=? or relative_path=?) and intake_status not in ('SKIP_DUPLICATE_EXACT','SKIP_PROCESSED')",status,reason,pages,chars,id,path,path);
+     Path reported=Path.of(path);
+     String historical=reported.isAbsolute()?KnowledgeSourcePathResolver.historicalKey(repo,reported).toString():path;
+     int updated=jdbc.update("update knowledge_intake_inventory set intake_status=?,reason=?,page_count=?,native_chars=?,updated_at=now() where execution_id=? and (absolute_path=? or absolute_path=? or relative_path=?) and intake_status not in ('SKIP_DUPLICATE_EXACT','SKIP_PROCESSED')",status,reason,pages,chars,id,path,historical,path);
      if(updated>1)throw new IllegalStateException("Intake report path matched multiple inventory rows");
    }
  }
@@ -227,7 +229,7 @@ public class ResumableKnowledgePipelineService {
      return resolved;
    }catch(IOException e){throw new IllegalArgumentException("Directory cannot be resolved",e);}
  }
- private Path resolveSource(String s){Path p=(s==null||s.isBlank()?repo.resolve("DocumentationOfLawsAndRegulations"):Path.of(s));if(!p.isAbsolute())p=repo.resolve(p);return checkedDirectory(p);}
+ private Path resolveSource(String s){Path p=(s==null||s.isBlank()?KnowledgeSourcePathResolver.defaultRoot(repo):Path.of(s));if(!p.isAbsolute())p=repo.resolve(p);return checkedDirectory(KnowledgeSourcePathResolver.physical(repo,p));}
  private Path findRepo(Path p){p=p.toAbsolutePath().normalize();for(int i=0;i<6&&p!=null;i++,p=p.getParent())if(Files.isDirectory(p.resolve("backend"))&&Files.isDirectory(p.resolve("frontend")))return p;Path k=Path.of("D:/ChatGPT_Projects/SakhtYar/source");return Files.isDirectory(k)?k.toAbsolutePath():Path.of(System.getProperty("user.dir")).toAbsolutePath();}
  private String sha(Path p)throws Exception{MessageDigest md=MessageDigest.getInstance("SHA-256");try(InputStream in=Files.newInputStream(p)){byte[]b=new byte[1024*1024];for(int n;(n=in.read(b))>0;)md.update(b,0,n);}return HexFormat.of().formatHex(md.digest());}
  private String sval(String b,String k){Matcher m=Pattern.compile("\""+Pattern.quote(k)+"\"\\s*:\\s*\"((?:\\\\.|[^\"])*)\"").matcher(b);return m.find()?m.group(1).replace("\\\\","\\").replace("\\\"","\""):"";}

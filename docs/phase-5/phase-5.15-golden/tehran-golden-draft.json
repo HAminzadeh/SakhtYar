@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "status": "DRAFT_NOT_EXPERT_VERIFIED",
-  "sourcePath": "DocumentationOfLawsAndRegulations/DetailedPlan/tarh-tafsili-tehran-1.pdf",
+  "sourcePath": "knowledge/raw-documents/DetailedPlan/tarh-tafsili-tehran-1.pdf",
   "notice": "These are real evaluation questions, not validated legal answers. Expert-provided page, source hash, ground truth, and status are mandatory before scoring.",
   "cases": [
     {"id":"THR-G-001","question":"حداکثر سطح اشغال برای پلاک مشخص با پهنه معلوم چند درصد است؟","category":"coverage"},

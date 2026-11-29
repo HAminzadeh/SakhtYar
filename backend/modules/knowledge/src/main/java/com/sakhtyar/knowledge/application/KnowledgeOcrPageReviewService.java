@@ -91,7 +91,9 @@ public class KnowledgeOcrPageReviewService {
             "where r.execution_id=? and r.document_id=? and r.page_no=? " +
             "order by i.updated_at desc limit 1",String.class,executionId,documentId,pageNo);
         if (filePaths.isEmpty()) throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Page not in review queue");
-        Path path=Path.of(filePaths.get(0)).toAbsolutePath().normalize();
+        Path path;
+        try { path=KnowledgeSourcePathResolver.physical(repo,Path.of(filePaths.get(0))); }
+        catch (IllegalArgumentException ex) { throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Original PDF unavailable"); }
         if (!Files.isRegularFile(path) || !path.getFileName().toString().toLowerCase(Locale.ROOT).endsWith(".pdf"))
             throw new ResponseStatusException(HttpStatus.NOT_FOUND,"Original PDF unavailable");
         Path localPy = repo.resolve(".local/venv-persian-intelligence/Scripts/python.exe");

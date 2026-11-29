@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 const dir=fs.mkdtempSync(path.join(os.tmpdir(),'sakhtyar-p3-'))
 try {
   const report=path.join(dir,'report.json')
-  const job=spawnSync(process.execPath,['scripts/phase3_release_readiness.mjs',report],{encoding:'utf8'})
+  const job=spawnSync(process.execPath,['scripts/testing/phase3_release_readiness.mjs',report],{encoding:'utf8'})
   assert.equal(job.status,0,job.stderr)
   const d=JSON.parse(fs.readFileSync(report,'utf8'))
   assert.equal(d.scenarios.length,24)
