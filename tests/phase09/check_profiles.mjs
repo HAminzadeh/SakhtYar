@@ -13,7 +13,7 @@ for(const profile of ['development','production']) {
     new RegExp(`--spring.profiles.active=${profile}`))
 }
 const seed=read(app+'java/com/sakhtyar/bootstrap/DevSeedRunner.java')
-assert.match(seed,/@Profile\("!development & !production"\)/)
+assert.match(seed,/@Profile\("!local & !development & !production"\)/)
 const startup=read(app+'java/com/sakhtyar/bootstrap/Phase09ProfileSafetyInitializer.java')
 assert.match(startup,/spring.flyway.enabled/)
 assert.match(startup,/app.dev-seed.enabled/)
