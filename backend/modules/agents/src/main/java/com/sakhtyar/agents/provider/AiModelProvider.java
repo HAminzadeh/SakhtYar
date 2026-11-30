@@ -14,6 +14,11 @@ public interface AiModelProvider {
 
     String modelId();
 
+    /** Only adapters explicitly reviewed for routing may advertise a runtime profile. */
+    default java.util.Optional<AiRoutingPolicy.RuntimeProfile> routingProfile() {
+        return java.util.Optional.empty();
+    }
+
     boolean available();
 
     AiModelResponse generate(AiModelRequest request);

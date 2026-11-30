@@ -1,140 +1,179 @@
 package com.sakhtyar.agents.provider;
 
+import com.sakhtyar.airuntime.api.ChatFailure;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
-import java.time.Instant;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-import java.util.UUID;
+import java.util.*;
 import java.util.concurrent.CancellationException;
-import java.util.concurrent.ThreadLocalRandom;
+import java.util.concurrent.Semaphore;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.ObjectMapper;
+import static com.sakhtyar.agents.provider.AiRoutingPolicy.*;
 
 @Service
 public class AiGateway {
+    private static final System.Logger LOG=System.getLogger(AiGateway.class.getName());
     private final JdbcTemplate jdbc;
     private final AiModelRegistry registry;
+    private final AiRoutingCatalog catalog;
+    private final ObjectMapper json=new ObjectMapper();
+    // One in-flight request per application instance. No unbounded queue or worker thread.
+    private final Semaphore capacity=new Semaphore(1,true);
+    private final AiCircuitGate circuit=new AiCircuitGate(System::nanoTime);
 
     public AiGateway(JdbcTemplate jdbc, AiModelRegistry registry) {
-        this.jdbc = jdbc;
-        this.registry = registry;
+        this.jdbc=jdbc; this.registry=registry; this.catalog=new AiRoutingCatalog(jdbc);
     }
 
-    public Optional<GatewayExecution> generate(String agent, AiModelProvider.AiModelRequest request) {
+    public Optional<GatewayExecution> generate(String agent,AiModelProvider.AiModelRequest request) {
         requireRealAdmission();
-        if (!registry.isEnabled()) return Optional.empty();
-        if (agent == null || agent.isBlank() || request == null) {
+        if(!registry.isEnabled()) return Optional.empty();
+        if(agent==null || !agent.matches("[A-Za-z0-9_-]{1,64}") || request==null)
             throw new IllegalArgumentException("AI_INVALID_REQUEST");
-        }
-        List<Target> targets = targets(agent);
-        if (targets.isEmpty()) {
-            var active = registry.activeProvider();
-            if (active.isEmpty()) return Optional.empty();
-            targets = List.of(new Target(active.get().providerId(), false));
-        }
-        RuntimeException last = null;
-        boolean previousUnavailable = false;
-        for (Target target : targets) {
-            requireRealAdmission();
-            if (!registry.isEnabled()) return Optional.empty();
-            var candidate = registry.provider(target.code());
-            if (candidate.isEmpty()) {
-                previousUnavailable = true;
-                continue;
-            }
-            AiModelProvider provider = candidate.get();
-            boolean fallback = previousUnavailable || target.fallback();
-            Instant started = Instant.now();
+        if(!capacity.tryAcquire()) throw new IllegalStateException("AI_CAPACITY_EXHAUSTED");
+        try { return execute(agent,request); }
+        finally { capacity.release(); }
+    }
+
+    private Optional<GatewayExecution> execute(String agent,AiModelProvider.AiModelRequest request) {
+        UUID correlation=UUID.randomUUID(); long started=System.nanoTime();
+        long input=estimateInput(request);
+        var configured=catalog.route(agent);
+        var active=configured.isEmpty()?registry.activeProvider():Optional.<AiModelProvider>empty();
+        if(configured.isEmpty() && active.isEmpty()) return Optional.empty();
+        Route route=configured.orElseGet(()->defaultRoute(active.orElseThrow().providerId()));
+        // Explicit disabled/unsupported/empty routes must never fall back to the default.
+        List<Target> targets=order(route,correlation,false);
+        Set<String> attempted=new HashSet<>();
+        boolean previousUnavailable=false; RuntimeException last=null;
+        for(Target target:targets) {
+            requireRealAdmission(); if(!registry.isEnabled()) return Optional.empty();
+            long remaining=route.deadlineMs()-elapsed(started);
+            if(remaining<=0) throw new IllegalStateException("AI_REQUEST_DEADLINE");
+            var candidate=registry.provider(target.provider());
+            if(candidate.isEmpty()){previousUnavailable=true;continue;}
+            AiModelProvider provider=candidate.get();
+            var runtime=provider.routingProfile().orElse(null);
+            if(runtime==null || !Objects.equals(provider.modelId(),runtime.model())){previousUnavailable=true;continue;}
+            var model=catalog.model(target,runtime.model()).orElse(null);
+            Decision decision=evaluate(route,target,runtime,model,input,remaining);
+            if(decision!=Decision.ELIGIBLE){previousUnavailable=true;continue;}
+            String key=provider.providerId().trim().toLowerCase(Locale.ROOT)+"/"+runtime.model();
+            // Same actual provider/model cannot be called twice even when catalogue IDs differ.
+            if(!attempted.add(key) || !circuit.permits(key)){previousUnavailable=true;continue;}
+            boolean fallback=previousUnavailable || target.kind()==Kind.FALLBACK;
+            UUID attempt=UUID.randomUUID(); long attemptStart=System.nanoTime();
             AiModelProvider.AiModelResponse response;
             try {
-                if (!provider.available()) {
-                    previousUnavailable = true;
-                    continue;
+                if(!provider.available()){
+                    circuit.transientFailure(key);previousUnavailable=true;continue;
                 }
-                requireRealAdmission();
-                if (!registry.isEnabled()) return Optional.empty();
-                response = provider.generate(request);
-                if (response == null) throw new IllegalStateException("AI_EMPTY_RESPONSE");
-            } catch (RuntimeException ex) {
-                // Audit failure must propagate, never trigger another model call.
-                failure(agent, provider, fallback, started, ex);
-                // Until all providers expose typed errors, only explicitly recognized
-                // legacy transport errors may trigger fallback. Unknown errors fail closed.
-                if (!isLegacyTransient(provider, ex) || Thread.currentThread().isInterrupted()) throw ex;
-                last = ex;
-                previousUnavailable = true;
-                continue;
+                requireRealAdmission();if(!registry.isEnabled())return Optional.empty();
+                if(elapsed(started)>=route.deadlineMs())throw new IllegalStateException("AI_REQUEST_DEADLINE");
+                response=provider.generate(request);
+            }catch(RuntimeException ex){
+                failure(attempt,agent,provider,fallback,attemptStart,ex);
+                trace(correlation,attempt,target.kind(),fallback,"FAILED",elapsed(attemptStart));
+                if(!transientFailure(provider,ex) || Thread.currentThread().isInterrupted())throw ex;
+                circuit.transientFailure(key);last=ex;previousUnavailable=true;continue;
             }
-            // Keep persistence outside the fallback catch: a successful call cannot
-            // be repeated just because the usage insert fails.
-            return Optional.of(recordSuccess(agent, provider, fallback, started, response));
+            // Do not put persistence, validation or post-call admission in the fallback catch.
+            // A completed invocation must never repeat because of an audit or policy failure.
+            circuit.success(key);
+            try {
+                requireRealAdmission();if(!registry.isEnabled())throw new SecurityException("AI_DISABLED");
+                if(response==null || !responseModelMatches(runtime.model(),response.model()) || response.text()==null || response.text().isBlank() || response.structuredData()==null
+                        || response.inputTokens()<0 || response.outputTokens()<0 || response.outputTokens()>runtime.maxOutputTokens()
+                        || response.inputTokens()>effectiveContext(runtime,model) || response.outputTokens()>effectiveContext(runtime,model)-response.inputTokens())
+                    throw new IllegalStateException("AI_RESPONSE_CONTRACT_VIOLATION");
+                if(elapsed(started)>route.deadlineMs())throw new IllegalStateException("AI_REQUEST_DEADLINE");
+            }catch(RuntimeException ex){
+                rejectedResponse(attempt,agent,provider,fallback,attemptStart,ex,response);
+                trace(correlation,attempt,target.kind(),fallback,"REJECTED",elapsed(attemptStart));throw ex;
+            }
+            long ms=elapsed(attemptStart);
+            jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,observed_at) values(?,?,?,?,true,?,?,?,?,now())",
+                    attempt,agent,provider.providerId(),response.model(),fallback,ms,response.inputTokens(),response.outputTokens());
+            trace(correlation,attempt,target.kind(),fallback,"SUCCESS",ms);
+            return Optional.of(new GatewayExecution(response,provider.providerId(),fallback,ms));
         }
-        if (last != null) throw last;
+        if(last!=null)throw last;
         return Optional.empty();
     }
 
-    private static void requireRealAdmission() {
-        var auth = SecurityContextHolder.getContext().getAuthentication();
-        if (auth != null && auth.getAuthorities() != null && auth.getAuthorities().stream()
-                .anyMatch(a -> "ROLE_TESTER".equals(a.getAuthority()))) {
-            throw new SecurityException("TESTER cannot invoke REAL AI providers");
+    private static int effectiveContext(RuntimeProfile runtime,CatalogModel model) {
+        return model.contextWindow()==null?runtime.contextWindow():Math.min(runtime.contextWindow(),model.contextWindow());
+    }
+    /** Read-only control-plane preview. No health probe, secret lookup, model call or usage write. */
+    public RoutingPreview preview(String agent,long estimatedInputTokens) {
+        requireRealAdmission();
+        var auth=SecurityContextHolder.getContext().getAuthentication();
+        if(auth.getAuthorities().stream().noneMatch(a->"ROLE_ADMIN".equals(a.getAuthority())))
+            throw new SecurityException("AI_ADMIN_REQUIRED");
+        if(agent==null || !agent.matches("[A-Za-z0-9_-]{1,64}") || estimatedInputTokens<0 || estimatedInputTokens>MAX_INPUT_BYTES)
+            throw new IllegalArgumentException("AI_INVALID_PREVIEW_REQUEST");
+        if(!registry.isEnabled())return new RoutingPreview(false,false,false,List.of());
+        var configured=catalog.route(agent);
+        var active=configured.isEmpty()?registry.activeProvider():Optional.<AiModelProvider>empty();
+        if(configured.isEmpty() && active.isEmpty())return new RoutingPreview(true,false,false,List.of());
+        var route=configured.orElseGet(()->defaultRoute(active.orElseThrow().providerId()));
+        List<PreviewTarget> result=new ArrayList<>();
+        for(Target target:order(route,new UUID(0,0),false)) {
+            var provider=registry.provider(target.provider()).orElse(null);
+            var runtime=provider==null?null:provider.routingProfile().orElse(null);
+            var model=runtime==null?null:catalog.model(target,runtime.model()).orElse(null);
+            var decision=provider==null || runtime==null || !Objects.equals(provider.modelId(),runtime.model())
+                ? Decision.INVALID_PROFILE:evaluate(route,target,runtime,model,estimatedInputTokens,route.deadlineMs());
+            result.add(new PreviewTarget(target.kind().name(),target.provider(),model==null?null:model.id(),decision.name()));
         }
-        if (Thread.currentThread().isInterrupted()) {
-            throw new CancellationException("AI_CANCELLED");
-        }
+        return new RoutingPreview(true,configured.isPresent(),route.enabled(),List.copyOf(result));
     }
-
-    private static boolean isLegacyTransient(AiModelProvider provider, RuntimeException ex) {
-        if (!"ollama".equalsIgnoreCase(provider.providerId()) || ex.getClass() != IllegalStateException.class) {
-            return false;
-        }
-        String code = ex.getMessage();
-        return "OLLAMA_TIMEOUT".equals(code) || "OLLAMA_CONNECTION_FAILED".equals(code)
-                || "OLLAMA_HTTP_ERROR: status=429".equals(code)
-                || "OLLAMA_HTTP_ERROR: status=502".equals(code)
-                || "OLLAMA_HTTP_ERROR: status=503".equals(code)
-                || "OLLAMA_HTTP_ERROR: status=504".equals(code);
+    public record PreviewTarget(String routeKind,String provider,UUID catalogueModelId,String decision) {}
+    public record RoutingPreview(boolean aiEnabled,boolean explicitRoute,boolean routeEnabled,List<PreviewTarget> targets) {}
+    private long estimateInput(AiModelProvider.AiModelRequest request){
+        try{
+            long size=bytes(request.systemPrompt())+ (long) bytes(request.userMessage());
+            long points=points(request.systemPrompt())+ (long) points(request.userMessage());
+            if(size>MAX_INPUT_BYTES)throw new IllegalArgumentException("AI_INPUT_LIMIT");
+            if(request.structuredContext()!=null && !request.structuredContext().isEmpty()) {
+                byte[] encoded=json.writeValueAsBytes(request.structuredContext()); size+=encoded.length;
+                if(size>MAX_INPUT_BYTES)throw new IllegalArgumentException("AI_INPUT_LIMIT");
+                points+=points(new String(encoded,StandardCharsets.UTF_8));
+            }
+            return estimateTokens(size,points);
+        }catch(RuntimeException ex){throw new IllegalArgumentException("AI_INPUT_INVALID_OR_TOO_LARGE");}
     }
-
-    private List<Target> targets(String agent) {
-        var rows = jdbc.queryForList("select pp.code primary_provider,fp.code fallback_provider,cp.code canary_provider,r.canary_weight_percent from ai_agent_route r left join ai_provider pp on pp.id=r.primary_provider_id left join ai_provider fp on fp.id=r.fallback_provider_id left join ai_provider cp on cp.id=r.canary_provider_id where upper(r.agent_code)=upper(?) and r.enabled=true", agent);
-        if (rows.isEmpty()) return List.of();
-        var row = rows.getFirst();
-        String primary = (String) row.get("primary_provider");
-        String fallback = (String) row.get("fallback_provider");
-        String canary = (String) row.get("canary_provider");
-        int weight = row.get("canary_weight_percent") == null ? 0 : ((Number) row.get("canary_weight_percent")).intValue();
-        ArrayList<Target> result = new ArrayList<>();
-        // Preserve existing canary flag semantics pending AI-02 route migration.
-        if (canary != null && weight > 0 && ThreadLocalRandom.current().nextInt(100) < weight) addTarget(result, canary, true);
-        if (primary != null) addTarget(result, primary, false);
-        if (fallback != null) addTarget(result, fallback, true);
-        return result;
+    private static int bytes(String s){return s==null?0:s.getBytes(StandardCharsets.UTF_8).length;}
+    private static int points(String s){return s==null?0:s.codePointCount(0,s.length());}
+    private static long elapsed(long nanos){return Duration.ofNanos(System.nanoTime()-nanos).toMillis();}
+    private static void requireRealAdmission(){
+        var auth=SecurityContextHolder.getContext().getAuthentication();
+        if(auth==null || !auth.isAuthenticated() || auth instanceof AnonymousAuthenticationToken || auth.getAuthorities()==null
+                || auth.getAuthorities().stream().anyMatch(a->"ROLE_TESTER".equals(a.getAuthority())))
+            throw new SecurityException("AI_REAL_ADMISSION_DENIED");
+        if(Thread.currentThread().isInterrupted())throw new CancellationException("AI_CANCELLED");
     }
-
-    private static void addTarget(List<Target> targets, String code, boolean fallback) {
-        if (targets.stream().noneMatch(t -> t.code().trim().equalsIgnoreCase(code.trim()))) {
-            targets.add(new Target(code, fallback));
-        }
+    static boolean transientFailure(AiModelProvider provider,RuntimeException ex){
+        if(ex instanceof ChatFailure f)return f.code()==ChatFailure.Code.TIMEOUT || f.code()==ChatFailure.Code.RATE_LIMIT;
+        if(!"ollama".equalsIgnoreCase(provider.providerId()) || ex.getClass()!=IllegalStateException.class)return false;
+        return Set.of("OLLAMA_TIMEOUT","OLLAMA_CONNECTION_FAILED","OLLAMA_HTTP_ERROR: status=429","OLLAMA_HTTP_ERROR: status=502",
+                "OLLAMA_HTTP_ERROR: status=503","OLLAMA_HTTP_ERROR: status=504").contains(Objects.toString(ex.getMessage(),""));
     }
-
-    private GatewayExecution recordSuccess(String agent, AiModelProvider provider, boolean fallback,
-                                           Instant started, AiModelProvider.AiModelResponse response) {
-        long elapsed = Duration.between(started, Instant.now()).toMillis();
-        jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,observed_at) values(?,?,?,?,true,?,?,?,?,now())",
-                UUID.randomUUID(), agent, provider.providerId(), response.model(), fallback, elapsed, response.inputTokens(), response.outputTokens());
-        return new GatewayExecution(response, provider.providerId(), fallback, elapsed);
-    }
-
-    private void failure(String agent, AiModelProvider provider, boolean fallback, Instant started, RuntimeException ex) {
+    private void failure(UUID attempt,String agent,AiModelProvider provider,boolean fallback,long started,RuntimeException ex){
         jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,error_code,observed_at) values(?,?,?,?,false,?,?,0,0,?,now())",
-                UUID.randomUUID(), agent, provider.providerId(), provider.modelId(), fallback,
-                Duration.between(started, Instant.now()).toMillis(), ex.getClass().getSimpleName());
+                attempt,agent,provider.providerId(),provider.modelId(),fallback,elapsed(started),errorCode(ex));
     }
-
-    private record Target(String code, boolean fallback) {}
-
-    public record GatewayExecution(AiModelProvider.AiModelResponse response, String provider, boolean fallbackUsed, long latencyMs) {}
+    private void rejectedResponse(UUID attempt,String agent,AiModelProvider provider,boolean fallback,long started,RuntimeException ex,AiModelProvider.AiModelResponse response){
+        jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,error_code,observed_at) values(?,?,?,?,false,?,?,?,?,?,now())",
+                attempt,agent,provider.providerId(),provider.modelId(),fallback,elapsed(started),response==null?0L:Math.max(0L,response.inputTokens()),
+                response==null?0L:Math.max(0L,response.outputTokens()),errorCode(ex));
+    }
+    private static String errorCode(RuntimeException ex){return ex instanceof ChatFailure f?f.code().name():ex.getClass().getSimpleName();}
+    private static void trace(UUID correlation,UUID attempt,Kind kind,boolean fallback,String outcome,long ms){
+        LOG.log(System.Logger.Level.INFO,"AI_ROUTE correlation={0} attempt={1} kind={2} fallback={3} outcome={4} latencyMs={5}",correlation,attempt,kind,fallback,outcome,ms);
+    }
+    public record GatewayExecution(AiModelProvider.AiModelResponse response,String provider,boolean fallbackUsed,long latencyMs){}
 }

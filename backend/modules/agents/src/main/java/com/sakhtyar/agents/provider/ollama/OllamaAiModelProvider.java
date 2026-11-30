@@ -62,6 +62,19 @@ public class OllamaAiModelProvider implements AiModelProvider {
     }
 
     @Override
+    public java.util.Optional<com.sakhtyar.agents.provider.AiRoutingPolicy.RuntimeProfile> routingProfile() {
+        // Metadata describes the actual configured client, not arbitrary catalogue rows.
+        // The loopback/noCloud setting is not daemon-level network attestation.
+        if (!properties.isNoCloud()) return java.util.Optional.empty();
+        try {
+            return java.util.Optional.of(new com.sakhtyar.agents.provider.AiRoutingPolicy.RuntimeProfile(
+                    modelId(), java.net.URI.create(properties.getBaseUrl()),
+                    Math.max(512, properties.getContextLength()), Math.max(32, properties.getMaxPredictTokens()),
+                    Math.max(5, properties.getTimeoutSeconds()) * 1000L, true, false, false));
+        } catch (RuntimeException ex) { return java.util.Optional.empty(); }
+    }
+
+    @Override
     public boolean available() {
         if (isTesterRequest()) return false;
         if (runtimeBridge != null) {

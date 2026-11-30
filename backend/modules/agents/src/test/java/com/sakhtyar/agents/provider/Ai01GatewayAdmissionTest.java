@@ -2,6 +2,8 @@ package com.sakhtyar.agents.provider;
 
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+import java.net.URI;
 import java.util.concurrent.CancellationException;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -23,15 +25,26 @@ class Ai01GatewayAdmissionTest {
     private final AiModelProvider backup = mock(AiModelProvider.class);
 
     private AiGateway gateway() {
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
+                "synthetic-user", "", List.of(new SimpleGrantedAuthority("ROLE_USER"))));
         when(primary.providerId()).thenReturn("ollama");
         when(backup.providerId()).thenReturn("backup");
         when(primary.modelId()).thenReturn("synthetic-model");
         when(backup.modelId()).thenReturn("synthetic-model");
+        var profile=new AiRoutingPolicy.RuntimeProfile("synthetic-model",URI.create("http://127.0.0.1:11434"),4096,128,1000,true,false,false);
+        when(primary.routingProfile()).thenReturn(java.util.Optional.of(profile));
+        when(backup.routingProfile()).thenReturn(java.util.Optional.of(profile));
+        when(jdbc.queryForList(anyString(),eq("synthetic-model"),eq("ollama"))).thenReturn(List.of(model()));
+        when(jdbc.queryForList(anyString(),eq("synthetic-model"),eq("backup"))).thenReturn(List.of(model()));
         return new AiGateway(jdbc, new AiModelRegistry(properties, List.of(primary, backup)));
     }
     private void route() {
         when(jdbc.queryForList(anyString(), eq("PERSIAN"))).thenReturn(List.of(
-                Map.of("primary_provider", "ollama", "fallback_provider", "backup")));
+                Map.of("enabled",true,"routing_strategy","PRIMARY_FALLBACK","primary_provider", "ollama", "fallback_provider", "backup")));
+    }
+    private Map<String,Object> model() {
+        return Map.of("provider_id",UUID.randomUUID(),"model_id",UUID.randomUUID(),"provider_model_id","synthetic-model",
+                "provider_enabled",true,"model_enabled",true,"lifecycle_status","ACTIVE","environment","LOCAL","supports_json",true);
     }
     private void noRoute() {
         when(jdbc.queryForList(anyString(), eq("PERSIAN"))).thenReturn(List.of());
