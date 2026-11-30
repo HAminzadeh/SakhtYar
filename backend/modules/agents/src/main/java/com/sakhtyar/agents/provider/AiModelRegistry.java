@@ -3,6 +3,7 @@ package com.sakhtyar.agents.provider;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Locale;
 import java.util.Optional;
 import org.springframework.stereotype.Service;
 
@@ -23,14 +24,28 @@ public class AiModelRegistry {
         this.properties = properties;
         LinkedHashMap<String, AiModelProvider> values = new LinkedHashMap<>();
         for (AiModelProvider provider : providerList) {
-            values.put(provider.providerId().toLowerCase(), provider);
+            String id = provider.providerId();
+            if (id == null || id.isBlank()) {
+                throw new IllegalStateException("AI_PROVIDER_ID_REQUIRED");
+            }
+            if (values.putIfAbsent(normalizeId(id), provider) != null) {
+                throw new IllegalStateException("AI_DUPLICATE_PROVIDER_ID");
+            }
         }
         this.providers = Map.copyOf(values);
     }
 
+    public boolean isEnabled() {
+        return properties.isEnabled();
+    }
+
+    private static String normalizeId(String id) {
+        return id.trim().toLowerCase(Locale.ROOT);
+    }
+
     public Optional<AiModelProvider> provider(String id) {
-        if (id == null || id.isBlank()) return Optional.empty();
-        return Optional.ofNullable(providers.get(id.trim().toLowerCase()));
+        if (!isEnabled() || id == null || id.isBlank()) return Optional.empty();
+        return Optional.ofNullable(providers.get(normalizeId(id)));
     }
 
     public List<String> registeredProviderIds() { return providers.keySet().stream().sorted().toList(); }
@@ -41,7 +56,7 @@ public class AiModelRegistry {
         }
         String id = properties.getProvider() == null
                 ? ""
-                : properties.getProvider().trim().toLowerCase();
+                : normalizeId(properties.getProvider());
         return Optional.ofNullable(providers.get(id));
     }
 
