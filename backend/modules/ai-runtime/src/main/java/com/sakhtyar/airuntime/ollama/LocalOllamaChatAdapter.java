@@ -35,6 +35,8 @@ public final class LocalOllamaChatAdapter implements ChatPort {
         this.settings = Objects.requireNonNull(settings);
         this.admission = Objects.requireNonNull(admission);
         model = OllamaChatModel.builder().baseUrl(settings.baseUrl()).modelName(settings.model())
+                .httpClientBuilder(new com.sakhtyar.airuntime.transport.PinnedChatHttpBuilder(
+                        java.net.URI.create(settings.baseUrl() + "/api/chat"), settings.timeout(), this::requireAllowed))
                 .timeout(settings.timeout()).maxRetries(0).returnThinking(false)
                 .logRequests(false).logResponses(false).build();
     }
@@ -61,6 +63,8 @@ public final class LocalOllamaChatAdapter implements ChatPort {
         ChatResponse response;
         try {
             response = model.chat(request);
+        } catch (ChatFailure ex) {
+            throw ex;
         } catch (TimeoutException ex) {
             throw new ChatFailure(ChatFailure.Code.TIMEOUT);
         } catch (RateLimitException ex) {

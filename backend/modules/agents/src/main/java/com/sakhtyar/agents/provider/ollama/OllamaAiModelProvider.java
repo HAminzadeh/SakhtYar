@@ -32,6 +32,12 @@ public class OllamaAiModelProvider implements AiModelProvider {
     private final ObjectMapper objectMapper;
     private final OllamaProperties properties;
     private final OllamaPerformanceTuner performanceTuner;
+    private OllamaRuntimeBridge runtimeBridge;
+
+    // Preserve the existing constructor and bean/provider identity. Only the
+    // explicitly selected transport is executed; no automatic double call.
+    @org.springframework.beans.factory.annotation.Autowired
+    void setRuntimeBridge(OllamaRuntimeBridge bridge) { this.runtimeBridge = bridge; }
 
     public OllamaAiModelProvider(
             @Qualifier("ollamaRestClient") RestClient client,
@@ -58,6 +64,10 @@ public class OllamaAiModelProvider implements AiModelProvider {
     @Override
     public boolean available() {
         if (isTesterRequest()) return false;
+        if (runtimeBridge != null) {
+            if (!runtimeBridge.globalEnabled()) return false;
+            if (!runtimeBridge.legacyAllowed()) return runtimeBridge.available();
+        }
         try {
             String body = client.get()
                     .uri("/api/tags")
@@ -90,6 +100,20 @@ public class OllamaAiModelProvider implements AiModelProvider {
     public AiModelResponse generate(AiModelRequest request) {
         if (isTesterRequest()) {
             throw new SecurityException("TESTER AI model calls require offline mock provider");
+        }
+        if (runtimeBridge != null) {
+            runtimeBridge.requireGlobalEnabled();
+            if (!runtimeBridge.legacyAllowed()) {
+                try {
+                    var result = runtimeBridge.chat(request.systemPrompt(), buildUserMessage(request));
+                    return new AiModelResponse(result.text(), parseStructuredJson(result.text()),
+                            result.model() == null ? properties.getModel() : result.model(),
+                            result.inputTokens() == null ? 0L : result.inputTokens().longValue(),
+                            result.outputTokens() == null ? 0L : result.outputTokens().longValue());
+                } catch (JacksonException ex) {
+                    throw new IllegalStateException("OLLAMA_INVALID_JSON");
+                }
+            }
         }
         Instant startedAt = Instant.now();
         try {
