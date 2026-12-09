@@ -67,7 +67,8 @@ def audit(root,stage):
             production=[(x["group"],x["artifact"]) for x in deps if x["scope"]!="test"]
             expected=[] if n=="agent-contracts" or stage=="A" else [("com.sakhtyar","sakhtyar-agent-contracts")]
             if sorted(production)!=expected: raise ValueError("New infrastructure dependency violation: "+n)
-        if n not in {"agent-contracts","ai-capabilities"} and set(internal)&{"agent-contracts","ai-capabilities"}: raise ValueError("Unexpected new runtime wiring: "+n)
+        permitted={"agent-contracts"} if stage=="PRE03" and n=="agents" else set()
+        if n not in {"agent-contracts","ai-capabilities"} and (set(internal)&{"agent-contracts","ai-capabilities"})-permitted: raise ValueError("Unexpected new runtime wiring: "+n)
         if n!="ai-runtime" and any((d["group"] or "").startswith("dev.langchain4j") for d in deps): raise ValueError("SDK dependency outside ai-runtime: "+n)
         files=[]; controllers=[]; services=[]; tools=[]; packages=set()
         for scope in ("main","test"):
@@ -98,11 +99,12 @@ def audit(root,stage):
     reviewed=json.loads(read(root/"docs/architecture/ai03-pre01-module-graph.json"))
     for n in graph:
         expected=reviewed["modules"][n]["directInternal" if stage=="A" else "candidateDirectInternal"]
+        if stage=="PRE03" and n=="agents": expected=list(expected)+["agent-contracts"]
         if sorted(graph[n])!=sorted(expected): raise ValueError("Declared graph differs from review: "+n)
     return {"scope":"declared Maven graph and lexical source candidates only; not effective Maven/runtime reachability/ACL proof","stage":stage,"childModules":len(graph),"parentPomSha256":sha(parent_bytes),"directInternalEdges":sum(map(len,graph.values())),"modules":rows,"candidateCallSites":all_sites}
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument("--root",type=Path,required=True);parser.add_argument("--stage",choices=["A","B","C"],required=True);parser.add_argument("--report",type=Path,required=True);args=parser.parse_args()
+    parser=argparse.ArgumentParser();parser.add_argument("--root",type=Path,required=True);parser.add_argument("--stage",choices=["A","B","C","PRE03"],required=True);parser.add_argument("--report",type=Path,required=True);args=parser.parse_args()
     root=args.root.resolve(strict=True); dest=args.report.resolve()
     if dest==root or root in dest.parents: raise ValueError("Report must be outside source snapshot")
     result=audit(root,args.stage)

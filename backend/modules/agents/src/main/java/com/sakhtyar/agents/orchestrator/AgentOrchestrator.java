@@ -4,6 +4,7 @@ import com.sakhtyar.agents.core.AgentBus;
 import com.sakhtyar.agents.core.AgentContracts;
 import com.sakhtyar.agents.core.AgentExecutionContext;
 import com.sakhtyar.agents.core.AgentIntent;
+import com.sakhtyar.agents.core.AgentInputSnapshot;
 import com.sakhtyar.agents.core.AgentRequest;
 import com.sakhtyar.agents.core.AgentResult;
 import com.sakhtyar.agents.core.AgentStatus;
@@ -26,24 +27,24 @@ public class AgentOrchestrator {
     }
 
     public AgentWorkflowResult execute(AgentRequest request) {
+        request=AgentInputSnapshot.copy(request);
         AgentExecutionContext context = bus.newExecutionContext();
         LinkedHashMap<String, AgentResult> results = new LinkedHashMap<>();
 
         AgentResult persian = context.call(AgentType.PERSIAN, request);
         results.put(AgentType.PERSIAN.name(), persian);
 
-        AgentIntent intent = AgentIntent.from(
-                Objects.toString(persian.data().get("intent"), null)
-        );
-        AgentWorkflowType workflow = AgentWorkflowType.fromIntent(intent);
+        AgentIntent intent = strictIntent(persian.data().get("intent"));
+        AgentWorkflowType workflow = intent==null ? null : AgentWorkflowType.fromIntent(intent);
         Map<String, Object> normalized = AgentValues.map(
                 persian.data().get("normalizedParameters")
         );
         // Explicit structured caller input always wins over AI extraction.
-        AgentRequest effectiveRequest = request.mergeMissingParameters(normalized);
+        AgentRequest effectiveRequest = persian.status()==AgentStatus.SUCCESS && intent!=null
+                ? AgentInputSnapshot.copy(request.mergeMissingParameters(normalized)) : request;
 
-        if (persian.status() == AgentStatus.NEEDS_INPUT
-                || persian.status() == AgentStatus.FAILED) {
+        if (persian.status() != AgentStatus.SUCCESS || intent==null) {
+            boolean unknown=persian.status()==AgentStatus.SUCCESS && intent==null;
             return new AgentWorkflowResult(
                     AgentContracts.SCHEMA_VERSION,
                     request.requestId(),
@@ -51,24 +52,21 @@ public class AgentOrchestrator {
                     request.caseId(),
                     intent,
                     workflow,
-                    persian.status(),
-                    persian.message(),
+                    unknown ? AgentStatus.NEEDS_INPUT : persian.status(),
+                    unknown ? "هدف درخواست باید مشخص شود." : persian.message(),
                     effectiveRequest.parameters(),
                     assumptions(results),
                     results,
-                    persian.missingFields()
+                    unknown ? List.of("intent") : persian.missingFields()
             );
         }
 
         for (AgentType type : steps(workflow)) {
-            // Property may have been loaded before AI extraction only to provide
-            // case context to PersianAgent. Re-run it with the effective request
-            // so newly extracted fields are not lost. Other Agent results can be reused.
-            AgentResult result = type == AgentType.PROPERTY
-                    ? context.call(type, effectiveRequest)
-                    : context.resultOf(type)
-                            .orElseGet(() -> context.call(type, effectiveRequest));
+            // Root steps explicitly bind the effective input; only nested calls may reuse
+            // a result after the context has checked its authenticated input binding.
+            AgentResult result = context.call(type, effectiveRequest);
             results.put(type.name(), result);
+            if(result.status()==AgentStatus.FAILED||result.status()==AgentStatus.NEEDS_INPUT)break;
         }
 
         AgentStatus status = aggregateStatus(results.values().stream().toList());
@@ -91,6 +89,11 @@ public class AgentOrchestrator {
                 results,
                 missing
         );
+    }
+
+    private static AgentIntent strictIntent(Object value){
+        if(!(value instanceof String text))return null;
+        try{return AgentIntent.valueOf(text);}catch(IllegalArgumentException ex){return null;}
     }
 
     private List<String> assumptions(Map<String, AgentResult> results) {
@@ -134,8 +137,8 @@ public class AgentOrchestrator {
         long failed = results.stream()
                 .filter(result -> result.status() == AgentStatus.FAILED)
                 .count();
-        if (failed == results.size()) return AgentStatus.FAILED;
-        if (failed > 0) return AgentStatus.PARTIAL;
+        // An unsuccessful dependency must never yield a successful completed workflow.
+        if (failed > 0) return AgentStatus.FAILED;
         if (results.stream().anyMatch(result -> result.status() == AgentStatus.NEEDS_INPUT)) {
             return AgentStatus.NEEDS_INPUT;
         }

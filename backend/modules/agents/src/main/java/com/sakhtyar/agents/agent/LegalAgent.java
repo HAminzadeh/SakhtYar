@@ -32,6 +32,9 @@ public class LegalAgent implements SakhtyarAgent {
         AgentResult contract = context.resultOf(AgentType.CONTRACT)
                 .orElseGet(() -> context.call(AgentType.CONTRACT, request));
 
+        if (contract.status() == AgentStatus.FAILED) {
+            return AgentResult.failed(type(),"تحلیل حقوقی به دلیل شکست بررسی قرارداد انجام نشد.");
+        }
         if (contract.status() == AgentStatus.NEEDS_INPUT) {
             return AgentResult.needsInput(
                     type(),
@@ -70,13 +73,15 @@ public class LegalAgent implements SakhtyarAgent {
 
         return new AgentResult(
                 type(),
-                findings.isEmpty() ? AgentStatus.SUCCESS : AgentStatus.PARTIAL,
-                findings.isEmpty()
+                findings.isEmpty() && contract.status()==AgentStatus.SUCCESS ? AgentStatus.SUCCESS : AgentStatus.PARTIAL,
+                contract.status()==AgentStatus.PARTIAL && findings.isEmpty()
+                        ? "بررسی قرارداد ناقص است؛ نتیجه حقوقی قطعی نیست."
+                        : findings.isEmpty()
                         ? "در کنترل ساختاری فعلی، هشدار حقوقی پایه‌ای شناسایی نشد."
                         : "مواردی برای بررسی حقوقی بیشتر شناسایی شد.",
                 data,
                 List.of("برای تصمیم حقوقی نهایی، بررسی متخصص انسانی ضروری است."),
-                List.of(),
+                contract.missingFields(),
                 0.70d,
                 Instant.now()
         );

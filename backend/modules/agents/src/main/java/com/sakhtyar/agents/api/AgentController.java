@@ -4,6 +4,9 @@ import com.sakhtyar.agents.api.AgentDtos.AgentChatRequest;
 import com.sakhtyar.agents.conversation.AgentConversationService;
 import com.sakhtyar.agents.conversation.AgentConversationService.AgentMessageView;
 import com.sakhtyar.agents.core.AgentContracts;
+import com.sakhtyar.agents.core.AgentInputSnapshot;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 import com.sakhtyar.agents.core.AgentDescriptor;
 import com.sakhtyar.agents.core.AgentRegistry;
 import com.sakhtyar.agents.core.AgentRequest;
@@ -56,6 +59,12 @@ public class AgentController {
     public AgentWorkflowResult chat(
             @Valid @RequestBody AgentChatRequest request
     ) {
+        final Map<String,Object> validatedParameters;
+        try {
+            validatedParameters=AgentInputSnapshot.freezeParameters(request.message(),request.parameters());
+        } catch (IllegalArgumentException ex) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Agent input exceeds supported bounds or contains unsupported values.");
+        }
         UUID conversationId = conversationService.ensureConversation(
                 request.conversationId(),
                 request.caseId()
@@ -70,9 +79,7 @@ public class AgentController {
                 request.caseId(),
                 conversationId,
                 request.message(),
-                request.parameters() == null
-                        ? Map.of()
-                        : request.parameters()
+                validatedParameters
         );
 
         LinkedHashMap<String,Object> effectiveParameters =

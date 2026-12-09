@@ -9,6 +9,7 @@
   <description>Service-backed agent orchestration layer for SakhtYar</description>
   <dependencies>
     <dependency><groupId>com.sakhtyar</groupId><artifactId>sakhtyar-ai-runtime</artifactId></dependency>
+    <dependency><groupId>com.sakhtyar</groupId><artifactId>sakhtyar-agent-contracts</artifactId></dependency>
     <dependency><groupId>com.sakhtyar</groupId><artifactId>sakhtyar-shared-kernel</artifactId></dependency>
     <dependency><groupId>com.sakhtyar</groupId><artifactId>sakhtyar-audit</artifactId></dependency>
     <dependency><groupId>com.sakhtyar</groupId><artifactId>sakhtyar-casefile</artifactId></dependency>

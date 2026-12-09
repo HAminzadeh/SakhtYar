@@ -13,7 +13,10 @@ public class AgentRegistry {
 
     public AgentRegistry(List<SakhtyarAgent> registeredAgents) {
         EnumMap<AgentType, SakhtyarAgent> map = new EnumMap<>(AgentType.class);
+        for (AgentType type:AgentType.values()) AgentXmlDescriptors.require(type);
         for (SakhtyarAgent agent : registeredAgents) {
+            if(agent==null||agent.type()==null||agent.version()==null||agent.version().isBlank())
+                throw new IllegalStateException("AGENT_DESCRIPTOR_INVALID");
             SakhtyarAgent previous = map.put(agent.type(), agent);
             if (previous != null) {
                 throw new IllegalStateException(
@@ -50,14 +53,8 @@ public class AgentRegistry {
                 agent.displayName(),
                 agent.version(),
                 capabilities(type),
-                Map.of(
-                        "schemaVersion", AgentContracts.SCHEMA_VERSION,
-                        "type", "AgentRequest"
-                ),
-                Map.of(
-                        "schemaVersion", AgentContracts.SCHEMA_VERSION,
-                        "type", "AgentResult"
-                ),
+                AgentXmlDescriptors.metadata(AgentXmlDescriptors.require(type).input(),"AgentRequest"),
+                AgentXmlDescriptors.metadata(AgentXmlDescriptors.require(type).output(),"AgentResult"),
                 List.of("AUTHENTICATED"),
                 type == AgentType.PERSIAN ? 90 : 20,
                 provider(type)
