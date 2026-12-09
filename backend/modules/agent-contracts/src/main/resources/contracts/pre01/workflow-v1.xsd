@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:c="https://sakhtyar.ir/contracts/common/v1" xmlns:t="https://sakhtyar.ir/contracts/workflow/v1" targetNamespace="https://sakhtyar.ir/contracts/workflow/v1" elementFormDefault="qualified" version="1.0">
+  <xs:import namespace="https://sakhtyar.ir/contracts/common/v1"/>
+  <xs:complexType name="Step"><xs:sequence><xs:element name="id" type="c:Uuid"/><xs:element name="operation" type="c:Code"/><xs:element name="dependsOn" type="c:Uuid" minOccurs="0" maxOccurs="32"/><xs:element name="resultRef" type="c:ResultReference" minOccurs="0" maxOccurs="32"/></xs:sequence></xs:complexType>
+  <xs:complexType name="ResultStep"><xs:sequence><xs:element name="id" type="c:Uuid"/><xs:element name="status" type="c:Status"/><xs:element name="resultRef" type="c:ResultReference" minOccurs="0" maxOccurs="32"/><xs:element name="issue" type="c:Issue" minOccurs="0" maxOccurs="32"/></xs:sequence></xs:complexType>
+  <xs:complexType name="WorkflowRequestType"><xs:sequence><xs:element name="header" type="c:Header"/><xs:element name="intent" type="c:Intent"/><xs:element name="step" type="t:Step" maxOccurs="64"/></xs:sequence><xs:attribute name="version" type="xs:string" use="required" fixed="1.0"/></xs:complexType>
+  <xs:element name="WorkflowRequest" type="t:WorkflowRequestType"/>
+  <xs:complexType name="WorkflowResponseType"><xs:sequence><xs:element name="header" type="c:Header"/><xs:element name="status" type="c:Status"/><xs:element name="step" type="t:ResultStep" maxOccurs="64"/></xs:sequence><xs:attribute name="version" type="xs:string" use="required" fixed="1.0"/></xs:complexType>
+  <xs:element name="WorkflowResponse" type="t:WorkflowResponseType"/>
+</xs:schema>

@@ -6,12 +6,14 @@ import json
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-EXPECTED = {'com.sakhtyar.airuntime.external.ExternalChatContractTest': 49, 'com.sakhtyar.airuntime.ollama.OllamaLoopbackContractTest': 16, 'com.sakhtyar.airuntime.transport.PinnedTransportContractTest': 6, 'com.sakhtyar.agents.agent.PersianAgentExtractionTest': 2, 'com.sakhtyar.agents.provider.Ai01GatewayAdmissionTest': 12, 'com.sakhtyar.agents.provider.Ai02GatewayPolicyTest': 20, 'com.sakhtyar.agents.provider.Ai02RoutingPolicyTest': 21, 'com.sakhtyar.agents.provider.AiExecutionAdmissionTest': 8, 'com.sakhtyar.agents.provider.ollama.OllamaRuntimeBridgeTest': 12, 'com.sakhtyar.agents.security.AgentDataAdmissionTest': 7, 'com.sakhtyar.agents.conversation.AgentConversationAdmissionTest': 6, 'com.sakhtyar.agents.provider.ollama.LegacyLocalAdmissionTest': 5, 'com.sakhtyar.agents.provider.AiBudgetAdmissionTest': 4, 'com.sakhtyar.agents.provider.AiConfigurationDriftTest': 6, 'com.sakhtyar.agents.provider.AiRecoveryProbeTest': 3, 'com.sakhtyar.agents.provider.AiPriceRevisionTest': 12, 'com.sakhtyar.agents.provider.AiRouteRevisionTest': 7, 'com.sakhtyar.agents.provider.AiFallbackBackoffTest': 7, 'com.sakhtyar.agents.agent.PersianAgentFailureBoundaryTest': 3}
+EXPECTED = {'com.sakhtyar.airuntime.external.ExternalChatContractTest': 49, 'com.sakhtyar.airuntime.ollama.OllamaLoopbackContractTest': 16, 'com.sakhtyar.airuntime.transport.PinnedTransportContractTest': 6, 'com.sakhtyar.agents.agent.PersianAgentExtractionTest': 2, 'com.sakhtyar.agents.provider.Ai01GatewayAdmissionTest': 12, 'com.sakhtyar.agents.provider.Ai02GatewayPolicyTest': 20, 'com.sakhtyar.agents.provider.Ai02RoutingPolicyTest': 21, 'com.sakhtyar.agents.provider.AiExecutionAdmissionTest': 8, 'com.sakhtyar.agents.provider.ollama.OllamaRuntimeBridgeTest': 12, 'com.sakhtyar.agents.security.AgentDataAdmissionTest': 7, 'com.sakhtyar.agents.conversation.AgentConversationAdmissionTest': 6, 'com.sakhtyar.agents.provider.ollama.LegacyLocalAdmissionTest': 5, 'com.sakhtyar.agents.provider.AiBudgetAdmissionTest': 4, 'com.sakhtyar.agents.provider.AiConfigurationDriftTest': 6, 'com.sakhtyar.agents.provider.AiRecoveryProbeTest': 3, 'com.sakhtyar.agents.provider.AiPriceRevisionTest': 12, 'com.sakhtyar.agents.provider.AiRouteRevisionTest': 7, 'com.sakhtyar.agents.provider.AiFallbackBackoffTest': 7, 'com.sakhtyar.agents.agent.PersianAgentFailureBoundaryTest': 3, 'com.sakhtyar.agentcontracts.ContractFoundationTest': 13, 'com.sakhtyar.aicapabilities.DisabledCapabilityPortTest': 2}
 
 def check(backend: Path):
     result=[]
     for name, minimum in EXPECTED.items():
-        module="ai-runtime" if name.startswith("com.sakhtyar.airuntime.") else "agents"
+        module=("ai-runtime" if name.startswith("com.sakhtyar.airuntime.") else
+                "agent-contracts" if name.startswith("com.sakhtyar.agentcontracts.") else
+                "ai-capabilities" if name.startswith("com.sakhtyar.aicapabilities.") else "agents")
         path=backend / "modules" / module / "target" / "surefire-reports" / ("TEST-"+name+".xml")
         raw=path.read_bytes()
         if len(raw)>16*1024*1024 or b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:

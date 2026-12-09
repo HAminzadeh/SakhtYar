@@ -1,0 +1,286 @@
+{
+  "baseCommit": "b35a3b18aeb36cf0d043f689f81b2fb437a15834",
+  "note": "10 existing Agent classes; 35 proposed roles are catalog entries only, not current Agent implementations or grants. No new class is created for proposed roles.",
+  "roles": [
+    {
+      "code": "PERSIAN",
+      "owner": "agents/persian-intelligence",
+      "existingAgentClass": "PersianAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "PROPERTY",
+      "owner": "agents/property",
+      "existingAgentClass": "PropertyAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "MUNICIPALITY",
+      "owner": "agents/regulation",
+      "existingAgentClass": "MunicipalityAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "VALUATION",
+      "owner": "agents/market-intelligence",
+      "existingAgentClass": "ValuationAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "CONSTRUCTION",
+      "owner": "agents/analysis",
+      "existingAgentClass": "ConstructionAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "FINANCIAL",
+      "owner": "agents/finance",
+      "existingAgentClass": "FinancialAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "LEGAL",
+      "owner": "agents/contract",
+      "existingAgentClass": "LegalAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "CONTRACT",
+      "owner": "agents/contract",
+      "existingAgentClass": "ContractAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "MATCHING",
+      "owner": "agents/builder",
+      "existingAgentClass": "MatchingAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "RESEARCH",
+      "owner": "agents/knowledge",
+      "existingAgentClass": "ResearchAgent",
+      "state": "EXISTING_LEGACY",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "INTENT_ROUTING",
+      "ownerCandidate": "agents",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "PERSIAN_NORMALIZATION",
+      "ownerCandidate": "persian-intelligence",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "GLOSSARY_RESOLUTION",
+      "ownerCandidate": "agents/knowledge",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "DOCUMENT_EXTRACTION",
+      "ownerCandidate": "document",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "DOCUMENT_CLASSIFICATION",
+      "ownerCandidate": "document",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "SOURCE_PROVENANCE",
+      "ownerCandidate": "knowledge",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "KNOWLEDGE_CURATOR",
+      "ownerCandidate": "knowledge",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "REGULATION_EVIDENCE",
+      "ownerCandidate": "regulation",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "URBAN_PLANNING",
+      "ownerCandidate": "urban-planning/regulation",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "FEASIBILITY",
+      "ownerCandidate": "feasibility/analysis",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "RISK_ASSESSMENT",
+      "ownerCandidate": "risk",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "COST_ANALYSIS",
+      "ownerCandidate": "analysis/material",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "MATERIAL_SELECTION",
+      "ownerCandidate": "material",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "ASSEMBLY_ANALYSIS",
+      "ownerCandidate": "assembly",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "SCENARIO_PLANNING",
+      "ownerCandidate": "scenario",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "SENSITIVITY_ANALYSIS",
+      "ownerCandidate": "sensitivity",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "MARKET_MONITOR",
+      "ownerCandidate": "market-intelligence/monitoring",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "VALUATION_COMPARABLE",
+      "ownerCandidate": "market-intelligence",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "GEOSPATIAL_ANALYSIS",
+      "ownerCandidate": "geo",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "MAP_INTEGRATION",
+      "ownerCandidate": "integration-neshan",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "OWNER_PROFILE",
+      "ownerCandidate": "owner",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "BUILDER_PROFILE",
+      "ownerCandidate": "builder",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "PARTNERSHIP_STRUCTURING",
+      "ownerCandidate": "finance/contract",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "PROJECT_SCHEDULE",
+      "ownerCandidate": "automation/scenario",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "PROJECT_QUALITY",
+      "ownerCandidate": "quality",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "PROJECT_RISK",
+      "ownerCandidate": "risk/quality",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "WORKFLOW_COORDINATION",
+      "ownerCandidate": "intelligence",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "CASE_ACCESS_REVIEW",
+      "ownerCandidate": "casefile/identity",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "SECURITY_REVIEW",
+      "ownerCandidate": "identity/quality",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "AUDIT_REVIEW",
+      "ownerCandidate": "audit",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "NOTIFICATION_REVIEW",
+      "ownerCandidate": "notification",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "DATA_COLLECTION",
+      "ownerCandidate": "crawler",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "LOCALIZATION",
+      "ownerCandidate": "globalization",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "OPERATIONS_MONITOR",
+      "ownerCandidate": "monitoring",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    },
+    {
+      "code": "AI_GOVERNANCE",
+      "ownerCandidate": "agents/ai-runtime/ai-capabilities",
+      "state": "POTENTIAL_NOT_IMPLEMENTED",
+      "newAiPermission": "DENY"
+    }
+  ]
+}

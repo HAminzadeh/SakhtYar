@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:c="https://sakhtyar.ir/contracts/common/v1" xmlns:t="https://sakhtyar.ir/contracts/feasibility-preview/v1" targetNamespace="https://sakhtyar.ir/contracts/feasibility-preview/v1" elementFormDefault="qualified" version="1.0">
+  <xs:import namespace="https://sakhtyar.ir/contracts/common/v1"/>
+  <xs:complexType name="FeasibilityPreviewRequestType"><xs:sequence><xs:element name="header" type="c:Header"/><xs:element name="assessmentRef" type="c:Uuid"/></xs:sequence><xs:attribute name="version" type="xs:string" use="required" fixed="1.0"/></xs:complexType>
+  <xs:element name="FeasibilityPreviewRequest" type="t:FeasibilityPreviewRequestType"/>
+  <xs:complexType name="FeasibilityPreviewResponseType"><xs:sequence><xs:element name="header" type="c:Header"/><xs:element name="status" type="c:Status"/><xs:element name="assessmentRef" type="c:Uuid"/></xs:sequence><xs:attribute name="version" type="xs:string" use="required" fixed="1.0"/></xs:complexType>
+  <xs:element name="FeasibilityPreviewResponse" type="t:FeasibilityPreviewResponseType"/>
+</xs:schema>

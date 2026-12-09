@@ -13,4 +13,8 @@
   <packaging>jar</packaging>
   <name>SakhtYar Ai Capabilities</name>
   <description>Future shared AI capability boundary. No runtime adapter, provider, Spring bean or executable capability is introduced.</description>
+  <dependencies>
+    <dependency><groupId>com.sakhtyar</groupId><artifactId>sakhtyar-agent-contracts</artifactId></dependency>
+    <dependency><groupId>org.junit.jupiter</groupId><artifactId>junit-jupiter</artifactId><scope>test</scope></dependency>
+  </dependencies>
 </project>
