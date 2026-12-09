@@ -682,6 +682,73 @@
       }
     }
   },
+  "74": {
+    "review": "V74 inactive financial ledger foundation; all new direct runtime privileges denied. Physical clone/DBA review required.",
+    "tables": {
+      "ai_price_revision": {
+        "privileges": [],
+        "forbidden": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ],
+        "triggers": [
+          "trg_ai_price_revision_immutable"
+        ]
+      },
+      "ai_budget_reservation": {
+        "privileges": [],
+        "forbidden": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ]
+      }
+    }
+  },
+  "75": {
+    "review": "V75 route-only history. Bounded owner trigger; no runtime history DML. DBA must verify function ownership, fixed search_path and restricted role in clone.",
+    "tables": {
+      "ai_route_revision_history": {
+        "privileges": [],
+        "forbidden": [
+          "SELECT",
+          "INSERT",
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE",
+          "REFERENCES",
+          "TRIGGER"
+        ],
+        "triggers": [
+          "trg_ai_route_history_immutable"
+        ]
+      },
+      "ai_agent_route": {
+        "privileges": [
+          "SELECT",
+          "INSERT",
+          "UPDATE"
+        ],
+        "forbidden": [
+          "DELETE",
+          "TRUNCATE"
+        ],
+        "triggers": [
+          "trg_ai_route_revision_before",
+          "trg_ai_route_revision_after"
+        ]
+      }
+    }
+  },
   "73": {
     "review": "V73 calculation request identity, lineage and numeric/definition guards. Clone and restricted runtime review required; no automatic grants.",
     "tables": {

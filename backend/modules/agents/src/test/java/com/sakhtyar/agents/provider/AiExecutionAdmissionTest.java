@@ -36,7 +36,7 @@ class AiExecutionAdmissionTest {
                     "provider_id", UUID.randomUUID(), "model_id", UUID.randomUUID(), "provider_model_id", "synthetic",
                     "provider_enabled", true, "model_enabled", true, "environment", "LOCAL", "lifecycle_status", "ACTIVE", "supports_json", true)));
         }
-        when(jdbc.queryForList(anyString(), eq("PERSIAN"))).thenReturn(List.of(Map.of("enabled", true,
+        when(jdbc.queryForList(anyString(), eq("PERSIAN"))).thenReturn(List.of(Map.of("route_id",UUID.randomUUID(),"revision",1L,"enabled", true,
                 "routing_strategy", "PRIMARY_FALLBACK", "primary_provider", "ollama", "fallback_provider", "backup")));
         gateway = new AiGateway(jdbc, new AiModelRegistry(new AiProperties(), List.of(primary, backup)));
     }

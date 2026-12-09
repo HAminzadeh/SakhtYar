@@ -124,6 +124,11 @@ jobs:
             -user=sakhtyar -password=ci-postgres-only -connectRetries=30 migrate
       - name: Verify every source migration succeeded on disposable CI database
         run: python3 -B scripts/database/verify_ci_migration_history.py --container sakhtyar-ci-db
+      - name: Verify synthetic AI finance and route revision contracts on disposable PostgreSQL
+        run: |
+          docker exec -i sakhtyar-ci-db psql -X -U sakhtyar -d sakhtyar -v ON_ERROR_STOP=1 < scripts/testing/ai_financial_ledger_smoke.sql
+          docker exec -i sakhtyar-ci-db psql -X -U sakhtyar -d sakhtyar -v ON_ERROR_STOP=1 < scripts/testing/ai_route_revision_smoke.sql
+          python3 scripts/testing/ai_financial_ledger_concurrency.py
       - name: Database logs on failure
         if: failure()
         run: docker logs sakhtyar-ci-db || true

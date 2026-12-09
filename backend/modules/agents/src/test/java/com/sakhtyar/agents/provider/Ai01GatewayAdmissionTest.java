@@ -40,7 +40,7 @@ class Ai01GatewayAdmissionTest {
     }
     private void route() {
         when(jdbc.queryForList(anyString(), eq("PERSIAN"))).thenReturn(List.of(
-                Map.of("enabled",true,"routing_strategy","PRIMARY_FALLBACK","primary_provider", "ollama", "fallback_provider", "backup")));
+                Map.of("route_id",UUID.randomUUID(),"revision",1L,"enabled",true,"routing_strategy","PRIMARY_FALLBACK","primary_provider", "ollama", "fallback_provider", "backup")));
     }
     private Map<String,Object> model() {
         return Map.of("provider_id",UUID.randomUUID(),"model_id",UUID.randomUUID(),"provider_model_id","synthetic-model",

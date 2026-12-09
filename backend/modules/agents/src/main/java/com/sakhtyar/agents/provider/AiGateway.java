@@ -55,9 +55,14 @@ public class AiGateway {
         // Explicit disabled/unsupported/empty routes must never fall back to the default.
         List<Target> targets=order(route,correlation,false);
         Set<String> attempted=new HashSet<>();
-        boolean previousUnavailable=false; RuntimeException last=null;
+        boolean previousUnavailable=false, backoffPending=false; RuntimeException last=null;
         for(Target target:targets) {
             admission.requireUnchanged(); if(!registry.isEnabled()) return Optional.empty();
+            if(backoffPending) {
+                AiFallbackBackoff.pause(correlation,()->route.deadlineMs()-elapsed(started));
+                admission.requireUnchanged(); if(!registry.isEnabled())return Optional.empty();
+                backoffPending=false;
+            }
             long remaining=route.deadlineMs()-elapsed(started);
             if(remaining<=0) throw new IllegalStateException("AI_REQUEST_DEADLINE");
             var candidate=registry.provider(target.provider());
@@ -103,7 +108,7 @@ public class AiGateway {
                 trace(correlation,attempt,target.kind(),fallback,"FAILED",elapsed(attemptStart));
                 admission.requireUnchanged();
                 if(!transientFailure(provider,ex) || Thread.currentThread().isInterrupted())throw ex;
-                circuit.transientFailure(key);last=ex;previousUnavailable=true;continue;
+                circuit.transientFailure(key);last=ex;previousUnavailable=true;backoffPending=true;continue;
             }
             // Do not put persistence, validation or post-call admission in the fallback catch.
             // A completed invocation must never repeat because of an audit or policy failure.

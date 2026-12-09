@@ -188,6 +188,8 @@ public class PersianAgent implements SakhtyarAgent {
                 parserMode=gateway.fallbackUsed()?"AI_FALLBACK":"AI_ROUTED";
                 inputTokens=response.inputTokens(); outputTokens=response.outputTokens();
             } else warnings.add("هیچ Provider اجرایی سالم برای این Agent پیدا نشد؛ تحلیل قواعدی استفاده شد.");
+        } catch (SecurityException | java.util.concurrent.CancellationException ex) {
+            throw ex;
         } catch (RuntimeException ex) {
             warnings.add("AI Gateway پاسخ معتبر نداد؛ تحلیل قواعدی جایگزین شد. جزئیات: "+safeMessage(ex));
         }
@@ -533,9 +535,7 @@ public class PersianAgent implements SakhtyarAgent {
         return PersianInputNormalizer.normalize(text);
     }
     private String safeMessage(RuntimeException ex) {
-        String value = ex.getMessage();
-        return value == null || value.isBlank()
-                ? ex.getClass().getSimpleName()
-                : value;
+        // Exception messages can contain credentials, prompts or user data.
+        return ex.getClass().getSimpleName();
     }
 }

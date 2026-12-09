@@ -7,9 +7,21 @@
     70,
     71,
     72,
-    73
+    73,
+    74,
+    75
   ],
   "pending_objects": [
+    "routine:ai_price_revision_immutable()",
+    "routine:ai_quote_cost(i bigint, o bigint, ir numeric, outr numeric)",
+    "routine:ai_reserve_budget(p_policy uuid, p_attempt uuid, p_model uuid, p_input bigint, p_output bigint)",
+    "routine:ai_reconcile_budget(p_policy uuid, p_attempt uuid, p_input bigint, p_output bigint)",
+    "routine:ai_route_revision_before()",
+    "routine:ai_route_revision_after()",
+    "routine:ai_route_history_immutable()",
+    "table:ai_price_revision",
+    "table:ai_budget_reservation",
+    "table:ai_route_revision_history",
     "routine:sakhtyar_assembly_component_revision()",
     "routine:sakhtyar_assembly_definition(p_id uuid)",
     "routine:sakhtyar_assembly_revision()",
@@ -27,6 +39,56 @@
     "table:cost_assembly_revision"
   ],
   "objects": {
+    "routine:ai_price_revision_immutable()": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "routine:ai_quote_cost(i bigint, o bigint, ir numeric, outr numeric)": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "routine:ai_reserve_budget(p_policy uuid, p_attempt uuid, p_model uuid, p_input bigint, p_output bigint)": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "routine:ai_reconcile_budget(p_policy uuid, p_attempt uuid, p_input bigint, p_output bigint)": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "routine:ai_route_revision_before()": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "routine:ai_route_revision_after()": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "routine:ai_route_history_immutable()": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "table:ai_price_revision": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "table:ai_budget_reservation": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
+    "table:ai_route_revision_history": {
+      "decision": "DENY",
+      "privileges": [],
+      "reason": "V74/V75 source-mapped deny: financial primitive inactive; route history is trigger-owned; physical DBA review still required."
+    },
     "routine:sakhtyar_assembly_component_revision()": {
       "decision": "ALLOW",
       "privileges": [

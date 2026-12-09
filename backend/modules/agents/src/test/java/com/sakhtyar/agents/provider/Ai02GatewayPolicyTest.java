@@ -16,7 +16,7 @@ class Ai02GatewayPolicyTest {
     private final JdbcTemplate jdbc=mock(JdbcTemplate.class);
     private final AiProperties properties=new AiProperties();
     private final AiModelProvider primary=mock(AiModelProvider.class), backup=mock(AiModelProvider.class);
-    private final UUID modelId=UUID.randomUUID();
+    private final UUID modelId=UUID.randomUUID(), routeId=UUID.randomUUID();
     private final AiModelProvider.AiModelRequest request=new AiModelProvider.AiModelRequest("synthetic","synthetic",Map.of());
     private final AiModelProvider.AiModelResponse response=new AiModelProvider.AiModelResponse("{}",Map.of(),"synthetic",1,1);
     private AiGateway gateway;
@@ -29,7 +29,7 @@ class Ai02GatewayPolicyTest {
     gateway=new AiGateway(jdbc,new AiModelRegistry(properties,List.of(primary,backup)));
     route(Map.of("primary_provider","ollama"));catalog("ollama",Map.of());catalog("backup",Map.of());}
     @AfterEach void clear(){SecurityContextHolder.clearContext();Thread.interrupted();}
-    void route(Map<String,Object> fields){var row=new HashMap<String,Object>(Map.of("enabled",true,"routing_strategy","PRIMARY_FALLBACK","primary_provider","ollama"));row.putAll(fields);when(jdbc.queryForList(anyString(),eq("PERSIAN"))).thenReturn(List.of(row));}
+    void route(Map<String,Object> fields){var row=new HashMap<String,Object>(Map.of("route_id",routeId,"revision",1L,"enabled",true,"routing_strategy","PRIMARY_FALLBACK","primary_provider","ollama"));row.putAll(fields);when(jdbc.queryForList(anyString(),eq("PERSIAN"))).thenReturn(List.of(row));}
     void catalog(String p,Map<String,Object> fields){var row=new HashMap<String,Object>(Map.of("provider_id",UUID.randomUUID(),"model_id",modelId,"provider_model_id","synthetic","provider_enabled",true,"model_enabled",true,"environment","LOCAL","lifecycle_status","ACTIVE","supports_json",true));row.putAll(fields);when(jdbc.queryForList(anyString(),eq("synthetic"),eq(p))).thenReturn(List.of(row));}
     Optional<AiGateway.GatewayExecution> run(){return gateway.generate("PERSIAN",request);}
     @Test void disabledRouteNoDefault(){route(Map.of("enabled",false));assertTrue(run().isEmpty());verify(primary,never()).available();}

@@ -27,8 +27,18 @@ public final class AiRoutingPolicy {
     }
     public record Route(boolean enabled, String strategy, Target primary, Target fallback, Target canary,
                         int canaryWeight, long deadlineMs, boolean requireJson, boolean requireTools,
-                        boolean requireVision, boolean localOnly, BigDecimal costCap) {
+                        boolean requireVision, boolean localOnly, BigDecimal costCap,
+                        UUID routeId, long revision) {
+        // Default in-memory routes and pure policy callers have no persisted stamp.
+        public Route(boolean enabled, String strategy, Target primary, Target fallback, Target canary,
+                     int canaryWeight, long deadlineMs, boolean requireJson, boolean requireTools,
+                     boolean requireVision, boolean localOnly, BigDecimal costCap) {
+            this(enabled,strategy,primary,fallback,canary,canaryWeight,deadlineMs,requireJson,
+                    requireTools,requireVision,localOnly,costCap,null,0);
+        }
         public Route {
+            if ((routeId == null && revision != 0) || (routeId != null && revision < 1))
+                throw new IllegalArgumentException("AI_INVALID_ROUTE_REVISION");
             if (strategy == null || canaryWeight < 0 || canaryWeight > 100 || deadlineMs < 1
                     || deadlineMs > MAX_DEADLINE_MS || (costCap != null && costCap.signum() < 0))
                 throw new IllegalArgumentException("AI_INVALID_ROUTE_CONFIG");

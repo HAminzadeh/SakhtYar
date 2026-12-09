@@ -11,7 +11,7 @@ final class AiRoutingCatalog {
     AiRoutingCatalog(JdbcTemplate jdbc) { this.jdbc = jdbc; }
     Optional<Route> route(String agent) {
         var rows = jdbc.queryForList("""
-                select r.enabled,r.routing_strategy,r.timeout_seconds,r.max_latency_ms,r.max_cost_per_request,
+                select r.id route_id,r.revision,r.enabled,r.routing_strategy,r.timeout_seconds,r.max_latency_ms,r.max_cost_per_request,
                        r.require_json,r.require_tools,r.require_vision,r.local_only,r.canary_weight_percent,
                        pp.code primary_provider,r.primary_model_id,fp.code fallback_provider,r.fallback_model_id,
                        cp.code canary_provider,r.canary_model_id
@@ -24,7 +24,10 @@ final class AiRoutingCatalog {
         if (rows.isEmpty()) return Optional.empty();
         if (rows.size()!=1) throw new IllegalStateException("AI_AMBIGUOUS_ROUTE");
         var r=rows.getFirst();
-        if (!Boolean.TRUE.equals(r.get("enabled"))) return Optional.of(new Route(false,"PRIMARY_FALLBACK",null,null,null,0,DEFAULT_DEADLINE_MS,false,false,false,true,null));
+        UUID routeId=(UUID)r.get("route_id");
+        long revision=number(r,"revision",0);
+        if(routeId==null || revision<1) throw new IllegalStateException("AI_ROUTE_REVISION_REQUIRED");
+        if (!Boolean.TRUE.equals(r.get("enabled"))) return Optional.of(new Route(false,"PRIMARY_FALLBACK",null,null,null,0,DEFAULT_DEADLINE_MS,false,false,false,true,null,routeId,revision));
         long seconds=number(r,"timeout_seconds",180);
         if(seconds<1 || seconds>300) throw new IllegalStateException("AI_INVALID_ROUTE_TIMEOUT");
         long latency=number(r,"max_latency_ms",MAX_DEADLINE_MS);
@@ -32,7 +35,7 @@ final class AiRoutingCatalog {
         return Optional.of(new Route(true, string(r,"routing_strategy"), target(r,"primary",Kind.PRIMARY),
                 target(r,"fallback",Kind.FALLBACK),target(r,"canary",Kind.CANARY),
                 Math.toIntExact(number(r,"canary_weight_percent",0)), Math.min(seconds*1000L,latency),
-                flag(r,"require_json"),flag(r,"require_tools"),flag(r,"require_vision"),flag(r,"local_only"),decimal(r,"max_cost_per_request")));
+                flag(r,"require_json"),flag(r,"require_tools"),flag(r,"require_vision"),flag(r,"local_only"),decimal(r,"max_cost_per_request"),routeId,revision));
     }
     Optional<CatalogModel> model(Target target, String runtimeModel) {
         var rows=jdbc.queryForList("""
