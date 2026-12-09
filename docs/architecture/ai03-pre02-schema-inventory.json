@@ -1,0 +1,286 @@
+{
+  "baseCommit": "45ca2f3fef7c35cb49568af6ad7c76e59e76619c",
+  "scope": "inactive additive roots; PRE-01 roots preserved",
+  "messages": [
+    {
+      "root": "PersianRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "PersianResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "PropertyRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "PropertyResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "MunicipalityRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "MunicipalityResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "ValuationRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "ValuationResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "ConstructionRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "ConstructionResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "FinancialRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "FinancialResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "LegalRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "LegalResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "ContractRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "ContractResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "MatchingRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "MatchingResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "ResearchRequest",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "ResearchResponse",
+      "namespace": "https://sakhtyar.ir/contracts/agent/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/agent-v1.xsd"
+    },
+    {
+      "root": "PersianExtractionRequest",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "PersianExtractionResponse",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "FinancialExplanationRequest",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "FinancialExplanationResponse",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "IntentDetectionRequest",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "IntentDetectionResponse",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "TextSummarizationRequest",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "TextSummarizationResponse",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "TextClassificationRequest",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "TextClassificationResponse",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "QuestionGenerationRequest",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "QuestionGenerationResponse",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "ResponseGenerationRequest",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "ResponseGenerationResponse",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "InconsistencyDetectionRequest",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "InconsistencyDetectionResponse",
+      "namespace": "https://sakhtyar.ir/contracts/capability/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/capability-v1.xsd"
+    },
+    {
+      "root": "FeasibilityPreviewRequest",
+      "namespace": "https://sakhtyar.ir/contracts/feasibility-preview/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/feasibility-preview-v1.xsd"
+    },
+    {
+      "root": "FeasibilityPreviewResponse",
+      "namespace": "https://sakhtyar.ir/contracts/feasibility-preview/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/feasibility-preview-v1.xsd"
+    },
+    {
+      "root": "WorkflowRequest",
+      "namespace": "https://sakhtyar.ir/contracts/workflow/v1",
+      "version": "1.0",
+      "direction": "REQUEST",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/workflow-v1.xsd"
+    },
+    {
+      "root": "WorkflowResponse",
+      "namespace": "https://sakhtyar.ir/contracts/workflow/v1",
+      "version": "1.0",
+      "direction": "RESPONSE",
+      "schema": "backend/modules/agent-contracts/src/main/resources/contracts/pre01/workflow-v1.xsd"
+    }
+  ]
+}

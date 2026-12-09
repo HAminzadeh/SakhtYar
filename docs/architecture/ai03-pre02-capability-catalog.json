@@ -1,0 +1,426 @@
+{
+  "baseCommit": "45ca2f3fef7c35cb49568af6ad7c76e59e76619c",
+  "note": "PRE-02 candidate: 8 exact synthetic fixture contracts; no runtime enabled, no actual LLM implementation. PRE-01 catalog preserved as historical.",
+  "capabilities": [
+    {
+      "code": "INTENT_DETECTION",
+      "group": "language",
+      "baseCapability": true,
+      "state": "DISABLED_FIXTURE_ONLY",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "ENTITY_EXTRACTION",
+      "group": "language",
+      "baseCapability": true,
+      "state": "DISABLED_FIXTURE_ONLY",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "INCONSISTENCY_DETECTION",
+      "group": "language",
+      "baseCapability": true,
+      "state": "DISABLED_FIXTURE_ONLY",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "QUESTION_GENERATION",
+      "group": "language",
+      "baseCapability": true,
+      "state": "DISABLED_FIXTURE_ONLY",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "LANGUAGE_NORMALIZATION",
+      "group": "language",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TERMINOLOGY_RESOLUTION",
+      "group": "language",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TEXT_SUMMARIZATION",
+      "group": "text",
+      "baseCapability": true,
+      "state": "DISABLED_FIXTURE_ONLY",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TEXT_CLASSIFICATION",
+      "group": "text",
+      "baseCapability": true,
+      "state": "DISABLED_FIXTURE_ONLY",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TEXT_EXPLANATION",
+      "group": "text",
+      "baseCapability": true,
+      "state": "DISABLED_FIXTURE_ONLY",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "RESPONSE_GENERATION",
+      "group": "text",
+      "baseCapability": true,
+      "state": "DISABLED_FIXTURE_ONLY",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TEXT_REDACTION",
+      "group": "text",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TEXT_COMPARISON",
+      "group": "text",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "DOCUMENT_FIELD_EXTRACTION",
+      "group": "documents",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "DOCUMENT_SUMMARIZATION",
+      "group": "documents",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "DOCUMENT_CLASSIFICATION",
+      "group": "documents",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "DOCUMENT_METADATA_SUGGESTION",
+      "group": "documents",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "CLAUSE_REFERENCE_EXTRACTION",
+      "group": "documents",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "DOCUMENT_CONSISTENCY_REVIEW",
+      "group": "documents",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "KNOWLEDGE_QUERY_REFORMULATION",
+      "group": "knowledge",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "SOURCE_RELEVANCE_SUGGESTION",
+      "group": "knowledge",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "EVIDENCE_REFERENCE_EXTRACTION",
+      "group": "knowledge",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "KNOWLEDGE_TAGGING",
+      "group": "knowledge",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "KNOWLEDGE_GAP_IDENTIFICATION",
+      "group": "knowledge",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "KNOWLEDGE_EXPLANATION",
+      "group": "knowledge",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "FINANCIAL_RESULT_EXPLANATION",
+      "group": "finance",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "FINANCIAL_ASSUMPTION_EXTRACTION",
+      "group": "finance",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "FINANCIAL_SCENARIO_DESCRIPTION",
+      "group": "finance",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "COST_CATEGORY_CLASSIFICATION",
+      "group": "finance",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "FINANCIAL_CONFLICT_DETECTION",
+      "group": "finance",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "SENSITIVITY_RESULT_EXPLANATION",
+      "group": "finance",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TECHNICAL_REQUIREMENT_EXTRACTION",
+      "group": "technical",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "ENGINEERING_RESULT_EXPLANATION",
+      "group": "technical",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "MATERIAL_DESCRIPTION_CLASSIFICATION",
+      "group": "technical",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "CONSTRUCTION_CONSTRAINT_SUMMARY",
+      "group": "technical",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "FEASIBILITY_RESULT_EXPLANATION",
+      "group": "technical",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TECHNICAL_QUESTION_GENERATION",
+      "group": "technical",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "LEGAL_CLAUSE_CLASSIFICATION",
+      "group": "legal",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "CONTRACT_SUMMARIZATION",
+      "group": "legal",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "LEGAL_REFERENCE_EXTRACTION",
+      "group": "legal",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "REGULATION_EXPLANATION",
+      "group": "legal",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "LEGAL_ISSUE_SUGGESTION",
+      "group": "legal",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "CONTRACT_CONFLICT_DETECTION",
+      "group": "legal",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "OWNER_REQUIREMENT_EXTRACTION",
+      "group": "owner_builder",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "BUILDER_PROFILE_SUMMARIZATION",
+      "group": "owner_builder",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "PARTNERSHIP_PREFERENCE_CLASSIFICATION",
+      "group": "owner_builder",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "MATCH_RESULT_EXPLANATION",
+      "group": "owner_builder",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "BUILDER_REQUIREMENT_COMPARISON",
+      "group": "owner_builder",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "OWNER_QUESTION_GENERATION",
+      "group": "owner_builder",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "PROJECT_SCOPE_SUMMARIZATION",
+      "group": "project",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TASK_DESCRIPTION_CLASSIFICATION",
+      "group": "project",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "RISK_DESCRIPTION_EXTRACTION",
+      "group": "project",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "WORKFLOW_RESULT_EXPLANATION",
+      "group": "project",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "PROJECT_ASSUMPTION_REVIEW",
+      "group": "project",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "PROJECT_QUESTION_GENERATION",
+      "group": "project",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "AUDIT_METADATA_EXPLANATION",
+      "group": "operations",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "INCIDENT_DESCRIPTION_CLASSIFICATION",
+      "group": "operations",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "TEST_CASE_SUGGESTION",
+      "group": "operations",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "QUALITY_FINDING_SUMMARIZATION",
+      "group": "operations",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "OPERATIONAL_DIAGNOSTIC_EXPLANATION",
+      "group": "operations",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    },
+    {
+      "code": "CONFIGURATION_CHANGE_SUMMARIZATION",
+      "group": "operations",
+      "baseCapability": false,
+      "state": "DISABLED_NOT_IMPLEMENTED",
+      "allowedRuntimeCallers": []
+    }
+  ]
+}

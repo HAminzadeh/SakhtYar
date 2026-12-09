@@ -21,7 +21,7 @@ public final class ContractFoundationChecks {
     private static void deny(Runnable action){try{action.run();}catch(IllegalArgumentException ex){return;}throw new AssertionError("Expected rejection");}
     private static void bad(String name,String xml){deny(()->valid(name,xml));}
     public static void registryAndFixtures() throws Exception {
-        compileAll();check(descriptors().size()==28);
+        compileAll();check(descriptors().size()==40);
         for(Key k:descriptors().keySet()) {
             String n=k.root().getLocalPart(), xml=fixture(n);check(valid(n,xml).key().equals(k));
             // Every root has its own negative example: unregistered version.
@@ -151,6 +151,6 @@ public final class ContractFoundationChecks {
         capabilityDiscriminator();System.out.println("[PASS] capabilityDiscriminator");
         extensionBoundary();System.out.println("[PASS] extensionBoundary");
         immutablePort();System.out.println("[PASS] immutablePort");
-        System.out.println("[PASS] 13 independent JDK contract checks; 28 positive fixtures and per-root rejection exercised.");
+        System.out.println("[PASS] 13 independent JDK contract checks; 40 positive fixtures and per-root rejection exercised.");
     }
 }

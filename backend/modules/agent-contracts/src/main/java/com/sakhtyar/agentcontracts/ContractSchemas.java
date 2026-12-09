@@ -41,7 +41,7 @@ public final class ContractSchemas {
     private static Map<Key,Descriptor> registry() {
         Map<Key,Descriptor> entries = new LinkedHashMap<>();
         register(entries, "agent", "agent-v1.xsd", "PersianRequest", "PersianResponse", "PropertyRequest", "PropertyResponse", "MunicipalityRequest", "MunicipalityResponse", "ValuationRequest", "ValuationResponse", "ConstructionRequest", "ConstructionResponse", "FinancialRequest", "FinancialResponse", "LegalRequest", "LegalResponse", "ContractRequest", "ContractResponse", "MatchingRequest", "MatchingResponse", "ResearchRequest", "ResearchResponse");
-        register(entries, "capability", "capability-v1.xsd", "PersianExtractionRequest", "PersianExtractionResponse", "FinancialExplanationRequest", "FinancialExplanationResponse");
+        register(entries, "capability", "capability-v1.xsd", "PersianExtractionRequest", "PersianExtractionResponse", "FinancialExplanationRequest", "FinancialExplanationResponse", "IntentDetectionRequest", "IntentDetectionResponse", "TextSummarizationRequest", "TextSummarizationResponse", "TextClassificationRequest", "TextClassificationResponse", "QuestionGenerationRequest", "QuestionGenerationResponse", "ResponseGenerationRequest", "ResponseGenerationResponse", "InconsistencyDetectionRequest", "InconsistencyDetectionResponse");
         register(entries, "workflow", "workflow-v1.xsd", "WorkflowRequest", "WorkflowResponse");
         register(entries, "feasibility-preview", "feasibility-preview-v1.xsd", "FeasibilityPreviewRequest", "FeasibilityPreviewResponse");
         return Collections.unmodifiableMap(entries);
@@ -200,6 +200,15 @@ public final class ContractSchemas {
             if("SUCCESS".equals(status)&&(payload==null||!hasElement(payload)||hasError||!clarification.isEmpty()))throw rejected("SUCCESS_STATUS_CONFLICT");
             if("FAILED".equals(status)&&(!hasError||payload!=null))throw rejected("FAILED_STATUS_CONFLICT");
             if("NEEDS_INPUT".equals(status)&&issues.isEmpty()&&clarification.isEmpty())throw rejected("MISSING_DIAGNOSTIC");
+        }
+        if(ns.equals(BASE+"capability/v1") && name.equals("InconsistencyDetectionRequest")) {
+            Element payload=one(root,ns,"payload");String field=value(payload,ns,"field"),unit=value(payload,ns,"unit");
+            String expectedUnit=switch(field){case "landAreaM2" -> "M2";case "frontageM" -> "M";case "existingFloors" -> "COUNT";default -> throw rejected("UNKNOWN_NUMERIC_FIELD");};
+            if(!expectedUnit.equals(unit))throw rejected("NUMERIC_UNIT_MISMATCH");
+            for(String key:List.of("first","second")){
+                BigDecimal v=new BigDecimal(value(payload,ns,key));
+                if(v.signum()<0||("COUNT".equals(unit)&&(v.stripTrailingZeros().scale()>0||v.compareTo(BigDecimal.valueOf(1000000000))>0)))throw rejected("NUMERIC_RANGE_INVALID");
+            }
         }
         if(ns.equals(BASE+"workflow/v1")) checkWorkflow(root,ns,direction);
     }
