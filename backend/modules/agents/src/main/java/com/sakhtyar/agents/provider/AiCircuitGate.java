@@ -12,7 +12,12 @@ final class AiCircuitGate {
     AiCircuitGate(LongSupplier time){this.time=time;}
     synchronized boolean permits(String key){
         var s=states.get(key);
-        return s==null || s.failures()<3 || time.getAsLong()-s.openedAt()>=30_000_000_000L;
+        if(s==null || s.failures()<3) return true;
+        long now=time.getAsLong();
+        if(now-s.openedAt()<30_000_000_000L) return false;
+        // Claim the recovery probe. If it aborts, cooldown still applies.
+        states.put(key,new State(3,now));
+        return true;
     }
     synchronized void transientFailure(String key){
         var s=states.get(key); int n=s==null?1:Math.min(3,s.failures()+1);

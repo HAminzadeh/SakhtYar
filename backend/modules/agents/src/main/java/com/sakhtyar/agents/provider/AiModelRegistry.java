@@ -60,6 +60,31 @@ public class AiModelRegistry {
         return Optional.ofNullable(providers.get(id));
     }
 
+    /** Local diagnostic only; not a model execution authorization or case ACL. */
+    public boolean probeLocal(String id) {
+        try {
+            var admission=AiExecutionAdmission.capture();
+            var p=provider(id).orElse(null);
+            if(p==null) return false;
+            var profile=p.routingProfile().orElse(null);
+            if(profile==null || !AiRoutingPolicy.loopback(profile.endpoint())
+                    || !profile.model().equals(p.modelId())
+                    || profile.model().toLowerCase(Locale.ROOT).contains("cloud")) return false;
+            admission.requireUnchanged();
+            if(!isEnabled()) return false;
+            boolean available=p.available();
+            admission.requireUnchanged();
+            return isEnabled() && available;
+        } catch(RuntimeException denied) { return false; }
+    }
+
+    public void requireManagementProbeAdmission() {
+        AiExecutionAdmission.capture();
+        var auth=org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if(auth.getAuthorities().stream().noneMatch(a->"AI_MANAGE".equals(a.getAuthority()) || "ROLE_ADMIN".equals(a.getAuthority())))
+            throw new SecurityException("AI_MANAGEMENT_REQUIRED");
+    }
+
     public AiRuntimeStatus status() {
         if (!properties.isEnabled()) {
             return new AiRuntimeStatus(false, properties.getProvider(), null, false,
@@ -76,7 +101,7 @@ public class AiModelRegistry {
         boolean available;
         String message;
         try {
-            available = provider.available();
+            available = probeLocal(provider.providerId());
             message = available
                     ? "Provider \u0645\u062D\u0644\u06CC \u0648 \u0645\u062F\u0644 \u062A\u0646\u0638\u06CC\u0645\u200C\u0634\u062F\u0647 \u062F\u0631 \u062F\u0633\u062A\u0631\u0633 \u0647\u0633\u062A\u0646\u062F."
                     : "Provider \u062F\u0631 \u062F\u0633\u062A\u0631\u0633 \u0646\u06CC\u0633\u062A \u06CC\u0627 \u0645\u062F\u0644 \u0647\u0646\u0648\u0632 \u062F\u0627\u0646\u0644\u0648\u062F \u0646\u0634\u062F\u0647 \u0627\u0633\u062A.";

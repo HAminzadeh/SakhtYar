@@ -5,10 +5,10 @@ import static com.sakhtyar.agents.api.InputGatewayDtos.GatewayResponse;
 import com.sakhtyar.agents.input.InputGatewayKnowledgeResolver.Resolution;
 import com.sakhtyar.agents.input.PersianInputCanonicalizer.Canonicalization;
 import com.sakhtyar.audit.application.AuditService;
+import com.sakhtyar.agents.security.AgentDataAdmission;
+import com.sakhtyar.agents.conversation.AgentConversationService;
 import java.time.Instant;
 import java.util.*;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,17 +22,23 @@ public class PersianInputGateway {
     private final InputGatewayKnowledgeResolver knowledgeResolver;
     private final PersianInputRequestRepository repository;
     private final AuditService auditService;
+    private final AgentDataAdmission admission;
+    private final AgentConversationService conversations;
 
     public PersianInputGateway(
             PersianInputCanonicalizer canonicalizer,
             InputGatewayKnowledgeResolver knowledgeResolver,
             PersianInputRequestRepository repository,
-            AuditService auditService
+            AuditService auditService,
+            AgentDataAdmission admission,
+            AgentConversationService conversations
     ) {
         this.canonicalizer=canonicalizer;
         this.knowledgeResolver=knowledgeResolver;
         this.repository=repository;
         this.auditService=auditService;
+        this.admission=admission;
+        this.conversations=conversations;
     }
 
     @Transactional
@@ -42,6 +48,8 @@ public class PersianInputGateway {
             String rawText,
             Map<String,Object> explicitParameters
     ) {
+        String actor=admission.requireCase(caseId);
+        if(conversationId!=null) conversations.requireConversation(conversationId,caseId);
         String normalized=PersianInputNormalizer.normalize(rawText);
 
         Canonicalization canonical=
@@ -94,7 +102,7 @@ public class PersianInputGateway {
                 canonical.parameters(),
                 resolution.recognizedTerms(),
                 metadata,
-                currentActor(),
+                actor,
                 now
         );
 
@@ -120,10 +128,11 @@ public class PersianInputGateway {
 
     @Transactional(readOnly=true)
     public GatewayResponse get(UUID id) {
+        admission.requireActor();
         PersianInputRequestEntity entity=repository.findById(id)
-                .orElseThrow(()->new IllegalArgumentException(
-                        "Persian input request not found."
-                ));
+                .orElseThrow(AgentDataAdmission::notFound);
+        admission.requireOwned(entity.getCreatedBy(),entity.getCaseId());
+        if(entity.getConversationId()!=null) conversations.requireConversation(entity.getConversationId(),entity.getCaseId());
 
         return toResponse(
                 entity,
@@ -133,12 +142,17 @@ public class PersianInputGateway {
 
     @Transactional(readOnly=true)
     public List<GatewayResponse> byCase(UUID caseId) {
+        if(caseId==null) throw AgentDataAdmission.notFound();
+        String actor=admission.requireCase(caseId);
         return repository.findByCaseIdOrderByCreatedAtDesc(caseId)
                 .stream()
-                .map(e->toResponse(
+                .filter(e->actor.equals(e.getCreatedBy()) && caseId.equals(e.getCaseId()))
+                .map(e->{
+                    if(e.getConversationId()!=null) conversations.requireConversation(e.getConversationId(),caseId);
+                    return toResponse(
                         e,
                         decodeClarifications(e.getMetadata())
-                ))
+                );})
                 .toList();
     }
 
@@ -189,16 +203,5 @@ public class PersianInputGateway {
         return List.copyOf(result);
     }
 
-    private String currentActor() {
-        Authentication authentication=
-                SecurityContextHolder.getContext().getAuthentication();
 
-        if (authentication==null
-                || !authentication.isAuthenticated()
-                || authentication.getName()==null) {
-            return "system";
-        }
-
-        return authentication.getName();
-    }
 }

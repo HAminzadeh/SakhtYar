@@ -1,5 +1,6 @@
 package com.sakhtyar.agents.conversation;
 
+import com.sakhtyar.agents.security.AgentDataAdmission;
 import com.sakhtyar.agents.core.AgentContracts;
 import com.sakhtyar.agents.core.AgentRequest;
 import com.sakhtyar.agents.orchestrator.AgentWorkflowResult;
@@ -12,9 +13,8 @@ import com.sakhtyar.agents.persistence.AgentRunRepository;
 import java.time.Instant;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.JacksonException;
@@ -27,40 +27,41 @@ public class AgentConversationService {
     private final AgentMessageRepository messageRepository;
     private final AgentRunRepository runRepository;
     private final ObjectMapper objectMapper;
+    private final AgentDataAdmission admission;
 
     public AgentConversationService(
             AgentConversationRepository conversationRepository,
             AgentMessageRepository messageRepository,
             AgentRunRepository runRepository,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            AgentDataAdmission admission
     ) {
         this.conversationRepository = conversationRepository;
         this.messageRepository = messageRepository;
         this.runRepository = runRepository;
         this.objectMapper = objectMapper;
+        this.admission = admission;
     }
 
     @Transactional
     public UUID ensureConversation(UUID conversationId, UUID caseId) {
-        UUID id = conversationId == null ? UUID.randomUUID() : conversationId;
-        AgentConversationEntity entity = conversationRepository.findById(id)
-                .orElseGet(() -> {
-                    Instant now = Instant.now();
-                    return new AgentConversationEntity(
-                            id,
-                            caseId,
-                            currentActor(),
-                            now,
-                            now
-                    );
-                });
-        entity.touch(caseId);
-        conversationRepository.save(entity);
+        String actor = admission.requireCase(caseId);
+        if (conversationId != null) {
+            AgentConversationEntity entity = ownedConversation(conversationId);
+            if (!Objects.equals(caseId, entity.getCaseId())) throw AgentDataAdmission.notFound();
+            entity.touch(caseId);
+            conversationRepository.save(entity);
+            return conversationId;
+        }
+        UUID id = UUID.randomUUID();
+        Instant now = Instant.now();
+        conversationRepository.save(new AgentConversationEntity(id,caseId,actor,now,now));
         return id;
     }
 
     @Transactional
     public void addUserMessage(UUID conversationId, String content) {
+        ownedConversation(conversationId);
         messageRepository.save(new AgentMessageEntity(
                 UUID.randomUUID(),
                 conversationId,
@@ -76,6 +77,8 @@ public class AgentConversationService {
             UUID conversationId,
             AgentWorkflowResult result
     ) {
+        requireConversation(conversationId,result.caseId());
+        if (!Objects.equals(conversationId,result.conversationId())) throw AgentDataAdmission.notFound();
         messageRepository.save(new AgentMessageEntity(
                 UUID.randomUUID(),
                 conversationId,
@@ -92,6 +95,10 @@ public class AgentConversationService {
             AgentWorkflowResult result,
             long durationMs
     ) {
+        requireConversation(request.conversationId(),request.caseId());
+        if (!Objects.equals(request.conversationId(),result.conversationId())
+                || !Objects.equals(request.caseId(),result.caseId())
+                || !Objects.equals(request.requestId(),result.requestId())) throw AgentDataAdmission.notFound();
         runRepository.save(new AgentRunEntity(
                 UUID.randomUUID(),
                 request.requestId(),
@@ -113,9 +120,7 @@ public class AgentConversationService {
 
     @Transactional(readOnly = true)
     public List<AgentMessageView> messages(UUID conversationId) {
-        if (!conversationRepository.existsById(conversationId)) {
-            return List.of();
-        }
+        ownedConversation(conversationId);
         return messageRepository
                 .findAllByConversationIdOrderByCreatedAtAsc(conversationId)
                 .stream()
@@ -138,13 +143,18 @@ public class AgentConversationService {
         }
     }
 
-    private String currentActor() {
-        Authentication authentication =
-                SecurityContextHolder.getContext().getAuthentication();
-        if (authentication == null || !authentication.isAuthenticated()) {
-            return "system";
-        }
-        return authentication.getName();
+    @Transactional(readOnly = true)
+    public void requireConversation(UUID conversationId, UUID caseId) {
+        var entity=ownedConversation(conversationId);
+        if (!Objects.equals(caseId,entity.getCaseId())) throw AgentDataAdmission.notFound();
+    }
+
+    private AgentConversationEntity ownedConversation(UUID id) {
+        admission.requireActor();
+        if (id==null) throw AgentDataAdmission.notFound();
+        var entity=conversationRepository.findById(id).orElseThrow(AgentDataAdmission::notFound);
+        admission.requireOwned(entity.getCreatedBy(),entity.getCaseId());
+        return entity;
     }
 
     public record AgentMessageView(

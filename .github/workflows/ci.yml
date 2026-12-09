@@ -21,6 +21,15 @@ jobs:
       - name: Backend tests and compile
         working-directory: backend
         run: mvn --batch-mode --no-transfer-progress -Dsakhtyar.source-commit="${GITHUB_SHA}" clean verify
+      - name: Verify targeted AI regression counts
+        run: python3 scripts/testing/verify_ai_regression_evidence.py --backend backend --report ai-regression-evidence/targeted-counts.json
+      - name: Upload sanitized AI regression evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-targeted-regression-counts
+          path: ai-regression-evidence/targeted-counts.json
+          if-no-files-found: error
+          retention-days: 7
   frontend:
     runs-on: ubuntu-latest
     steps:

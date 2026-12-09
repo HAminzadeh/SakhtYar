@@ -42,6 +42,8 @@ public class AiGateway {
 
     private Optional<GatewayExecution> execute(String agent,AiModelProvider.AiModelRequest request,AiExecutionAdmission admission) {
         UUID correlation=UUID.randomUUID(); long started=System.nanoTime();
+        AiBudgetAdmission.requireNoUnimplementedLimits(jdbc);
+        admission.requireUnchanged();
         long input=estimateInput(request);
         admission.requireUnchanged();
         var configured=catalog.route(agent);
@@ -85,11 +87,19 @@ public class AiGateway {
                 }
                 admission.requireUnchanged();if(!registry.isEnabled())return Optional.empty();
                 if(elapsed(started)>=route.deadlineMs())throw new IllegalStateException("AI_REQUEST_DEADLINE");
+                AiBudgetAdmission.requireNoUnimplementedLimits(jdbc);
+                admission.requireUnchanged();
+                if(!registry.isEnabled())return Optional.empty();
+                requireSameConfiguration(agent,configured,route,target,provider,runtime,model,admission);
+                AiBudgetAdmission.requireNoUnimplementedLimits(jdbc);
+                admission.requireUnchanged();
+                if(!registry.isEnabled())return Optional.empty();
+                if(elapsed(started)>=route.deadlineMs())throw new IllegalStateException("AI_REQUEST_DEADLINE");
                 response=provider.generate(request);
             }catch(RuntimeException ex){
                 // Do not write usage or retry under a changed or cancelled caller.
                 admission.requireUnchanged();
-                failure(attempt,agent,provider,fallback,attemptStart,ex);
+                failure(correlation,attempt,agent,provider,fallback,attemptStart,ex);
                 trace(correlation,attempt,target.kind(),fallback,"FAILED",elapsed(attemptStart));
                 admission.requireUnchanged();
                 if(!transientFailure(provider,ex) || Thread.currentThread().isInterrupted())throw ex;
@@ -101,6 +111,9 @@ public class AiGateway {
             circuit.success(key);
             try {
                 admission.requireUnchanged();if(!registry.isEnabled())throw new SecurityException("AI_DISABLED");
+                requireSameConfiguration(agent,configured,route,target,provider,runtime,model,admission);
+                AiBudgetAdmission.requireNoUnimplementedLimits(jdbc);
+                admission.requireUnchanged();if(!registry.isEnabled())throw new SecurityException("AI_DISABLED");
                 if(response==null || !responseModelMatches(runtime.model(),response.model()) || response.text()==null || response.text().isBlank() || response.structuredData()==null
                         || response.inputTokens()<0 || response.outputTokens()<0 || response.outputTokens()>runtime.maxOutputTokens()
                         || response.inputTokens()>effectiveContext(runtime,model) || response.outputTokens()>effectiveContext(runtime,model)-response.inputTokens())
@@ -108,19 +121,37 @@ public class AiGateway {
                 if(elapsed(started)>route.deadlineMs())throw new IllegalStateException("AI_REQUEST_DEADLINE");
             }catch(RuntimeException ex){
                 admission.requireUnchanged();
-                rejectedResponse(attempt,agent,provider,fallback,attemptStart,ex,response);
+                rejectedResponse(correlation,attempt,agent,provider,fallback,attemptStart,ex,response);
                 trace(correlation,attempt,target.kind(),fallback,"REJECTED",elapsed(attemptStart));throw ex;
             }
             admission.requireUnchanged();
             long ms=elapsed(attemptStart);
-            jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,observed_at) values(?,?,?,?,true,?,?,?,?,now())",
-                    attempt,agent,provider.providerId(),response.model(),fallback,ms,response.inputTokens(),response.outputTokens());
+            jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,observed_at,correlation_id) values(?,?,?,?,true,?,?,?,?,now(),?)",
+                    attempt,agent,provider.providerId(),response.model(),fallback,ms,response.inputTokens(),response.outputTokens(),correlation.toString());
             admission.requireUnchanged();
             trace(correlation,attempt,target.kind(),fallback,"SUCCESS",ms);
             return Optional.of(new GatewayExecution(response,provider.providerId(),fallback,ms));
         }
         if(last!=null)throw last;
         return Optional.empty();
+    }
+
+    /** Compare effective configuration snapshots. This is not a DB lock, revision number or ABA-proof check. */
+    private void requireSameConfiguration(String agent,Optional<Route> configured,Route route,Target target,
+            AiModelProvider provider,RuntimeProfile runtime,CatalogModel model,AiExecutionAdmission admission) {
+        admission.requireUnchanged();
+        var currentRoute=catalog.route(agent);
+        admission.requireUnchanged();
+        if(!configured.equals(currentRoute)
+                || (currentRoute.isEmpty() && registry.activeProvider().orElse(null)!=provider)
+                || (currentRoute.isPresent() && !route.equals(currentRoute.get()))
+                || registry.provider(target.provider()).orElse(null)!=provider
+                || !Objects.equals(provider.modelId(),runtime.model())
+                || !Objects.equals(provider.routingProfile().orElse(null),runtime))
+            throw new IllegalStateException("AI_CONFIG_CHANGED");
+        var currentModel=catalog.model(target,runtime.model());
+        admission.requireUnchanged();
+        if(!Objects.equals(currentModel.orElse(null),model)) throw new IllegalStateException("AI_CONFIG_CHANGED");
     }
 
     private static int effectiveContext(RuntimeProfile runtime,CatalogModel model) {
@@ -135,6 +166,7 @@ public class AiGateway {
         if(agent==null || !agent.matches("[A-Za-z0-9_-]{1,64}") || estimatedInputTokens<0 || estimatedInputTokens>MAX_INPUT_BYTES)
             throw new IllegalArgumentException("AI_INVALID_PREVIEW_REQUEST");
         if(!registry.isEnabled())return new RoutingPreview(false,false,false,List.of());
+        boolean budgetBlocked=AiBudgetAdmission.hasUnimplementedLimits(jdbc);
         admission.requireUnchanged();
         var configured=catalog.route(agent);
         admission.requireUnchanged();
@@ -152,7 +184,7 @@ public class AiGateway {
             admission.requireUnchanged();
             var decision=provider==null || runtime==null || !Objects.equals(provider.modelId(),runtime.model())
                 ? Decision.INVALID_PROFILE:evaluate(route,target,runtime,model,estimatedInputTokens,route.deadlineMs());
-            result.add(new PreviewTarget(target.kind().name(),target.provider(),model==null?null:model.id(),decision.name()));
+            result.add(new PreviewTarget(target.kind().name(),target.provider(),model==null?null:model.id(),decision==Decision.ELIGIBLE && budgetBlocked?"BUDGET_RESERVATION_REQUIRED":decision.name()));
         }
         admission.requireUnchanged();
         return new RoutingPreview(true,configured.isPresent(),route.enabled(),List.copyOf(result));
@@ -181,14 +213,14 @@ public class AiGateway {
         return Set.of("OLLAMA_TIMEOUT","OLLAMA_CONNECTION_FAILED","OLLAMA_HTTP_ERROR: status=429","OLLAMA_HTTP_ERROR: status=502",
                 "OLLAMA_HTTP_ERROR: status=503","OLLAMA_HTTP_ERROR: status=504").contains(Objects.toString(ex.getMessage(),""));
     }
-    private void failure(UUID attempt,String agent,AiModelProvider provider,boolean fallback,long started,RuntimeException ex){
-        jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,error_code,observed_at) values(?,?,?,?,false,?,?,0,0,?,now())",
-                attempt,agent,provider.providerId(),provider.modelId(),fallback,elapsed(started),errorCode(ex));
+    private void failure(UUID correlation,UUID attempt,String agent,AiModelProvider provider,boolean fallback,long started,RuntimeException ex){
+        jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,error_code,observed_at,correlation_id) values(?,?,?,?,false,?,?,0,0,?,now(),?)",
+                attempt,agent,provider.providerId(),provider.modelId(),fallback,elapsed(started),errorCode(ex),correlation.toString());
     }
-    private void rejectedResponse(UUID attempt,String agent,AiModelProvider provider,boolean fallback,long started,RuntimeException ex,AiModelProvider.AiModelResponse response){
-        jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,error_code,observed_at) values(?,?,?,?,false,?,?,?,?,?,now())",
+    private void rejectedResponse(UUID correlation,UUID attempt,String agent,AiModelProvider provider,boolean fallback,long started,RuntimeException ex,AiModelProvider.AiModelResponse response){
+        jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,error_code,observed_at,correlation_id) values(?,?,?,?,false,?,?,?,?,?,now(),?)",
                 attempt,agent,provider.providerId(),provider.modelId(),fallback,elapsed(started),response==null?0L:Math.max(0L,response.inputTokens()),
-                response==null?0L:Math.max(0L,response.outputTokens()),errorCode(ex));
+                response==null?0L:Math.max(0L,response.outputTokens()),errorCode(ex),correlation.toString());
     }
     private static String errorCode(RuntimeException ex){return ex instanceof ChatFailure f?f.code().name():ex.getClass().getSimpleName();}
     private static void trace(UUID correlation,UUID attempt,Kind kind,boolean fallback,String outcome,long ms){

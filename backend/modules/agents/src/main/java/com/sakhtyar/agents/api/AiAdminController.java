@@ -11,7 +11,7 @@ public class AiAdminController{
  @GetMapping("/agents") public Object agents(){return agents.descriptors();}
  @GetMapping("/providers") public List<Map<String,Object>> providers(){return jdbc.queryForList("select id,code,display_name,provider_type,base_url,enabled,lifecycle_status,priority,request_timeout_seconds,credential_configured,credential_last4,environment,health_status,last_health_check_at,last_health_message from ai_provider order by priority,display_name");}
  @PostMapping("/providers") public Map<String,Object> addProvider(@Valid @RequestBody ProviderRequest r){UUID id=UUID.randomUUID();jdbc.update("insert into ai_provider(id,code,display_name,provider_type,base_url,enabled,lifecycle_status,priority,request_timeout_seconds,environment,health_status,updated_at) values(?,?,?,?,?,?,?,?,?,?,'UNKNOWN',now())",id,code(r.code()),r.displayName().trim(),r.providerType().trim().toUpperCase(),clean(r.baseUrl()),r.enabled(),providerStatus(r.lifecycleStatus()),r.priority(),r.requestTimeoutSeconds(),def(r.environment(),"LOCAL"));return Map.of("id",id);}
- @PostMapping("/providers/{id}/test") public Map<String,Object> test(@PathVariable UUID id){String c=jdbc.queryForObject("select code from ai_provider where id=?",String.class,id);var p=runtime.provider(c);boolean ok=p.map(x->{try{return x.available();}catch(Exception e){return false;}}).orElse(false);jdbc.update("update ai_provider set health_status=?,last_health_check_at=now(),last_health_message=?,updated_at=now() where id=?",ok?"HEALTHY":"UNAVAILABLE",ok?"Runtime provider responded successfully.":"Runtime adapter unavailable or health check failed.",id);return Map.of("available",ok,"runtimeAdapter",p.isPresent());}
+ @PostMapping("/providers/{id}/test") public Map<String,Object> test(@PathVariable UUID id){runtime.requireManagementProbeAdmission();String c=jdbc.queryForObject("select code from ai_provider where id=?",String.class,id);var p=runtime.provider(c);boolean ok=runtime.probeLocal(c);jdbc.update("update ai_provider set health_status=?,last_health_check_at=now(),last_health_message=?,updated_at=now() where id=?",ok?"HEALTHY":"UNAVAILABLE",ok?"Runtime provider responded successfully.":"Runtime adapter unavailable or health check failed.",id);return Map.of("available",ok,"runtimeAdapter",p.isPresent());}
  @GetMapping("/models") public List<Map<String,Object>> models(){return jdbc.queryForList("select m.id,m.provider_id,p.code provider_code,m.code,m.display_name,m.provider_model_id,m.enabled,m.context_window,m.max_output_tokens,m.default_temperature,m.supports_json,m.supports_tools,m.supports_vision,m.supports_embeddings from ai_model m join ai_provider p on p.id=m.provider_id order by p.priority,m.display_name");}
  @PostMapping("/models") public Map<String,Object> addModel(@Valid @RequestBody ModelRequest r){UUID id=UUID.randomUUID();jdbc.update("insert into ai_model(id,provider_id,code,display_name,provider_model_id,enabled,context_window,max_output_tokens,default_temperature,supports_json,supports_tools,supports_vision,supports_embeddings,input_cost_per_million,output_cost_per_million) values(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",id,r.providerId(),code(r.code()),r.displayName().trim(),r.providerModelId().trim(),r.enabled(),r.contextWindow(),r.maxOutputTokens(),r.defaultTemperature(),r.supportsJson(),r.supportsTools(),r.supportsVision(),r.supportsEmbeddings(),r.inputCostPerMillion(),r.outputCostPerMillion());return Map.of("id",id);}
  @GetMapping("/routes") public List<Map<String,Object>> routes(){return jdbc.queryForList("select r.*,pp.code primary_provider_code,fp.code fallback_provider_code,cp.code canary_provider_code from ai_agent_route r left join ai_provider pp on pp.id=r.primary_provider_id left join ai_provider fp on fp.id=r.fallback_provider_id left join ai_provider cp on cp.id=r.canary_provider_id order by r.agent_code");}
@@ -29,7 +29,9 @@ public class AiAdminController{
           coalesce(percentile_cont(0.95) within group(order by latency_ms),0) p95_latency_ms,
           coalesce(sum(input_tokens),0) input_tokens,
           coalesce(sum(output_tokens),0) output_tokens,
-          coalesce(sum(estimated_cost),0) estimated_cost
+          coalesce(sum(estimated_cost),0) estimated_cost,
+          count(estimated_cost) known_cost_requests,
+          count(*)-count(estimated_cost) unknown_cost_requests
      from ai_usage_event where observed_at>=now()-interval '24 hours'
   """));
   out.put("providerAnalytics",jdbc.queryForList("""
@@ -39,7 +41,9 @@ public class AiAdminController{
           coalesce(round(avg(latency_ms)),0) avg_latency_ms,
           coalesce(percentile_cont(0.95) within group(order by latency_ms),0) p95_latency_ms,
           coalesce(sum(input_tokens+output_tokens),0) total_tokens,
-          coalesce(sum(estimated_cost),0) estimated_cost
+          coalesce(sum(estimated_cost),0) estimated_cost,
+          count(estimated_cost) known_cost_requests,
+          count(*)-count(estimated_cost) unknown_cost_requests
      from ai_usage_event where observed_at>=now()-interval '24 hours'
     group by provider_code,model_code order by requests desc
   """));

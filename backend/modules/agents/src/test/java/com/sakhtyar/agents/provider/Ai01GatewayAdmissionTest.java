@@ -113,7 +113,7 @@ class Ai01GatewayAdmissionTest {
         var gateway = gateway(); route(); when(primary.available()).thenReturn(true);
         when(primary.generate(REQUEST)).thenReturn(response());
         // Match the exact varargs shape of the success insert.
-        when(jdbc.update(anyString(), any(), any(), any(), any(), any(), any(), any(), any()))
+        when(jdbc.update(anyString(), any(), any(), any(), any(), any(), any(), any(), any(), any()))
                 .thenThrow(new IllegalStateException("synthetic usage write failure"));
         assertThrows(IllegalStateException.class, () -> gateway.generate("PERSIAN", REQUEST));
         verify(primary, times(1)).generate(REQUEST); verify(backup, never()).available();

@@ -28,8 +28,8 @@ import tools.jackson.databind.ObjectMapper;
  * Owns the local Ollama server lifecycle for a directly-run SakhtYar backend.
  *
  * If Ollama is already listening, SakhtYar reuses it. Otherwise it starts
- * `ollama serve`, applies local performance tuning and optionally preloads the
- * configured model so the first user request does not pay the model-load cost.
+ * `ollama serve` and applies local performance tuning. Inference preload is
+ * deferred until a governed execution path is available.
  */
 @Component
 public class OllamaProcessManager implements SmartLifecycle {
@@ -59,6 +59,11 @@ public class OllamaProcessManager implements SmartLifecycle {
         this.objectMapper = objectMapper;
         this.httpClient = HttpClient.newBuilder()
                 .connectTimeout(Duration.ofSeconds(2))
+                .followRedirects(HttpClient.Redirect.NEVER)
+                .proxy(new java.net.ProxySelector() {
+                    @Override public List<java.net.Proxy> select(URI uri) { return List.of(java.net.Proxy.NO_PROXY); }
+                    @Override public void connectFailed(URI uri, java.net.SocketAddress address, IOException failure) { }
+                })
                 .build();
     }
 
@@ -156,6 +161,7 @@ public class OllamaProcessManager implements SmartLifecycle {
     }
 
     public boolean apiReachable() {
+        if (!localLifecycleAllowed()) return false;
         try {
             HttpRequest request = HttpRequest.newBuilder(tagsUri())
                     .timeout(Duration.ofSeconds(2))
@@ -175,11 +181,18 @@ public class OllamaProcessManager implements SmartLifecycle {
     }
 
     private boolean shouldManageOllama() {
-        if (!aiProperties.isEnabled() || !properties.isAutoStart()) {
+        if (!localLifecycleAllowed() || !properties.isAutoStart()) {
             return false;
         }
         String provider = aiProperties.getProvider();
         return provider != null && provider.trim().equalsIgnoreCase("ollama");
+    }
+
+    private boolean localLifecycleAllowed() {
+        String model=properties.getModel();
+        return aiProperties.isEnabled() && properties.isNoCloud()
+                && model!=null && !model.isBlank() && !model.toLowerCase(Locale.ROOT).contains("cloud")
+                && com.sakhtyar.agents.provider.AiRoutingPolicy.loopback(safeBaseUri());
     }
 
     private boolean waitForApi() {
@@ -231,56 +244,9 @@ public class OllamaProcessManager implements SmartLifecycle {
     }
 
     private void preloadIfEnabled() {
-        if (!properties.isPreloadModel()) {
-            return;
-        }
-
-        Instant startedAt = Instant.now();
-        try {
-            LinkedHashMap<String, Object> payload = new LinkedHashMap<>();
-            payload.put("model", properties.getModel());
-            payload.put("prompt", "");
-            payload.put("stream", false);
-            payload.put("keep_alive", keepAliveValue());
-            payload.put("options", preloadOptions());
-
-            HttpRequest request = HttpRequest.newBuilder(apiUri("/api/generate"))
-                    .timeout(Duration.ofSeconds(
-                            Math.max(10, properties.getPreloadTimeoutSeconds())))
-                    .header("Accept", "application/json")
-                    .header("Content-Type", "application/json")
-                    .POST(HttpRequest.BodyPublishers.ofString(
-                            objectMapper.writeValueAsString(payload),
-                            StandardCharsets.UTF_8
-                    ))
-                    .build();
-
-            HttpResponse<String> response = httpClient.send(
-                    request,
-                    HttpResponse.BodyHandlers.ofString(StandardCharsets.UTF_8)
-            );
-
-            if (response.statusCode() >= 200 && response.statusCode() < 300) {
-                long millis = Duration.between(startedAt, Instant.now()).toMillis();
-                LOG.log(System.Logger.Level.INFO,
-                        "Ollama model preloaded in {0}ms: model={1}, ctx={2}, threads={3}",
-                        millis,
-                        properties.getModel(),
-                        properties.getContextLength(),
-                        performanceTuner.numThreads());
-            } else {
-                LOG.log(System.Logger.Level.WARNING,
-                        "Ollama preload returned HTTP {0}: {1}",
-                        response.statusCode(),
-                        truncate(response.body(), 600));
-            }
-        } catch (IOException | JacksonException ex) {
-            LOG.log(System.Logger.Level.WARNING,
-                    "Ollama model preload failed: {0}", ex.getMessage());
-        } catch (InterruptedException ex) {
-            Thread.currentThread().interrupt();
-            LOG.log(System.Logger.Level.WARNING,
-                    "Ollama model preload was interrupted.");
+        // Do not invoke inference from lifecycle startup outside caller/budget admission.
+        if (properties.isPreloadModel()) {
+            LOG.log(System.Logger.Level.INFO,"AI preload deferred: requires governed execution admission.");
         }
     }
 

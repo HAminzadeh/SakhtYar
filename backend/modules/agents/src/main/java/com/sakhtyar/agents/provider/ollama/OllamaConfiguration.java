@@ -13,7 +13,20 @@ public class OllamaConfiguration {
     @Bean
     @Qualifier("ollamaRestClient")
     RestClient ollamaRestClient(OllamaProperties properties) {
-        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        // Preserve application startup even when AI is disabled or misconfigured.
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory() {
+            @Override
+            protected void prepareConnection(java.net.HttpURLConnection connection,String method) throws java.io.IOException {
+                java.net.URL endpoint=connection.getURL();
+                if (!"http".equals(endpoint.getProtocol()) || !"127.0.0.1".equals(endpoint.getHost())
+                        || endpoint.getPort()<1 || endpoint.getPort()>65535 || endpoint.getUserInfo()!=null
+                        || endpoint.getQuery()!=null || endpoint.getRef()!=null)
+                    throw new java.io.IOException("AI_LOCAL_ENDPOINT_REQUIRED");
+                super.prepareConnection(connection,method);
+                connection.setInstanceFollowRedirects(false);
+            }
+        };
+        factory.setProxy(java.net.Proxy.NO_PROXY);
         Duration timeout = Duration.ofSeconds(Math.max(5, properties.getTimeoutSeconds()));
         factory.setConnectTimeout(timeout);
         factory.setReadTimeout(timeout);

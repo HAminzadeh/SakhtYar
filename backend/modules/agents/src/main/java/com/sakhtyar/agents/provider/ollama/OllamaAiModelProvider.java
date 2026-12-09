@@ -76,7 +76,7 @@ public class OllamaAiModelProvider implements AiModelProvider {
 
     @Override
     public boolean available() {
-        if (isTesterRequest()) return false;
+        if (!realLocalCaller()) return false;
         if (runtimeBridge != null) {
             if (!runtimeBridge.globalEnabled()) return false;
             if (!runtimeBridge.legacyAllowed()) return runtimeBridge.available();
@@ -96,14 +96,17 @@ public class OllamaAiModelProvider implements AiModelProvider {
                 return false;
             }
 
+            boolean found=false;
             for (JsonNode model : models) {
                 String name = model.path("name").asText("");
                 String modelName = model.path("model").asText("");
                 if (matchesConfiguredModel(name) || matchesConfiguredModel(modelName)) {
-                    return true;
+                    if ((model.has("remote_host") && !model.path("remote_host").isNull())
+                            || (model.has("remote_model") && !model.path("remote_model").isNull())) return false;
+                    found=true;
                 }
             }
-            return false;
+            return found;
         } catch (RestClientException | JacksonException ex) {
             return false;
         }
@@ -111,8 +114,8 @@ public class OllamaAiModelProvider implements AiModelProvider {
 
     @Override
     public AiModelResponse generate(AiModelRequest request) {
-        if (isTesterRequest()) {
-            throw new SecurityException("TESTER AI model calls require offline mock provider");
+        if (!realLocalCaller()) {
+            throw new SecurityException("AI_LOCAL_ADMISSION_DENIED");
         }
         if (runtimeBridge != null) {
             runtimeBridge.requireGlobalEnabled();
@@ -128,6 +131,8 @@ public class OllamaAiModelProvider implements AiModelProvider {
                 }
             }
         }
+        // Legacy direct generation must also pass the local model health check.
+        if (!available() || !realLocalCaller()) throw new SecurityException("AI_LOCAL_ADMISSION_DENIED");
         Instant startedAt = Instant.now();
         try {
             LinkedHashMap<String, Object> body = new LinkedHashMap<>();
@@ -202,10 +207,16 @@ public class OllamaAiModelProvider implements AiModelProvider {
         }
     }
 
-    private static boolean isTesterRequest() {
-        var auth = org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
-        return auth != null && auth.getAuthorities() != null && auth.getAuthorities().stream()
-                .anyMatch(a -> "ROLE_TESTER".equals(a.getAuthority()));
+    private boolean realLocalCaller() {
+        var auth=org.springframework.security.core.context.SecurityContextHolder.getContext().getAuthentication();
+        if(auth==null || !auth.isAuthenticated()
+                || auth instanceof org.springframework.security.authentication.AnonymousAuthenticationToken
+                || auth.getName()==null || auth.getName().isBlank() || auth.getAuthorities()==null
+                || auth.getAuthorities().stream().anyMatch(a->a==null || a.getAuthority()==null || "ROLE_TESTER".equals(a.getAuthority()))
+                || Thread.currentThread().isInterrupted() || properties==null) return false;
+        var profile=routingProfile().orElse(null);
+        return profile!=null && com.sakhtyar.agents.provider.AiRoutingPolicy.loopback(profile.endpoint())
+                && !profile.model().toLowerCase(java.util.Locale.ROOT).contains("cloud");
     }
 
     private Map<String, Object> requestOptions() {
@@ -311,8 +322,7 @@ public class OllamaAiModelProvider implements AiModelProvider {
         if (configured == null || configured.isBlank()) {
             return false;
         }
-        return value.equalsIgnoreCase(configured)
-                || value.startsWith(configured + ":");
+        return com.sakhtyar.agents.provider.AiRoutingPolicy.responseModelMatches(configured,value);
     }
 
     private void logTiming(JsonNode root, Instant startedAt) {
