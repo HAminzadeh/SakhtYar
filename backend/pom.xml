@@ -46,6 +46,11 @@
         <module>modules/monitoring</module>
         <module>modules/web-bff</module>
     <module>modules/quality</module>
+    <module>modules/feasibility</module>
+    <module>modules/risk</module>
+    <module>modules/urban-planning</module>
+    <module>modules/agent-contracts</module>
+    <module>modules/ai-capabilities</module>
     <module>app</module>
   </modules>
   <properties>
@@ -210,6 +215,31 @@
       <dependency>
         <groupId>com.sakhtyar</groupId>
         <artifactId>sakhtyar-web-bff</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.sakhtyar</groupId>
+        <artifactId>sakhtyar-feasibility</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.sakhtyar</groupId>
+        <artifactId>sakhtyar-risk</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.sakhtyar</groupId>
+        <artifactId>sakhtyar-urban-planning</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.sakhtyar</groupId>
+        <artifactId>sakhtyar-agent-contracts</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.sakhtyar</groupId>
+        <artifactId>sakhtyar-ai-capabilities</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
