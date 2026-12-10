@@ -162,6 +162,20 @@ def read_policy(root):
     m.require(bool(m.git(root,'ls-files','--',str(POLICY))),'Reviewed policy must be tracked by Git')
     return json.loads(p.read_text(encoding='utf-8-sig'))
 
+def covers_pending(policy, versions, applied):
+    """A committed reviewed batch may already be partially installed."""
+    batch = policy.get('pending_versions')
+    return (isinstance(batch, list) and all(type(v) is int for v in batch)
+            and len(batch) == len(set(batch))
+            and [v for v in batch if v not in applied] == versions)
+
+
+def remaining_policy(policy, objects):
+    """Keep reviewed decisions; remove only already installed future markers."""
+    existing = {key(o) for o in objects if not o['extension']}
+    return dict(policy, pending_objects=[k for k in policy.get('pending_objects', []) if k not in existing])
+
+
 def pending_rules(op): return op.requirements([x['version'] for x in op.pending])
 
 def apply_pending(op,c,u,versions,new_tables):
@@ -173,7 +187,7 @@ def apply_pending(op,c,u,versions,new_tables):
     # Do not silently change privileges of pre-existing objects during schema migration.
     new=[o for o in objects if o['kind']=='table' and o['name'] in new_tables and not o['extension']]
     m.require(len(new)==len(new_tables),'New table inventory mismatch')
-    future=set(policy.get('pending_objects',[]))
+    future=set(getattr(op, 'remaining_role_objects', policy.get('pending_objects',[])))
     new_objects=[o for o in objects if key(o) in future and not o['extension']]
     m.require(set(key(o) for o in new)<=future,'New table missing from reviewed pending object list')
     m.require(set(key(o) for o in new_objects)==future,'Reviewed pending catalog differs from migrated catalog')

@@ -328,12 +328,19 @@ class Operator:
         require(self.role==r.ROLE,'Use dedicated sakhtyar_runtime and reviewed role policy')
         policy=r.read_policy(self.root); objects=r.catalog(self.c,self.owner)
         versions = [x['version'] for x in self.pending]
-        if self.a.mode == 'Startup' and policy.get('pending_versions') != versions:
-            import startup_policy_draft as draft
-            draft.generate(self, policy, objects, migration_module=sys.modules[__name__], role_module=r)
-        require(policy.get('pending_versions')==versions,'Reviewed policy pending versions differ')
-        r.validate(policy,objects,self.requirements([x['version'] for x in self.pending]),allow_future=True)
-        r.verify(self.c,self.owner,objects,policy); self.role_policy_digest=r.digest(policy)
+        if self.a.mode == 'Startup':
+            applied = {int(row['version']) for row in self.before}
+            if not r.covers_pending(policy, versions, applied):
+                import startup_policy_draft as draft
+                draft.generate(self, policy, objects, migration_module=sys.modules[__name__], role_module=r)
+            effective = r.remaining_policy(policy, objects)
+        else:
+            require(policy.get('pending_versions')==versions,'Reviewed policy pending versions differ')
+            effective = policy
+        r.validate(effective,objects,self.requirements(versions),allow_future=True)
+        r.verify(self.c,self.owner,objects,effective); self.role_policy_digest=r.digest(policy)
+        self.remaining_role_objects = tuple(effective.get('pending_objects', []))
+        self.gate('remaining_reviewed_objects', list(self.remaining_role_objects))
         self.gate('reviewed_role_policy','PASS')
     def clone_preflight(self, migrate):
         with self.clone() as (c,u,pw):

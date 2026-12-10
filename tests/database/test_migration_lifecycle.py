@@ -36,6 +36,18 @@ class LifecycleTest(unittest.TestCase):
         self.assertTrue(m.restricted(good)); self.assertFalse(m.restricted(dict(good,bypassrls=True))); self.assertFalse(m.restricted(dict(good,history_write=True)))
     def test_unreviewed_future_policy_blocks(self):
         op=object.__new__(m.Operator); op.policy={'68':{'tables':{}}}; self.assertRaises(m.GateError,op.requirements,[69]); self.assertEqual({},op.requirements([68]))
+    def test_reviewed_batch_partial_startup(self):
+        import role_lifecycle as r
+        policy = {'pending_versions': [69,70,71,72,73,74,75],
+                  'pending_objects': ['table:old','table:new'],
+                  'objects': {'table:old': {'privileges':['SELECT']}}}
+        self.assertTrue(r.covers_pending(policy,[74,75],set(range(1,74))))
+        self.assertFalse(r.covers_pending(policy,[74,75,76],set(range(1,74))))
+        self.assertFalse(r.covers_pending(policy,[75],set(range(1,74))))
+        effective = r.remaining_policy(policy,[{'kind':'table','name':'old','extension':False}])
+        self.assertEqual(['table:new'],effective['pending_objects'])
+        self.assertEqual(['table:old','table:new'],policy['pending_objects'])
+        self.assertEqual(policy['objects'],effective['objects'])
     def test_approval_blocks_before_backup(self):
         op=object.__new__(m.Operator); op.a=MagicMock(mode='ApplyDatabase',approve='wrong'); op.entries=self.entries; op.head='abcdef123456789'; op.pending=self.entries[-1:]
         for attr in ('source','connect','audit','image','fly','gate','backup','clone_preflight','prepare_role_policy'): setattr(op,attr,MagicMock())
