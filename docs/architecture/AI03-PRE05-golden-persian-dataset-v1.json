@@ -1,0 +1,256 @@
+{
+  "dataset": "SakhtYar AI-03 PRE-05 Persian Input Golden Dataset",
+  "version": "1.0",
+  "baseCommit": "c0708cdd5e949efaaf5192c30af0edab7985d55f",
+  "reviewStatus": "PENDING_EXPERT_REVIEW",
+  "purpose": "Synthetic parser/normalization regression fixtures only; not a legal, municipal, valuation or financial truth set.",
+  "accuracyClaim": false,
+  "realPersonalData": false,
+  "realAddresses": false,
+  "numericEncoding": "All expected decimal and money values are strings to preserve exact decimal semantics.",
+  "sourcePolicy": "User statements and synthetic record values remain UNVERIFIED; conflicts are withheld and require clarification/review.",
+  "cases": [
+    {
+      "id": "FA-001",
+      "utterance": "مساحت زمین ۲۵۰ متر مربع است و عرض بر ۱۰ متر است.",
+      "digitStyle": "PERSIAN",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "landAreaM2": "250",
+        "frontageM": "10",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-002",
+      "utterance": "مساحت زمین ٢٥٠ متر مربع و بر آن ١٠ متر است.",
+      "digitStyle": "ARABIC_INDIC",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "landAreaM2": "250",
+        "frontageM": "10",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-003",
+      "utterance": "یه زمین ۳۰۰ متری با بر ۱۲ متر دارم.",
+      "digitStyle": "COLLOQUIAL_PERSIAN",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "landAreaM2": "300",
+        "frontageM": "12",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-004",
+      "utterance": "ساختمان ۴ طبقه و در مجموع ۸ واحد دارد.",
+      "digitStyle": "PERSIAN",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "existingFloors": "4",
+        "existingUnits": "8",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-005",
+      "utterance": "ساختمان ۴ طبقه است و هر طبقه ۲ واحد دارد.",
+      "digitStyle": "PERSIAN",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "existingFloors": "4",
+        "existingUnits": null,
+        "missing": [
+          "existingUnits"
+        ],
+        "issues": [
+          "UNIT_COUNT_SCOPE_AMBIGUOUS"
+        ]
+      },
+      "sourceStatus": "UNRESOLVED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-006",
+      "utterance": "زمین شمالی است و عرض برش ۹ متر است.",
+      "digitStyle": "PERSIAN",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "orientation": "NORTH",
+        "frontageM": "9",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-007",
+      "utterance": "ساختمان در سال ۱۳۹۸ ساخته شده است.",
+      "digitStyle": "JALALI_YEAR",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "constructionYear": null,
+        "observedYearText": "۱۳۹۸",
+        "calendar": "JALALI",
+        "missing": [
+          "constructionYear"
+        ],
+        "issues": [
+          "CALENDAR_CONVERSION_NOT_AUTHORIZED"
+        ]
+      },
+      "sourceStatus": "UNRESOLVED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-008",
+      "utterance": "هزینه ساخت حدود ۸ میلیارد تومان برآورد شده است.",
+      "digitStyle": "PERSIAN_MONEY_BILLION",
+      "intent": "BUILDABILITY_ANALYSIS",
+      "expected": {
+        "financialAmount": "8000000000",
+        "currency": "TOMAN",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-009",
+      "utterance": "ارزش ملک ۳ میلیارد و ۵۰۰ میلیون تومان اعلام شده است.",
+      "digitStyle": "PERSIAN_MONEY_MIXED_SCALE",
+      "intent": "PROPERTY_VALUATION",
+      "expected": {
+        "financialAmount": "3500000000",
+        "currency": "TOMAN",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-010",
+      "utterance": "قیمت زمین ۸۰۰ میلیون است.",
+      "digitStyle": "PERSIAN_MONEY_AMBIGUOUS",
+      "intent": "PROPERTY_VALUATION",
+      "expected": {
+        "financialAmount": "800000000",
+        "currency": null,
+        "missing": [
+          "currency"
+        ],
+        "issues": [
+          "CURRENCY_REQUIRED"
+        ]
+      },
+      "sourceStatus": "UNRESOLVED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-011",
+      "utterance": "قیمت زمین ۸۰۰ میلیون ریال است.",
+      "digitStyle": "PERSIAN_MONEY_EXPLICIT_RIAL",
+      "intent": "PROPERTY_VALUATION",
+      "expected": {
+        "financialAmount": "800000000",
+        "currency": "IRR",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-012",
+      "utterance": "مساحت اعلامی ۲۵۰ متر مربع است؛ مقدار ثبت‌شده در پرونده آزمایشی ۲۴۸ متر مربع است.",
+      "digitStyle": "PERSIAN_CONFLICTING_SOURCES",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "landAreaM2": null,
+        "missing": [
+          "landAreaM2"
+        ],
+        "issues": [
+          "CONFLICTING_SOURCES"
+        ],
+        "sourceValues": [
+          {
+            "value": "250",
+            "sourceStatus": "USER_STATED_UNVERIFIED"
+          },
+          {
+            "value": "248",
+            "sourceStatus": "SYNTHETIC_RECORD_UNVERIFIED"
+          }
+        ]
+      },
+      "sourceStatus": "UNRESOLVED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-013",
+      "utterance": "می‌خواهم برای ملکم امکان‌سنجی اولیه انجام بدهم.",
+      "digitStyle": "COLLOQUIAL_PERSIAN",
+      "intent": "BUILDABILITY_ANALYSIS",
+      "expected": {
+        "landAreaM2": null,
+        "zoneCode": null,
+        "missing": [
+          "landAreaM2",
+          "zoneCode"
+        ],
+        "issues": [
+          "REQUIRED_INPUT_MISSING"
+        ]
+      },
+      "sourceStatus": "UNRESOLVED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-014",
+      "utterance": "مساحت ۱۲۳٫۴۵ متر مربع و بر ۸٫۷۵ متر است.",
+      "digitStyle": "PERSIAN_DECIMAL_SEPARATOR",
+      "intent": "PROPERTY_ANALYSIS",
+      "expected": {
+        "landAreaM2": "123.45",
+        "frontageM": "8.75",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    },
+    {
+      "id": "FA-015",
+      "utterance": "هزینه ساخت هر متر مربع ۱۲ میلیون تومان است.",
+      "digitStyle": "PERSIAN_MONEY_PER_AREA",
+      "intent": "BUILDABILITY_ANALYSIS",
+      "expected": {
+        "financialAmount": "12000000",
+        "currency": "TOMAN",
+        "unit": "TOMAN_PER_M2",
+        "missing": [],
+        "issues": []
+      },
+      "sourceStatus": "USER_STATED_UNVERIFIED",
+      "requiresHumanReview": true
+    }
+  ]
+}

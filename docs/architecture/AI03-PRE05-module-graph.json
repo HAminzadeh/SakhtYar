@@ -1,0 +1,620 @@
+{
+  "schemaVersion": "1.0",
+  "baseCommit": "c0708cdd5e949efaaf5192c30af0edab7985d55f",
+  "baseBranch": "v2",
+  "parentPomGitBlob": "0b12d2a6d624cf99117a9aacf48d742af181241c",
+  "childModules": 38,
+  "modulesBelowBackendModules": 37,
+  "directInternalEdges": 128,
+  "graphKind": "Declared direct internal dependencies parsed from all child POMs at the pinned HEAD; effective Maven graph still requires the installer dependency-tree gate.",
+  "cycleDetected": false,
+  "modules": {
+    "agent-contracts": {
+      "pom": "backend/modules/agent-contracts/pom.xml",
+      "gitBlob": "06aeb71cbb8d4fed2cc67d10b43435d954248891",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "agents": {
+      "pom": "backend/modules/agents/pom.xml",
+      "gitBlob": "920552ba04fb9ce796ddf35eecaace35dddc7bc8",
+      "directInternal": [
+        "agent-contracts",
+        "ai-runtime",
+        "analysis",
+        "audit",
+        "builder",
+        "casefile",
+        "contract",
+        "finance",
+        "globalization",
+        "knowledge",
+        "market-intelligence",
+        "property",
+        "regulation",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "agent-contracts",
+        "ai-runtime",
+        "analysis",
+        "assembly",
+        "audit",
+        "builder",
+        "casefile",
+        "contract",
+        "document",
+        "finance",
+        "globalization",
+        "identity",
+        "knowledge",
+        "market-intelligence",
+        "material",
+        "owner",
+        "property",
+        "regulation",
+        "scenario",
+        "shared-kernel"
+      ]
+    },
+    "ai-capabilities": {
+      "pom": "backend/modules/ai-capabilities/pom.xml",
+      "gitBlob": "9b171c658b201f68a2a9ac52739f0dfcb1cb76a5",
+      "directInternal": [
+        "agent-contracts"
+      ],
+      "transitiveInternal": [
+        "agent-contracts"
+      ]
+    },
+    "ai-runtime": {
+      "pom": "backend/modules/ai-runtime/pom.xml",
+      "gitBlob": "a62785ff1277041c600522f8db84df265517243a",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "analysis": {
+      "pom": "backend/modules/analysis/pom.xml",
+      "gitBlob": "d7ec6c1682272589f0426303ebea476269e6936c",
+      "directInternal": [
+        "audit",
+        "casefile",
+        "property",
+        "regulation",
+        "scenario",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "assembly",
+        "audit",
+        "casefile",
+        "document",
+        "globalization",
+        "identity",
+        "knowledge",
+        "material",
+        "property",
+        "regulation",
+        "scenario",
+        "shared-kernel"
+      ]
+    },
+    "app": {
+      "pom": "backend/app/pom.xml",
+      "gitBlob": "062c34067cb425a67b776d1c47bb8b40baa343a8",
+      "directInternal": [
+        "agents",
+        "analysis",
+        "assembly",
+        "audit",
+        "automation",
+        "builder",
+        "casefile",
+        "config",
+        "contract",
+        "crawler",
+        "document",
+        "finance",
+        "geo",
+        "globalization",
+        "identity",
+        "integration-neshan",
+        "intelligence",
+        "knowledge",
+        "market-intelligence",
+        "material",
+        "monitoring",
+        "notification",
+        "owner",
+        "persian-intelligence",
+        "property",
+        "quality",
+        "regulation",
+        "scenario",
+        "sensitivity",
+        "shared-kernel",
+        "web-bff"
+      ],
+      "transitiveInternal": [
+        "agent-contracts",
+        "agents",
+        "ai-runtime",
+        "analysis",
+        "assembly",
+        "audit",
+        "automation",
+        "builder",
+        "casefile",
+        "config",
+        "contract",
+        "crawler",
+        "document",
+        "finance",
+        "geo",
+        "globalization",
+        "identity",
+        "integration-neshan",
+        "intelligence",
+        "knowledge",
+        "market-intelligence",
+        "material",
+        "monitoring",
+        "notification",
+        "owner",
+        "persian-intelligence",
+        "property",
+        "quality",
+        "regulation",
+        "scenario",
+        "sensitivity",
+        "shared-kernel",
+        "web-bff"
+      ]
+    },
+    "assembly": {
+      "pom": "backend/modules/assembly/pom.xml",
+      "gitBlob": "c53152ab6a5a7a66d5a3ece97f077927314e3453",
+      "directInternal": [
+        "audit",
+        "material",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "document",
+        "knowledge",
+        "material",
+        "shared-kernel"
+      ]
+    },
+    "audit": {
+      "pom": "backend/modules/audit/pom.xml",
+      "gitBlob": "16759716e4265450b4680062cb12a5aabf683e33",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "automation": {
+      "pom": "backend/modules/automation/pom.xml",
+      "gitBlob": "1a397c4b2229368c0edf2178d092db558828c94f",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "builder": {
+      "pom": "backend/modules/builder/pom.xml",
+      "gitBlob": "b4b6ccb686fada2f7de16c331b9247045a613d6b",
+      "directInternal": [
+        "audit",
+        "casefile",
+        "contract",
+        "property",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "contract",
+        "property",
+        "shared-kernel"
+      ]
+    },
+    "casefile": {
+      "pom": "backend/modules/casefile/pom.xml",
+      "gitBlob": "648e1e90b23f9501c69454c0ef5dc658457391f3",
+      "directInternal": [
+        "audit",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "shared-kernel"
+      ]
+    },
+    "config": {
+      "pom": "backend/modules/config/pom.xml",
+      "gitBlob": "3477207d0b212dfe3b37bfede4a23be083cc44c0",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "contract": {
+      "pom": "backend/modules/contract/pom.xml",
+      "gitBlob": "ca9ed079d9be73571713b6076ea1aade9d0b914c",
+      "directInternal": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ]
+    },
+    "crawler": {
+      "pom": "backend/modules/crawler/pom.xml",
+      "gitBlob": "64304a248fe0eee8a77d4a5d5caf5d0998c1f33c",
+      "directInternal": [
+        "audit",
+        "globalization",
+        "knowledge",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "document",
+        "globalization",
+        "identity",
+        "knowledge",
+        "shared-kernel"
+      ]
+    },
+    "document": {
+      "pom": "backend/modules/document/pom.xml",
+      "gitBlob": "9269d714d6cad9f5aad7bfe45e0376ca6a471625",
+      "directInternal": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ]
+    },
+    "feasibility": {
+      "pom": "backend/modules/feasibility/pom.xml",
+      "gitBlob": "e23efabc86095e5589af8f4d8c4d50aeaf501c60",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "finance": {
+      "pom": "backend/modules/finance/pom.xml",
+      "gitBlob": "b2478f11dd2401f5c62e5661051013f717b502f7",
+      "directInternal": [
+        "analysis",
+        "audit",
+        "builder",
+        "casefile",
+        "owner",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "analysis",
+        "assembly",
+        "audit",
+        "builder",
+        "casefile",
+        "contract",
+        "document",
+        "globalization",
+        "identity",
+        "knowledge",
+        "material",
+        "owner",
+        "property",
+        "regulation",
+        "scenario",
+        "shared-kernel"
+      ]
+    },
+    "geo": {
+      "pom": "backend/modules/geo/pom.xml",
+      "gitBlob": "be2d16d7e2d9d1cdada0dbbedbe423aa2015c788",
+      "directInternal": [
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "shared-kernel"
+      ]
+    },
+    "globalization": {
+      "pom": "backend/modules/globalization/pom.xml",
+      "gitBlob": "14c4889c352ec3664c0e5b5b1ab617430119db16",
+      "directInternal": [
+        "audit",
+        "casefile",
+        "identity",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "identity",
+        "shared-kernel"
+      ]
+    },
+    "identity": {
+      "pom": "backend/modules/identity/pom.xml",
+      "gitBlob": "dfbb7450948e80477f25c33f69ad9db8b9babbd2",
+      "directInternal": [
+        "audit",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "shared-kernel"
+      ]
+    },
+    "integration-neshan": {
+      "pom": "backend/modules/integration-neshan/pom.xml",
+      "gitBlob": "8965e9b8ef929be0495d268263a98dcf1e2db857",
+      "directInternal": [
+        "geo"
+      ],
+      "transitiveInternal": [
+        "geo",
+        "shared-kernel"
+      ]
+    },
+    "intelligence": {
+      "pom": "backend/modules/intelligence/pom.xml",
+      "gitBlob": "1cf5a46106161966f18c22581b105780f5180796",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "knowledge": {
+      "pom": "backend/modules/knowledge/pom.xml",
+      "gitBlob": "994fdb56562d2cf4e79a75b8d37eac3390b94142",
+      "directInternal": [
+        "audit",
+        "document",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "document",
+        "shared-kernel"
+      ]
+    },
+    "market-intelligence": {
+      "pom": "backend/modules/market-intelligence/pom.xml",
+      "gitBlob": "df8d74d76acb0185f6a79699900c3a6b8d17dda6",
+      "directInternal": [
+        "audit",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "shared-kernel"
+      ]
+    },
+    "material": {
+      "pom": "backend/modules/material/pom.xml",
+      "gitBlob": "3c4594b7b4137a7257e98c96d7dee8243314686b",
+      "directInternal": [
+        "audit",
+        "knowledge",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "document",
+        "knowledge",
+        "shared-kernel"
+      ]
+    },
+    "monitoring": {
+      "pom": "backend/modules/monitoring/pom.xml",
+      "gitBlob": "784cc91ee856430e3da791a20d94a73ec0c3346a",
+      "directInternal": [
+        "audit",
+        "market-intelligence",
+        "notification"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "market-intelligence",
+        "notification",
+        "shared-kernel"
+      ]
+    },
+    "notification": {
+      "pom": "backend/modules/notification/pom.xml",
+      "gitBlob": "24822e7e7abaecbe0c8276530108fef855fecf8b",
+      "directInternal": [
+        "audit"
+      ],
+      "transitiveInternal": [
+        "audit"
+      ]
+    },
+    "owner": {
+      "pom": "backend/modules/owner/pom.xml",
+      "gitBlob": "7ad303b27006551d189a06a491ba0cc53a5e6cdd",
+      "directInternal": [
+        "audit",
+        "property",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "property",
+        "shared-kernel"
+      ]
+    },
+    "persian-intelligence": {
+      "pom": "backend/modules/persian-intelligence/pom.xml",
+      "gitBlob": "03a495a8d105434ef90465425f743d8a286afc30",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "property": {
+      "pom": "backend/modules/property/pom.xml",
+      "gitBlob": "f5f372ed73e129b90ae8c5a26da11834c10887c5",
+      "directInternal": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ]
+    },
+    "quality": {
+      "pom": "backend/modules/quality/pom.xml",
+      "gitBlob": "5ece282e57312ed676760ccd33588583ddb69c4f",
+      "directInternal": [
+        "identity"
+      ],
+      "transitiveInternal": [
+        "audit",
+        "identity",
+        "shared-kernel"
+      ]
+    },
+    "regulation": {
+      "pom": "backend/modules/regulation/pom.xml",
+      "gitBlob": "7d79f9a98b942365db13e823e14dde9fb39ff075",
+      "directInternal": [
+        "audit",
+        "casefile",
+        "globalization",
+        "knowledge",
+        "property",
+        "scenario",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "assembly",
+        "audit",
+        "casefile",
+        "document",
+        "globalization",
+        "identity",
+        "knowledge",
+        "material",
+        "property",
+        "scenario",
+        "shared-kernel"
+      ]
+    },
+    "risk": {
+      "pom": "backend/modules/risk/pom.xml",
+      "gitBlob": "018eff976b6a09baa85f54d1bd2c386326a45115",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "scenario": {
+      "pom": "backend/modules/scenario/pom.xml",
+      "gitBlob": "0b28033fbb714262fbf206339a94bfabf68a7e02",
+      "directInternal": [
+        "assembly",
+        "audit",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "assembly",
+        "audit",
+        "casefile",
+        "document",
+        "knowledge",
+        "material",
+        "shared-kernel"
+      ]
+    },
+    "sensitivity": {
+      "pom": "backend/modules/sensitivity/pom.xml",
+      "gitBlob": "c9c49271213be3df25aebb3c2c0440a8f981a1ef",
+      "directInternal": [
+        "audit",
+        "casefile",
+        "finance",
+        "shared-kernel"
+      ],
+      "transitiveInternal": [
+        "analysis",
+        "assembly",
+        "audit",
+        "builder",
+        "casefile",
+        "contract",
+        "document",
+        "finance",
+        "globalization",
+        "identity",
+        "knowledge",
+        "material",
+        "owner",
+        "property",
+        "regulation",
+        "scenario",
+        "shared-kernel"
+      ]
+    },
+    "shared-kernel": {
+      "pom": "backend/modules/shared-kernel/pom.xml",
+      "gitBlob": "b48a83583b33cb83963babc10374b3d0eca6256f",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "urban-planning": {
+      "pom": "backend/modules/urban-planning/pom.xml",
+      "gitBlob": "160d76e50ab67e8c20b13d5fef4dcba1e706657a",
+      "directInternal": [],
+      "transitiveInternal": []
+    },
+    "web-bff": {
+      "pom": "backend/modules/web-bff/pom.xml",
+      "gitBlob": "66496a5bb3efdb3b8dfc35c4a2c8d1c6c599744a",
+      "directInternal": [
+        "analysis",
+        "builder",
+        "casefile",
+        "contract",
+        "finance",
+        "market-intelligence",
+        "property",
+        "regulation",
+        "sensitivity"
+      ],
+      "transitiveInternal": [
+        "analysis",
+        "assembly",
+        "audit",
+        "builder",
+        "casefile",
+        "contract",
+        "document",
+        "finance",
+        "globalization",
+        "identity",
+        "knowledge",
+        "market-intelligence",
+        "material",
+        "owner",
+        "property",
+        "regulation",
+        "scenario",
+        "sensitivity",
+        "shared-kernel"
+      ]
+    }
+  }
+}
