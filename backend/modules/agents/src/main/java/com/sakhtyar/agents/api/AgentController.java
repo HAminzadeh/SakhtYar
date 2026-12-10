@@ -65,6 +65,7 @@ public class AgentController {
         } catch (IllegalArgumentException ex) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Agent input exceeds supported bounds or contains unsupported values.");
         }
+        try (var trace=com.sakhtyar.agents.core.AgentTraceContext.openRequest()) {
         UUID conversationId = conversationService.ensureConversation(
                 request.conversationId(),
                 request.caseId()
@@ -155,6 +156,7 @@ public class AgentController {
         );
 
         return result;
+        }
     }
     @GetMapping("/conversations/{conversationId}/messages")
     public List<AgentMessageView> messages(

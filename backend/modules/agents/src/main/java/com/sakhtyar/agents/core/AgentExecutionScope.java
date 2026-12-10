@@ -13,6 +13,7 @@ import java.util.concurrent.CancellationException;
 final class AgentExecutionScope {
     private static final int MAX_CALLS=32;
     private static final long MAX_NANOS=java.time.Duration.ofMinutes(5).toNanos();
+    private final UUID correlation=AgentTraceContext.newExecutionCorrelation();
     private final Thread owner=Thread.currentThread();
     private final long started=System.nanoTime();
     private final AgentDataAdmission admission;
@@ -72,6 +73,7 @@ final class AgentExecutionScope {
         }catch(RuntimeException ex){invalid=true;results.clear();throw ex;}
     }
     private void sameAuthentication(){var a=current();if(a!=authentication||!actor.equals(a.getName())||!authorities.equals(codes(a)))throw denied();}
+    UUID correlation(){checkThread();return correlation;}
     void permit(){checkThread();if(calls>=MAX_CALLS)throw new IllegalStateException("AGENT_CALL_LIMIT");calls++;}
     void remember(AgentType type,AgentResult result){recheck();results.put(type,result);}
     Optional<AgentResult> resultOf(AgentType type){recheck();return Optional.ofNullable(results.get(type));}

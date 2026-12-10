@@ -17,6 +17,9 @@ public class AiGateway {
     private final JdbcTemplate jdbc;
     private final AiModelRegistry registry;
     private final AiRoutingCatalog catalog;
+    private volatile com.sakhtyar.agents.core.AgentMeters meters=com.sakhtyar.agents.core.AgentMeters.disabled();
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    void setMeterRegistry(io.micrometer.core.instrument.MeterRegistry registry){meters=new com.sakhtyar.agents.core.AgentMeters(registry);}
     private final ObjectMapper json=new ObjectMapper();
     // One in-flight request per application instance. No unbounded queue or worker thread.
     private final Semaphore capacity=new Semaphore(1,true);
@@ -41,7 +44,7 @@ public class AiGateway {
     }
 
     private Optional<GatewayExecution> execute(String agent,AiModelProvider.AiModelRequest request,AiExecutionAdmission admission) {
-        UUID correlation=UUID.randomUUID(); long started=System.nanoTime();
+        UUID correlation=com.sakhtyar.agents.core.AgentTraceContext.correlationOrNew(); long started=System.nanoTime();
         AiBudgetAdmission.requireNoUnimplementedLimits(jdbc);
         admission.requireUnchanged();
         long input=estimateInput(request);
@@ -106,6 +109,7 @@ public class AiGateway {
                 admission.requireUnchanged();
                 failure(correlation,attempt,agent,provider,fallback,attemptStart,ex);
                 trace(correlation,attempt,target.kind(),fallback,"FAILED",elapsed(attemptStart));
+                meters.usageEvidence(null,null);
                 admission.requireUnchanged();
                 if(!transientFailure(provider,ex) || Thread.currentThread().isInterrupted())throw ex;
                 circuit.transientFailure(key);last=ex;previousUnavailable=true;backoffPending=true;continue;
@@ -127,7 +131,8 @@ public class AiGateway {
             }catch(RuntimeException ex){
                 admission.requireUnchanged();
                 rejectedResponse(correlation,attempt,agent,provider,fallback,attemptStart,ex,response);
-                trace(correlation,attempt,target.kind(),fallback,"REJECTED",elapsed(attemptStart));throw ex;
+                trace(correlation,attempt,target.kind(),fallback,"REJECTED",elapsed(attemptStart));
+                meters.usageEvidence(null,null);throw ex;
             }
             admission.requireUnchanged();
             long ms=elapsed(attemptStart);
@@ -135,6 +140,7 @@ public class AiGateway {
                     attempt,agent,provider.providerId(),response.model(),fallback,ms,response.inputTokens(),response.outputTokens(),correlation.toString());
             admission.requireUnchanged();
             trace(correlation,attempt,target.kind(),fallback,"SUCCESS",ms);
+            meters.usageEvidence(response.inputTokens(),response.outputTokens());
             return Optional.of(new GatewayExecution(response,provider.providerId(),fallback,ms));
         }
         if(last!=null)throw last;
@@ -228,7 +234,8 @@ public class AiGateway {
                 response==null?0L:Math.max(0L,response.outputTokens()),errorCode(ex),correlation.toString());
     }
     private static String errorCode(RuntimeException ex){return ex instanceof ChatFailure f?f.code().name():ex.getClass().getSimpleName();}
-    private static void trace(UUID correlation,UUID attempt,Kind kind,boolean fallback,String outcome,long ms){
+    private void trace(UUID correlation,UUID attempt,Kind kind,boolean fallback,String outcome,long ms){
+        meters.gatewayAttempt(kind.name(),fallback,outcome,ms);
         LOG.log(System.Logger.Level.INFO,"AI_ROUTE correlation={0} attempt={1} kind={2} fallback={3} outcome={4} latencyMs={5}",correlation,attempt,kind,fallback,outcome,ms);
     }
     public record GatewayExecution(AiModelProvider.AiModelResponse response,String provider,boolean fallbackUsed,long latencyMs){}

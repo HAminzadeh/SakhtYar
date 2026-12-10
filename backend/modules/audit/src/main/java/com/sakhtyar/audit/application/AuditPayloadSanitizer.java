@@ -16,7 +16,11 @@ public final class AuditPayloadSanitizer {
     private static final Set<String> LABELS = Set.of(
             "role", "status", "state", "reasonCode", "result", "decision",
             "phase", "scope", "mode", "source");
-    private static final Set<String> COUNTS = Set.of("attempts", "count", "revision", "version");
+    private static final Set<String> COUNTS = Set.of("attempts", "count", "revision", "version",
+            "durationMs", "warningCount", "missingFieldCount", "recognizedTermCount", "clarificationCount");
+    // Typed internal diagnostic UUIDs only. These are not identity or authorization claims.
+    private static final Set<String> AGENT_TRACE_KEYS = Set.of(
+            "agentCorrelationId", "agentInvocationId", "parentAgentInvocationId");
     private static final Set<String> FLAGS = Set.of("success", "readOnly");
     private static final Pattern LABEL = Pattern.compile("[A-Za-z0-9_.:-]{1,80}");
     private static final Pattern TRACE = Pattern.compile("(?:[0-9a-fA-F]{16}|[0-9a-fA-F]{32})");
@@ -42,7 +46,11 @@ public final class AuditPayloadSanitizer {
                 if (key == null || key.isBlank()) {
                     continue;
                 }
-                if (LABELS.contains(key) && value instanceof String label
+                if (AGENT_TRACE_KEYS.contains(key) && value instanceof java.util.UUID id) {
+                    output.put(key, id.toString());
+                } else if ("schemaVersion".equals(key) && "1.0".equals(value)) {
+                    output.put(key, "1.0");
+                } else if (LABELS.contains(key) && value instanceof String label
                         && LABEL.matcher(label).matches()) {
                     output.put(key, label);
                 } else if (COUNTS.contains(key) && value instanceof Integer count && count >= 0) {

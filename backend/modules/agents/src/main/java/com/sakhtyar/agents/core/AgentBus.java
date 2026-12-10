@@ -8,8 +8,8 @@ import java.util.UUID;
 import java.util.concurrent.CancellationException;
 import org.springframework.web.server.ResponseStatusException;
 import java.time.Duration;
-import java.time.Instant;
-import java.util.LinkedHashMap;
+import org.springframework.beans.factory.annotation.Autowired;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -24,6 +24,10 @@ public class AgentBus {
     private final AuditService auditService;
     private final AgentDataAdmission admission;
     private final AgentConversationService conversations;
+    private volatile AgentMeters meters=AgentMeters.disabled();
+
+    @Autowired(required=false)
+    void setMeterRegistry(MeterRegistry registry){meters=new AgentMeters(registry);}
 
     public AgentBus(AgentRegistry registry, AuditService auditService,
                     AgentDataAdmission admission, AgentConversationService conversations) {
@@ -61,6 +65,23 @@ public class AgentBus {
 
     private AgentResult invokeGuarded(AgentType type,AgentRequest request,AgentExecutionContext context,
                                       java.util.function.Consumer<AgentResult> responseGuard){
+        long measuredAt=System.nanoTime();
+        AgentMeters.Outcome outcome=AgentMeters.Outcome.ERROR;
+        try {
+            AgentResult result=invokeAdmitted(type,request,context,responseGuard);
+            outcome=AgentMeters.Outcome.valueOf(result.status().name());
+            return result;
+        } catch (CancellationException ex) {
+            outcome=AgentMeters.Outcome.CANCELLED;throw ex;
+        } catch (SecurityException | ResponseStatusException | IllegalArgumentException ex) {
+            outcome=AgentMeters.Outcome.REJECTED;throw ex;
+        } finally {
+            meters.agent(type,outcome,Duration.ofNanos(System.nanoTime()-measuredAt).toMillis());
+        }
+    }
+
+    private AgentResult invokeAdmitted(AgentType type,AgentRequest request,AgentExecutionContext context,
+                                      java.util.function.Consumer<AgentResult> responseGuard){
         Objects.requireNonNull(type);
         Objects.requireNonNull(context);
         request=context.bind(this,request);
@@ -75,9 +96,10 @@ public class AgentBus {
             return AgentResult.failed(type, "حداکثر عمق فراخوانی Agentها رد شد.");
         }
 
+        try (var trace=AgentTraceContext.open(context.correlation())) {
         SakhtyarAgent agent = registry.require(type);
         AgentExecutionContext child = context.enter(type);
-        Instant startedAt = Instant.now();
+        long startedAt = System.nanoTime();
         AgentResult result;
 
         try {
@@ -98,9 +120,10 @@ public class AgentBus {
         requireResult(type,request,result);
         responseGuard.accept(result);
         context.recheck();
-        audit(agent, request, result, startedAt, context);
+        audit(agent, request, result, Duration.ofNanos(System.nanoTime()-startedAt).toMillis());
         context.remember(type, result);
         return result;
+        }
     }
 
     private static void requireResult(AgentType type,AgentRequest request,AgentResult result){
@@ -117,37 +140,9 @@ public class AgentBus {
             SakhtyarAgent agent,
             AgentRequest request,
             AgentResult result,
-            Instant startedAt,
-            AgentExecutionContext context
+            long durationMs
     ) {
-        LinkedHashMap<String, Object> payload = new LinkedHashMap<>();
-        payload.put("schemaVersion", AgentContracts.SCHEMA_VERSION);
-        payload.put("agent", agent.type().name());
-        payload.put("agentVersion", agent.version());
-        payload.put("status", result.status().name());
-        payload.put("conversationId", request.conversationId().toString());
-        payload.put("startedAt", startedAt.toString());
-        payload.put("completedAt", result.completedAt().toString());
-        payload.put(
-                "durationMs",
-                Duration.between(startedAt, result.completedAt()).toMillis()
-        );
-        payload.put("callChain", context.callChain());
-        // Audit metadata only: never persist prompts, personal data, tokens, tool outputs,
-        // parameters or untrusted model text in a shared audit event.
-        payload.put("input", java.util.Map.of(
-                "messagePresent", request.message() != null && !request.message().isBlank(),
-                "parameterCount", request.parameters() == null ? 0 : request.parameters().size()
-        ));
-        payload.put("output", java.util.Map.of(
-                "warningCount", result.warnings() == null ? 0 : result.warnings().size(),
-                "missingFieldCount", result.missingFields() == null ? 0 : result.missingFields().size()
-        ));
-        payload.put("humanApprovalRequired", requiresHumanApproval(agent.type()));
-        payload.put("humanApproved", false);
-        if (request.caseId() != null) {
-            payload.put("caseId", request.caseId().toString());
-        }
+        var payload=AgentAuditMetadata.of(result,durationMs);
         try {
             auditService.record(
                     "AGENT_EXECUTION",
@@ -156,15 +151,9 @@ public class AgentBus {
                     payload
             );
         } catch (RuntimeException ex) {
+            meters.auditFailure(agent.type());
             log.warn("Could not persist agent audit event (exception type only): {}", ex.getClass().getSimpleName());
         }
-    }
-
-    private boolean requiresHumanApproval(AgentType type) {
-        return switch (type) {
-            case FINANCIAL, LEGAL, CONTRACT, MATCHING -> true;
-            default -> false;
-        };
     }
 
     private String safeMessage(Exception ex) {

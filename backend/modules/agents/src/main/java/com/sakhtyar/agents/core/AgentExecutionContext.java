@@ -26,6 +26,7 @@ public final class AgentExecutionContext {
     private void active(){if(closed)throw new SecurityException("AGENT_CONTEXT_CLOSED");}
     boolean contains(AgentType type){active();return callChain.contains(type);}
     int depth(){active();return callChain.size();}
+    java.util.UUID correlation(){active();return scope.correlation();}
     void permit(){active();scope.permit();}
     void recheck(){active();scope.recheck();}
     void remember(AgentType type,AgentResult result){active();scope.remember(type,result);}

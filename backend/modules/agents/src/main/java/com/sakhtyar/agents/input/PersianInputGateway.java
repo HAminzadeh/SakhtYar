@@ -110,11 +110,12 @@ public class PersianInputGateway {
 
         LinkedHashMap<String,Object> audit=new LinkedHashMap<>();
         audit.put("status",status.name());
-        audit.put("normalizerVersion",PersianInputNormalizer.VERSION);
+        audit.put("schemaVersion",SCHEMA_VERSION);
+        audit.put("source","INPUT_GATEWAY");
+        audit.put("scope","REAL");
+        audit.put("agentCorrelationId",com.sakhtyar.agents.core.AgentTraceContext.correlationOrNew());
         audit.put("recognizedTermCount",resolution.recognizedTerms().size());
         audit.put("clarificationCount",clarifications.size());
-        if (caseId!=null) audit.put("caseId",caseId.toString());
-        if (conversationId!=null) audit.put("conversationId",conversationId.toString());
 
         auditService.record(
                 "PERSIAN_INPUT_REQUEST",
