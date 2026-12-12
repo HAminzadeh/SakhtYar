@@ -1,6 +1,8 @@
 package com.sakhtyar.agents.core;
 
 import com.sakhtyar.audit.application.AuditService;
+import com.sakhtyar.agentcontracts.AiInteractionRecorderPort;
+import java.time.Instant;
 import com.sakhtyar.agents.conversation.AgentConversationService;
 import com.sakhtyar.agents.security.AgentDataAdmission;
 import java.util.Objects;
@@ -24,10 +26,14 @@ public class AgentBus {
     private final AuditService auditService;
     private final AgentDataAdmission admission;
     private final AgentConversationService conversations;
+    private volatile AiInteractionRecorderPort interactionHistory;
     private volatile AgentMeters meters=AgentMeters.disabled();
 
     @Autowired(required=false)
     void setMeterRegistry(MeterRegistry registry){meters=new AgentMeters(registry);}
+
+    @Autowired(required=false)
+    void setInteractionHistory(AiInteractionRecorderPort recorder){interactionHistory=recorder;}
 
     public AgentBus(AgentRegistry registry, AuditService auditService,
                     AgentDataAdmission admission, AgentConversationService conversations) {
@@ -100,6 +106,10 @@ public class AgentBus {
         SakhtyarAgent agent = registry.require(type);
         AgentExecutionContext child = context.enter(type);
         long startedAt = System.nanoTime();
+        UUID executionId = UUID.randomUUID();
+        Instant startedAtUtc = Instant.now();
+        String parentAgentCode = context.callChain().isEmpty() ? null : context.callChain().get(context.callChain().size()-1).name();
+        recordTraceStart(context, request, startedAtUtc);
         AgentResult result;
 
         try {
@@ -120,7 +130,9 @@ public class AgentBus {
         requireResult(type,request,result);
         responseGuard.accept(result);
         context.recheck();
-        audit(agent, request, result, Duration.ofNanos(System.nanoTime()-startedAt).toMillis());
+        long durationMs = Duration.ofNanos(System.nanoTime()-startedAt).toMillis();
+        audit(agent, request, result, durationMs);
+        recordAgentExecution(executionId, type, request, context, parentAgentCode, result, durationMs, Instant.now());
         context.remember(type, result);
         return result;
         }
@@ -134,6 +146,24 @@ public class AgentBus {
             if(actual instanceof String value){try{actual=UUID.fromString(value);}catch(IllegalArgumentException ex){throw new SecurityException("AGENT_RESULT_CASE_MISMATCH");}}
             if(!Objects.equals(request.caseId(),actual))throw new SecurityException("AGENT_RESULT_CASE_MISMATCH");
         }
+    }
+
+    private void recordTraceStart(AgentExecutionContext context, AgentRequest request, Instant startedAt) {
+        AiInteractionRecorderPort recorder=interactionHistory;
+        if(recorder==null)return;
+        try { recorder.beginTrace(new AiInteractionRecorderPort.TraceStarted(context.correlation(),request.requestId(),request.conversationId(),request.caseId(),startedAt)); }
+        catch(RuntimeException ex){log.warn("AI interaction trace start failed (exception type only): {}",ex.getClass().getSimpleName());}
+    }
+
+    private void recordAgentExecution(UUID executionId, AgentType type, AgentRequest request, AgentExecutionContext context,
+                                      String parentAgentCode, AgentResult result, long durationMs, Instant occurredAt) {
+        AiInteractionRecorderPort recorder=interactionHistory;
+        if(recorder==null)return;
+        try {
+            recorder.recordAgentExecution(new AiInteractionRecorderPort.AgentExecution(
+                    context.correlation(),executionId,request.requestId(),request.conversationId(),request.caseId(),
+                    type.name(),parentAgentCode,result.status().name(),Math.max(0L,durationMs),occurredAt));
+        } catch(RuntimeException ex){log.warn("AI interaction event failed (exception type only): {}",ex.getClass().getSimpleName());}
     }
 
     private void audit(

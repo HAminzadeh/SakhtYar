@@ -1,6 +1,9 @@
 package com.sakhtyar.agents.provider;
 
 import com.sakhtyar.airuntime.api.ChatFailure;
+import com.sakhtyar.agentcontracts.AiInteractionRecorderPort;
+import java.time.Instant;
+import java.security.MessageDigest;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.*;
@@ -24,6 +27,10 @@ public class AiGateway {
     // One in-flight request per application instance. No unbounded queue or worker thread.
     private final Semaphore capacity=new Semaphore(1,true);
     private final AiCircuitGate circuit=new AiCircuitGate(System::nanoTime);
+    private volatile AiInteractionRecorderPort interactionHistory;
+
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    void setInteractionHistory(AiInteractionRecorderPort recorder){interactionHistory=recorder;}
 
     public AiGateway(JdbcTemplate jdbc, AiModelRegistry registry) {
         this.jdbc=jdbc; this.registry=registry; this.catalog=new AiRoutingCatalog(jdbc);
@@ -48,6 +55,7 @@ public class AiGateway {
         AiBudgetAdmission.requireNoUnimplementedLimits(jdbc);
         admission.requireUnchanged();
         long input=estimateInput(request);
+        String promptFingerprint=promptFingerprint(request);
         admission.requireUnchanged();
         var configured=catalog.route(agent);
         admission.requireUnchanged();
@@ -83,6 +91,7 @@ public class AiGateway {
             if(!attempted.add(key) || !circuit.permits(key)){previousUnavailable=true;continue;}
             boolean fallback=previousUnavailable || target.kind()==Kind.FALLBACK;
             UUID attempt=UUID.randomUUID(); long attemptStart=System.nanoTime();
+            Instant attemptStartedAt=Instant.now();
             AiModelProvider.AiModelResponse response;
             try {
                 admission.requireUnchanged();
@@ -109,6 +118,7 @@ public class AiGateway {
                 admission.requireUnchanged();
                 failure(correlation,attempt,agent,provider,fallback,attemptStart,ex);
                 trace(correlation,attempt,target.kind(),fallback,"FAILED",elapsed(attemptStart));
+                recordInteraction(correlation,attempt,agent,provider.providerId(),provider.modelId(),target.kind().name(),fallback,"FAILED",attempt,promptFingerprint,errorCode(ex),attemptStartedAt,elapsed(attemptStart));
                 meters.usageEvidence(null,null);
                 admission.requireUnchanged();
                 if(!transientFailure(provider,ex) || Thread.currentThread().isInterrupted())throw ex;
@@ -132,6 +142,7 @@ public class AiGateway {
                 admission.requireUnchanged();
                 rejectedResponse(correlation,attempt,agent,provider,fallback,attemptStart,ex,response);
                 trace(correlation,attempt,target.kind(),fallback,"REJECTED",elapsed(attemptStart));
+                recordInteraction(correlation,attempt,agent,provider.providerId(),response==null?provider.modelId():response.model(),target.kind().name(),fallback,"REJECTED",attempt,promptFingerprint,errorCode(ex),attemptStartedAt,elapsed(attemptStart));
                 meters.usageEvidence(null,null);throw ex;
             }
             admission.requireUnchanged();
@@ -140,6 +151,7 @@ public class AiGateway {
                     attempt,agent,provider.providerId(),response.model(),fallback,ms,response.inputTokens(),response.outputTokens(),correlation.toString());
             admission.requireUnchanged();
             trace(correlation,attempt,target.kind(),fallback,"SUCCESS",ms);
+            recordInteraction(correlation,attempt,agent,provider.providerId(),response.model(),target.kind().name(),fallback,"SUCCESS",attempt,promptFingerprint,null,attemptStartedAt,ms);
             meters.usageEvidence(response.inputTokens(),response.outputTokens());
             return Optional.of(new GatewayExecution(response,provider.providerId(),fallback,ms));
         }
@@ -224,6 +236,32 @@ public class AiGateway {
         return Set.of("OLLAMA_TIMEOUT","OLLAMA_CONNECTION_FAILED","OLLAMA_HTTP_ERROR: status=429","OLLAMA_HTTP_ERROR: status=502",
                 "OLLAMA_HTTP_ERROR: status=503","OLLAMA_HTTP_ERROR: status=504").contains(Objects.toString(ex.getMessage(),""));
     }
+    private String promptFingerprint(AiModelProvider.AiModelRequest request){
+        try{
+            MessageDigest digest=MessageDigest.getInstance("SHA-256");
+            digest.update(Objects.toString(request.systemPrompt(),"").getBytes(StandardCharsets.UTF_8));
+            digest.update((byte)0);
+            digest.update(Objects.toString(request.userMessage(),"").getBytes(StandardCharsets.UTF_8));
+            digest.update((byte)0);
+            if(request.structuredContext()!=null)digest.update(json.writeValueAsBytes(request.structuredContext()));
+            return java.util.HexFormat.of().formatHex(digest.digest());
+        }catch(Exception ex){
+            try{return java.util.HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest((Objects.toString(request.systemPrompt(),"")+"|"+Objects.toString(request.userMessage(),"")).getBytes(StandardCharsets.UTF_8)));}
+            catch(Exception fatal){throw new IllegalStateException("AI_PROMPT_FINGERPRINT_UNAVAILABLE",fatal);}
+        }
+    }
+
+    private void recordInteraction(UUID correlation,UUID attempt,String agent,String provider,String model,String routeKind,
+                                   boolean fallback,String outcome,UUID usageEventId,String fingerprint,String error,
+                                   Instant startedAt,long latencyMs){
+        AiInteractionRecorderPort recorder=interactionHistory;
+        if(recorder==null)return;
+        try{recorder.recordModelAttempt(new AiInteractionRecorderPort.ModelAttempt(
+                correlation,attempt,agent,provider,model,routeKind,fallback,outcome,usageEventId,fingerprint,error,
+                startedAt,Instant.now(),Math.max(0L,latencyMs)));}
+        catch(RuntimeException ex){LOG.log(System.Logger.Level.WARNING,"AI interaction history failed (exception type only): {0}",ex.getClass().getSimpleName());}
+    }
+
     private void failure(UUID correlation,UUID attempt,String agent,AiModelProvider provider,boolean fallback,long started,RuntimeException ex){
         jdbc.update("insert into ai_usage_event(id,agent_code,provider_code,model_code,success,fallback_used,latency_ms,input_tokens,output_tokens,error_code,observed_at,correlation_id) values(?,?,?,?,false,?,?,0,0,?,now(),?)",
                 attempt,agent,provider.providerId(),provider.modelId(),fallback,elapsed(started),errorCode(ex),correlation.toString());

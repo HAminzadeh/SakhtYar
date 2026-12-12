@@ -3,6 +3,8 @@ package com.sakhtyar.agents.conversation;
 import com.sakhtyar.agents.security.AgentDataAdmission;
 import com.sakhtyar.agents.core.AgentContracts;
 import com.sakhtyar.agents.core.AgentRequest;
+import com.sakhtyar.agents.core.AgentTraceContext;
+import com.sakhtyar.agentcontracts.AiInteractionRecorderPort;
 import com.sakhtyar.agents.orchestrator.AgentWorkflowResult;
 import com.sakhtyar.agents.persistence.AgentConversationEntity;
 import com.sakhtyar.agents.persistence.AgentConversationRepository;
@@ -16,6 +18,9 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
 import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.transaction.annotation.Transactional;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
@@ -28,6 +33,7 @@ public class AgentConversationService {
     private final AgentRunRepository runRepository;
     private final ObjectMapper objectMapper;
     private final AgentDataAdmission admission;
+    private volatile AiInteractionRecorderPort interactionHistory;
 
     public AgentConversationService(
             AgentConversationRepository conversationRepository,
@@ -42,6 +48,9 @@ public class AgentConversationService {
         this.objectMapper = objectMapper;
         this.admission = admission;
     }
+
+    @Autowired(required=false)
+    void setInteractionHistory(AiInteractionRecorderPort recorder){interactionHistory=recorder;}
 
     @Transactional
     public UUID ensureConversation(UUID conversationId, UUID caseId) {
@@ -61,15 +70,12 @@ public class AgentConversationService {
 
     @Transactional
     public void addUserMessage(UUID conversationId, String content) {
-        ownedConversation(conversationId);
-        messageRepository.save(new AgentMessageEntity(
-                UUID.randomUUID(),
-                conversationId,
-                "USER",
-                content == null ? "" : content,
-                null,
-                Instant.now()
-        ));
+        AgentConversationEntity conversation=ownedConversation(conversationId);
+        UUID messageId=UUID.randomUUID();
+        Instant createdAt=Instant.now();
+        String message=content==null?"":content;
+        messageRepository.save(new AgentMessageEntity(messageId,conversationId,"USER",message,null,createdAt));
+        recordMessageAfterCommit(messageId,conversationId,conversation.getCaseId(),"USER",message,createdAt);
     }
 
     @Transactional
@@ -79,14 +85,10 @@ public class AgentConversationService {
     ) {
         requireConversation(conversationId,result.caseId());
         if (!Objects.equals(conversationId,result.conversationId())) throw AgentDataAdmission.notFound();
-        messageRepository.save(new AgentMessageEntity(
-                UUID.randomUUID(),
-                conversationId,
-                "ASSISTANT",
-                result.message(),
-                toJson(result),
-                Instant.now()
-        ));
+        UUID messageId=UUID.randomUUID();
+        Instant createdAt=Instant.now();
+        messageRepository.save(new AgentMessageEntity(messageId,conversationId,"ASSISTANT",result.message(),toJson(result),createdAt));
+        recordMessageAfterCommit(messageId,conversationId,result.caseId(),"ASSISTANT",result.message(),createdAt);
     }
 
     @Transactional
@@ -133,6 +135,22 @@ public class AgentConversationService {
                         entity.getCreatedAt()
                 ))
                 .toList();
+    }
+
+    private void recordMessageAfterCommit(UUID messageId,UUID conversationId,UUID caseId,String role,String content,Instant createdAt){
+        AiInteractionRecorderPort recorder=interactionHistory;
+        if(recorder==null)return;
+        UUID traceId=AgentTraceContext.correlationOrNew();
+        Runnable action=()->{
+            try{recorder.recordConversationMessage(new AiInteractionRecorderPort.ConversationMessage(traceId,messageId,conversationId,caseId,role,content,createdAt));}
+            catch(RuntimeException ex){System.getLogger(AgentConversationService.class.getName()).log(System.Logger.Level.WARNING,
+                    "AI interaction message history failed (exception type only): {0}",ex.getClass().getSimpleName());}
+        };
+        if(TransactionSynchronizationManager.isSynchronizationActive()){
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization(){
+                @Override public void afterCommit(){action.run();}
+            });
+        }else action.run();
     }
 
     private String toJson(Object value) {

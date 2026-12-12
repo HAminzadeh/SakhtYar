@@ -857,5 +857,16 @@
         ]
       }
     }
+  },
+  "77": {
+    "review": "AI interaction history append-only tables. Source-level minimum only; generate and review sakhtyar_runtime grants on a disposable clone before ApplyRole.",
+    "tables": {
+      "ai_interaction_trace": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]},
+      "ai_interaction_event": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]},
+      "ai_interaction_model_attempt": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]},
+      "ai_interaction_agent_handoff": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]},
+      "ai_interaction_tool_call": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]},
+      "ai_interaction_feedback": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]}
+    }
   }
 }

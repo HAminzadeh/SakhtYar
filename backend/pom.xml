@@ -51,6 +51,7 @@
     <module>modules/urban-planning</module>
     <module>modules/agent-contracts</module>
     <module>modules/ai-capabilities</module>
+    <module>modules/ai-interaction-history</module>
     <module>app</module>
   </modules>
   <properties>
@@ -240,6 +241,11 @@
       <dependency>
         <groupId>com.sakhtyar</groupId>
         <artifactId>sakhtyar-ai-capabilities</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.sakhtyar</groupId>
+        <artifactId>sakhtyar-ai-interaction-history</artifactId>
         <version>${project.version}</version>
       </dependency>
       <dependency>
