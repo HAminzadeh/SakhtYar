@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Local-only Spring startup adapter for the reviewed SakhtYar migration lifecycle.
+"""Local-only Spring startup adapter for the guarded SakhtYar migration lifecycle.
 
-The adapter never runs Flyway directly. It delegates to migration_lifecycle.py,
-which performs source/history checks, checksum validation, backup restoration,
-an isolated PostgreSQL clone, runtime privilege checks, and guarded live apply.
-A missing runtime ACL policy triggers a safe DraftClone and blocks startup for review.
+The default local-admin path uses the configured local database-owner credential and
+skips only the sakhtyar_runtime ACL review/provisioning gate. Backup, clone rehearsal,
+Flyway validation, local-target identity, and schema comparison remain mandatory.
+The restricted-runtime path remains available when local-admin mode is disabled.
 """
 from __future__ import annotations
 
@@ -55,11 +55,12 @@ def execute(
     python: str = sys.executable,
     runner=run_child,
     git_reader=git,
+    local_admin_mode: bool = False,
 ) -> int:
     root = root.resolve()
     if profile != "local":
         raise StartupGateError("Automatic migration is allowed only for the local profile.")
-    if runtime_role != ROLE:
+    if not local_admin_mode and runtime_role != ROLE:
         raise StartupGateError("Only the reviewed sakhtyar_runtime role is allowed for application startup.")
     if not (root / MIGRATION).is_file() or not (root / ROLE_LIFECYCLE).is_file():
         raise StartupGateError("Migration lifecycle source files are missing from the repository.")
@@ -69,6 +70,33 @@ def execute(
     policy_path = root / POLICY
     environment = dict(os.environ)
     environment["SAKHTYAR_STARTUP_MIGRATION_PROFILE"] = "local"
+
+    if local_admin_mode:
+        if not app_runtime_user or runtime_role != app_runtime_user:
+            raise StartupGateError(
+                "Local database-owner mode requires the datasource login to match the Flyway login."
+            )
+        if not app_runtime_password_present:
+            raise StartupGateError(
+                "Local database-owner mode requires a local datasource password."
+            )
+        print(
+            "[StartupMigration] Local database-owner mode enabled; runtime ACL review is skipped for this local profile.",
+            flush=True,
+        )
+        command = [
+            python,
+            "-B",
+            str(root / MIGRATION),
+            "--mode",
+            "Startup",
+            "--root",
+            str(root),
+            "--runtime-role",
+            runtime_role,
+            "--local-admin-mode",
+        ]
+        return runner(command, root, environment)
 
     if not policy_path.exists():
         print(
@@ -150,6 +178,7 @@ def main() -> int:
     parser.add_argument("--runtime-role", default=ROLE)
     parser.add_argument("--app-runtime-user", default="")
     parser.add_argument("--app-runtime-password-present", choices=("true", "false"), default="false")
+    parser.add_argument("--local-admin-mode", action="store_true")
     args = parser.parse_args()
     try:
         return execute(
@@ -158,6 +187,7 @@ def main() -> int:
             args.runtime_role,
             args.app_runtime_user,
             args.app_runtime_password_present == "true",
+            local_admin_mode=args.local_admin_mode,
         )
     except StartupGateError as exc:
         print("[StartupMigration] BLOCKED: " + str(exc), file=sys.stderr, flush=True)

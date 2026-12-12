@@ -61,6 +61,16 @@ class LifecycleTest(unittest.TestCase):
         op=object.__new__(m.Operator); op.a=MagicMock(mode='Audit')
         for attr in ('source','connect','audit','image','fly','gate','backup','clone_preflight','prepare_role_policy'): setattr(op,attr,MagicMock())
         op.execute(); op.fly.assert_not_called(); op.backup.assert_not_called(); op.image.assert_not_called()
+    def test_local_admin_mode_skips_runtime_acl_gates(self):
+        op=object.__new__(m.Operator); op.local_admin_mode=True; op.gate=MagicMock()
+        op.prepare_role_policy()
+        self.assertIsNone(op.role_policy_digest)
+        self.assertEqual((), op.remaining_role_objects)
+        op.check_runtime('clone','owner',[76,77,78],True,set())
+        self.assertEqual(2, op.gate.call_count)
+        self.assertEqual('reviewed_role_policy', op.gate.call_args_list[0].args[0])
+        self.assertEqual('runtime_policy', op.gate.call_args_list[1].args[0])
+
     def test_run_binary_stream(self):
         target=self.folder/'binary.out'; src=self.folder/'binary.in'; src.write_bytes(bytes(range(256)))
         m.run([sys.executable,'-c','import sys;sys.stdout.buffer.write(sys.stdin.buffer.read())'],input_file=src,target=target)

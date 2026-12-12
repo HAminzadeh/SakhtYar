@@ -8,6 +8,14 @@ Windows PowerShell 5.1، Python 3.9+، Git، Docker Desktop با context محل�
 
 مسیر گزارش و Backup پیش‌فرض: `D:\ChatGPT_Projects\SakhtYar\DatabaseBackups\MigrationLifecycle\<run-id>`؛ فایل dump و SQL نقش‌ها (بدون password hash) حاوی داده/metadata محرمانه هستند؛ ACL پوشه در Windows باید توسط اپراتور محدود شود. آن‌ها را upload، commit یا share نکنید. Backup از DB `sakhtyar` است، نه snapshot کامل cluster یا MinIO؛ برای Disaster Recovery جامع، backup سایر سرویس‌ها و اسرار جداگانه لازم است.
 
+## حالت پیش‌فرض راه‌اندازی Local
+
+در نسخه فعلی، مقدار SAKHTYAR_LOCAL_DB_ADMIN_MODE در application-local.yml به‌صورت پیش‌فرض true است. در این حالت، Backend با کاربر مالک دیتابیس محلی (پیش‌فرض POSTGRES_USER و POSTGRES_PASSWORD در فایل .env.observability.local) متصل می‌شود و بررسی/اعمال ACL نقش sakhtyar_runtime در مسیر Startup کنار گذاشته می‌شود.
+
+این حالت فقط برای پروفایل local و دیتابیس localhost:5432/sakhtyar است. کاربر دیتابیس مالک معمولاً دسترسی مدیریتی کامل دارد؛ بنابراین این تنظیم را برای محیط مشترک، Development یا Production استفاده نکنید. کنترل Backup، Clone، Flyway checksum، هویت کانتینر و مقایسه Schema همچنان فعال می‌ماند.
+
+برای بازگشت به مدل محدود، SAKHTYAR_LOCAL_DB_ADMIN_MODE=false قرار دهید و SAKHTYAR_LOCAL_DB_USER=sakhtyar_runtime و SAKHTYAR_LOCAL_DB_PASSWORD را در تنظیمات محلی تعریف کنید؛ در این حالت سیاست‌های بازبینی‌شده قبلی دوباره اعمال می‌شوند.
+
 ## فرمان‌ها
 
 از ریشه مخزن، در PowerShell:

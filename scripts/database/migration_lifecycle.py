@@ -183,7 +183,11 @@ class Operator:
         self.home.mkdir(parents=True,exist_ok=True,mode=0o700)
         self.work=self.home/(datetime.now().strftime('%Y%m%d-%H%M%S')+'-'+uuid.uuid4().hex[:8]); self.work.mkdir(mode=0o700)
         self.file=self.work/'report.json'; self.role=a.runtime_role or os.environ.get('SAKHTYAR_RUNTIME_DB_USER') or os.environ.get('SPRING_DATASOURCE_USERNAME')
+        self.local_admin_mode = getattr(a, 'local_admin_mode', False) is True
+        require(not self.local_admin_mode or a.mode == 'Startup',
+                'Local database-owner mode is restricted to automatic local Startup')
         self.report['runtime_role']=self.role
+        self.report['local_admin_mode']=self.local_admin_mode
     def save(self): self.file.write_text(json.dumps(self.report,indent=2,ensure_ascii=False),encoding='utf-8')
     def gate(self,k,v): self.report['gates'][k]=v; self.save(); print(f'[Migration] {k}: {v}',flush=True)
     def source(self):
@@ -232,9 +236,12 @@ class Operator:
         self.before=history(self.c,self.owner); self.pending=history_gate(self.before,self.entries); self.before_tables=tables(self.c,self.owner)
         self.report.update(history=self.before,pending=self.pending)
         self.gate('pending_versions',[x['version'] for x in self.pending])
-        self.gate('runtime_role_audit',role_info(self.c,self.owner,self.role) if self.role else 'UNSPECIFIED')
-        if not self.role:
-            self.gate('restricted_login_candidates',query(self.c,self.owner,"SELECT coalesce(jsonb_agg(rolname ORDER BY rolname),'[]'::jsonb) FROM pg_roles WHERE rolcanlogin AND NOT rolsuper AND NOT rolbypassrls AND NOT rolcreaterole AND NOT rolcreatedb AND NOT rolreplication;"))
+        if self.local_admin_mode:
+            self.gate('runtime_role_audit', 'SKIPPED (local database-owner mode)')
+        else:
+            self.gate('runtime_role_audit',role_info(self.c,self.owner,self.role) if self.role else 'UNSPECIFIED')
+            if not self.role:
+                self.gate('restricted_login_candidates',query(self.c,self.owner,"SELECT coalesce(jsonb_agg(rolname ORDER BY rolname),'[]'::jsonb) FROM pg_roles WHERE rolcanlogin AND NOT rolsuper AND NOT rolbypassrls AND NOT rolcreaterole AND NOT rolcreatedb AND NOT rolreplication;"))
         # SQL read-only checks, no role grants or schema mutation.
         if any(e['version']==68 for e in self.pending):
             facts=query(self.c,self.owner,"""SELECT jsonb_build_object('prerequisites',to_regclass('public.builder_profile') IS NOT NULL AND to_regclass('public.construction_case') IS NOT NULL AND to_regclass('public.app_user') IS NOT NULL AND to_regclass('public.project_builder') IS NOT NULL AND to_regprocedure('public.sakhtyar_core_scope_ok(character varying,uuid)') IS NOT NULL,'duplicate_groups',(SELECT count(*) FROM (SELECT lower(national_identifier) FROM public.builder_profile WHERE national_identifier IS NOT NULL GROUP BY 1 HAVING count(*)>1) d));""")
@@ -290,6 +297,9 @@ class Operator:
             result.update(item['tables'])
         return result
     def check_runtime(self,c,u,versions,physical=False,new_tables=None):
+        if self.local_admin_mode:
+            self.gate('runtime_policy', 'SKIPPED (local database-owner mode)')
+            return
         require(bool(self.role),'Runtime role unspecified; use -RuntimeRole with actual restricted application login')
         info=role_info(c,u,self.role); self.gate('runtime_role_'+('clone' if physical else 'database'),info)
         require(restricted(info),'Runtime role is not restricted or lacks read-only history access; DBA review required')
@@ -324,6 +334,11 @@ class Operator:
             self.gate('physical_clone_runtime','PASS (login, grants and limited scope probes; not full E2E)')
         self.gate('runtime_policy','PASS')
     def prepare_role_policy(self):
+        if self.local_admin_mode:
+            self.role_policy_digest = None
+            self.remaining_role_objects = ()
+            self.gate('reviewed_role_policy', 'SKIPPED (local database-owner mode)')
+            return
         import role_lifecycle as r
         require(self.role==r.ROLE,'Use dedicated sakhtyar_runtime and reviewed role policy')
         policy=r.read_policy(self.root); objects=r.catalog(self.c,self.owner)
@@ -351,9 +366,10 @@ class Operator:
                 require(not history_gate(history(c,u),self.entries),'Clone still has pending migrations')
                 new=set(tables(c,u))-set(self.before_tables); self.report['new_tables']=sorted(new)
                 versions=[e['version'] for e in self.pending]
-                import role_lifecycle as r
-                r.apply_pending(self,c,u,versions,new)
-                self.check_runtime(c,u,versions,True,new)
+                if not self.local_admin_mode:
+                    import role_lifecycle as r
+                    r.apply_pending(self,c,u,versions,new)
+                    self.check_runtime(c,u,versions,True,new)
                 migrated_schema=schema_bytes(c,self.owner)
                 self.report['clone_migrated_schema_sha256']=hashlib.sha256(migrated_schema).hexdigest()
                 self.report['clone_migrated_canonical_sha256']=canonical_schema_hash(migrated_schema)
@@ -361,6 +377,10 @@ class Operator:
                 self.gate('clone_migration','PASS')
     def verify_current(self):
         require(not self.pending, 'Pending migrations remain')
+        if self.local_admin_mode:
+            self.gate('runtime_policy', 'SKIPPED (local database-owner mode)')
+            self.gate('schema_history', 'CURRENT')
+            return
         import role_lifecycle as r
         require(self.role == r.ROLE, 'Use dedicated sakhtyar_runtime')
         policy = r.read_policy(self.root)
@@ -400,10 +420,15 @@ class Operator:
             require(bool(self.pending), 'No pending migrations; use Verify')
             quiet(self.c, self.owner)
         if mode == 'Startup':
-            require(self.role == 'sakhtyar_runtime', 'Startup migration requires the dedicated sakhtyar_runtime role')
+            if self.local_admin_mode:
+                require(bool(self.role) and self.role == self.user == self.owner,
+                        'Local database-owner mode requires Spring datasource and Flyway to use the PostgreSQL container owner')
+            else:
+                require(self.role == 'sakhtyar_runtime', 'Startup migration requires the dedicated sakhtyar_runtime role')
             quiet(self.c, self.owner)
         if mode in ('DryRun', 'ApplyDatabase', 'Startup'):
-            self.prepare_role_policy()
+            if not self.local_admin_mode:
+                self.prepare_role_policy()
         self.backup(); self.clone_preflight(mode != 'Clone')
         if mode in ('Clone', 'DryRun'): return
         require(mode in ('ApplyDatabase', 'Startup'), 'Unknown execution mode')
@@ -418,29 +443,35 @@ class Operator:
                 and roles_hash(self.c, self.owner) == self.roles_before,
                 'Live schema/history/role drift since backup')
         quiet(self.c, self.owner)
-        import role_lifecycle as r
-        require(r.digest(r.read_policy(self.root)) == self.role_policy_digest,
-                'Reviewed role policy changed during preflight')
+        if not self.local_admin_mode:
+            import role_lifecycle as r
+            require(r.digest(r.read_policy(self.root)) == self.role_policy_digest,
+                    'Reviewed role policy changed during preflight')
         self.gate('live_apply', 'STARTED; failure requires DBA review, never automatic restore')
         self.fly(self.c, self.password, 'migrate', self.entries[-1]['version'])
         self.fly(self.c, self.password, 'validate')
         require(not history_gate(history(self.c, self.owner), self.entries), 'Live migration history incomplete')
         require(set(tables(self.c, self.owner)) - set(self.before_tables) == set(self.report['new_tables']),
                 'Live new table inventory differs from clone')
-        r.apply_pending(self, self.c, self.owner, [e['version'] for e in self.pending], self.report['new_tables'])
+        if not self.local_admin_mode:
+            import role_lifecycle as r
+            r.apply_pending(self, self.c, self.owner, [e['version'] for e in self.pending], self.report['new_tables'])
         live_schema = schema_bytes(self.c, self.owner)
         post_dir = self.work / 'post-migration-schema'; post_dir.mkdir(exist_ok=True)
         comparison = compare_schema(post_dir, (self.work / 'clone-migrated-schema.private.sql').read_bytes(), live_schema)
         self.gate('post_migration_schema_comparison', comparison)
         require(comparison['matches'], 'Live schema fingerprint differs from migrated clone; do not rerun automatically')
-        self.check_runtime(self.c, self.owner, [e['version'] for e in self.pending], False, self.report['new_tables'])
+        if not self.local_admin_mode:
+            self.check_runtime(self.c, self.owner, [e['version'] for e in self.pending], False, self.report['new_tables'])
+        else:
+            self.gate('runtime_policy', 'SKIPPED (local database-owner mode)')
         if mode == 'Startup':
             self.gate('live_apply', 'PASS; local automatic startup migration completed')
         else:
             self.gate('live_apply', 'PASS; backend restart and UI tests still required')
 
 def main():
-    p=argparse.ArgumentParser(); p.add_argument('--mode',required=True,choices=['Audit','Plan','Backup','Clone','DryRun','ApplyDatabase','Startup','Verify','Report']); p.add_argument('--root',default=str(ROOT)); p.add_argument('--backup-root'); p.add_argument('--runtime-role'); p.add_argument('--approve'); p.add_argument('--check-backend',action='store_true'); a=p.parse_args()
+    p=argparse.ArgumentParser(); p.add_argument('--mode',required=True,choices=['Audit','Plan','Backup','Clone','DryRun','ApplyDatabase','Startup','Verify','Report']); p.add_argument('--root',default=str(ROOT)); p.add_argument('--backup-root'); p.add_argument('--runtime-role'); p.add_argument('--approve'); p.add_argument('--check-backend',action='store_true'); p.add_argument('--local-admin-mode',action='store_true'); a=p.parse_args()
     op=None; lock=None
     try:
         if a.mode=='Report':

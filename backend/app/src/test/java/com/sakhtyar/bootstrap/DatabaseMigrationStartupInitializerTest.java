@@ -29,6 +29,13 @@ class DatabaseMigrationStartupInitializerTest {
         assertDoesNotThrow(() -> DatabaseMigrationStartupInitializer.validate(local()));
     }
 
+    @Test void localAdminModeIsExplicitlyConfigurable() {
+        MockEnvironment env = local();
+        assertFalse(DatabaseMigrationStartupInitializer.localAdminMode(env));
+        env.setProperty("app.database-migration.local-admin-mode", "true");
+        assertTrue(DatabaseMigrationStartupInitializer.localAdminMode(env));
+    }
+
     @Test void developmentAndProductionAreRejected() {
         for (String profile : new String[]{"development", "production"}) {
             MockEnvironment env = local();

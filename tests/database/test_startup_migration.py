@@ -85,6 +85,23 @@ class StartupAdapterTests(unittest.TestCase):
         self.assertIn('--runtime-role', command)
         self.assertEqual('local', self.runner.call_args.args[2]['SAKHTYAR_STARTUP_MIGRATION_PROFILE'])
 
+    def test_local_admin_mode_skips_runtime_policy_review(self):
+        code = startup.execute(self.root, 'local', 'sakhtyar', 'sakhtyar', True,
+                               python='python', runner=self.runner, git_reader=self.git,
+                               local_admin_mode=True)
+        self.assertEqual(0, code)
+        command = self.runner.call_args.args[0]
+        self.assertIn('Startup', command)
+        self.assertIn('--local-admin-mode', command)
+        self.assertIn('sakhtyar', command)
+        self.assertNotIn('DraftClone', command)
+
+    def test_local_admin_mode_requires_datasource_password(self):
+        with self.assertRaisesRegex(startup.StartupGateError, 'requires a local datasource password'):
+            startup.execute(self.root, 'local', 'sakhtyar', 'sakhtyar', False,
+                            runner=self.runner, git_reader=self.git, local_admin_mode=True)
+        self.runner.assert_not_called()
+
     def test_non_local_profile_is_rejected(self):
         with self.assertRaisesRegex(startup.StartupGateError, 'only for the local profile'):
             startup.execute(self.root, 'development', startup.ROLE, startup.ROLE, True,

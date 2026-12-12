@@ -27,6 +27,7 @@ public final class DatabaseMigrationStartupInitializer
         implements ApplicationContextInitializer<ConfigurableApplicationContext> {
 
     private static final String ENABLED = "app.database-migration.startup-enabled";
+    private static final String LOCAL_ADMIN_MODE = "app.database-migration.local-admin-mode";
     private static final String RUNTIME_ROLE = "sakhtyar_runtime";
     private static final Pattern LOCAL_DATABASE_URL = Pattern.compile(
             "^jdbc:postgresql://(?:localhost|127\\.0\\.0\\.1):5432/sakhtyar$",
@@ -37,6 +38,10 @@ public final class DatabaseMigrationStartupInitializer
 
     static boolean enabled(Environment environment) {
         return environment.getProperty(ENABLED, Boolean.class, false);
+    }
+
+    static boolean localAdminMode(Environment environment) {
+        return environment.getProperty(LOCAL_ADMIN_MODE, Boolean.class, false);
     }
 
     static void validate(Environment environment) {
@@ -87,33 +92,53 @@ public final class DatabaseMigrationStartupInitializer
 
         String runtimeUser = environment.getProperty("spring.datasource.username", "");
         String runtimePassword = environment.getProperty("spring.datasource.password", "");
+        boolean localAdminMode = localAdminMode(environment);
+        String migrationRole = localAdminMode ? runtimeUser : RUNTIME_ROLE;
+        if (localAdminMode && (runtimeUser.isBlank() || runtimePassword.isBlank())) {
+            throw new IllegalStateException(
+                    "Local database-owner mode requires the local datasource username and password."
+            );
+        }
         ProcessBuilder builder = new ProcessBuilder(
                 python,
                 "-B",
                 runner.toString(),
                 "--root", root.toString(),
                 "--profile", "local",
-                "--runtime-role", RUNTIME_ROLE,
+                "--runtime-role", migrationRole,
                 "--app-runtime-user", runtimeUser,
                 "--app-runtime-password-present", Boolean.toString(!runtimePassword.isBlank())
         );
+        if (localAdminMode) {
+            builder.command().add("--local-admin-mode");
+        }
         builder.directory(root.toFile());
         // The reviewed lifecycle emits sanitized gates; raw Flyway logs remain private.
         builder.redirectErrorStream(true);
         builder.environment().put("PYTHONUNBUFFERED", "1");
         builder.environment().put("PYTHONIOENCODING", "utf-8");
         builder.environment().put("SAKHTYAR_STARTUP_MIGRATION_PROFILE", "local");
+        if (localAdminMode) {
+            // Keep credentials out of argv and logs; the child uses the same account as Spring.
+            builder.environment().put("SAKHTYAR_FLYWAY_USER", runtimeUser);
+            builder.environment().put("SAKHTYAR_FLYWAY_PASSWORD", runtimePassword);
+        }
 
         System.out.println("[SakhtYar Migration] Local startup migration gate started.");
+        if (localAdminMode) {
+            System.out.println("[SakhtYar Migration] Local database-owner mode: ENABLED; runtime ACL review is bypassed for this local profile.");
+        }
         System.out.println("[SakhtYar Migration] Source: " + root);
         System.out.println("[SakhtYar Migration] Runtime role: " + RUNTIME_ROLE);
         System.out.println("[SakhtYar Migration] Backup and isolated clone are required before live apply.");
 
         // Do not promote a database if the actual application credential cannot log in.
         // Missing first-run policy must still reach the clone-only draft path.
-        if (Files.isRegularFile(root.resolve("scripts/database/runtime_privileges.reviewed.json"))
+        if (localAdminMode) {
+            verifyDatabaseLogin(environment, runtimeUser, runtimePassword);
+        } else if (Files.isRegularFile(root.resolve("scripts/database/runtime_privileges.reviewed.json"))
                 && RUNTIME_ROLE.equals(runtimeUser) && !runtimePassword.isBlank()) {
-            verifyRuntimeLogin(environment, runtimeUser, runtimePassword);
+            verifyDatabaseLogin(environment, runtimeUser, runtimePassword);
         }
         long started = System.nanoTime();
         String outcome = "VERIFIED";
@@ -159,7 +184,7 @@ public final class DatabaseMigrationStartupInitializer
         }
     }
 
-    static void verifyRuntimeLogin(Environment environment, String user, String password) {
+    static void verifyDatabaseLogin(Environment environment, String user, String password) {
         Properties properties = new Properties();
         properties.setProperty("user", user);
         properties.setProperty("password", password);
@@ -170,13 +195,13 @@ public final class DatabaseMigrationStartupInitializer
             try (var statement = connection.prepareStatement("SELECT current_user, session_user, current_database(), has_table_privilege(current_user,'public.flyway_schema_history','SELECT')")) {
                 statement.setQueryTimeout(5);
                 try (var rs = statement.executeQuery()) {
-                    if (!rs.next() || !RUNTIME_ROLE.equals(rs.getString(1)) || !RUNTIME_ROLE.equals(rs.getString(2))
+                    if (!rs.next() || !user.equals(rs.getString(1)) || !user.equals(rs.getString(2))
                             || !"sakhtyar".equals(rs.getString(3)) || !rs.getBoolean(4)) {
-                        throw new IllegalStateException("Runtime JDBC identity/history privilege check failed before migration.");
+                        throw new IllegalStateException("Local JDBC identity/history privilege check failed before migration.");
                     }
                 }
             }
-            System.out.println("[SakhtYar Migration] Actual runtime JDBC login: PASS (read-only)");
+            System.out.println("[SakhtYar Migration] Actual local JDBC login: PASS (read-only)");
         } catch (SQLException ex) {
             throw new IllegalStateException("Runtime JDBC login failed before migration (SQLSTATE=" + ex.getSQLState() + "). Check private runtime credentials.");
         }

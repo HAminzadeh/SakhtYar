@@ -10,11 +10,13 @@ spring:
 
   datasource:
     url: jdbc:postgresql://localhost:5432/${POSTGRES_DB:sakhtyar}
-    username: ${SAKHTYAR_RUNTIME_DB_USER:sakhtyar_runtime}
-    password: ${SAKHTYAR_RUNTIME_DB_PASSWORD:}
+    # Local-only admin mode uses the Compose database owner by default.
+    # Override with SAKHTYAR_LOCAL_DB_USER/PASSWORD when needed.
+    username: ${SAKHTYAR_LOCAL_DB_USER:${POSTGRES_USER:sakhtyar}}
+    password: ${SAKHTYAR_LOCAL_DB_PASSWORD:${POSTGRES_PASSWORD:}}
 
-  # Guarded local startup lifecycle applies only committed reviewed migrations.
-  # Spring Flyway stays disabled; Hibernate validates the resulting schema.
+  # Local startup uses the custom lifecycle; Spring Flyway remains disabled.
+  # Local-admin mode skips runtime ACL review but retains backup/clone/schema checks.
   flyway:
     enabled: false
 
@@ -46,6 +48,8 @@ app:
     minio-console-url: ${SAKHTYAR_MINIO_CONSOLE_URL:http://localhost:19001}
   database-migration:
     startup-enabled: ${APP_DATABASE_MIGRATION_STARTUP_ENABLED:true}
+    # This bypasses runtime-role ACL review only in the isolated local profile.
+    local-admin-mode: ${SAKHTYAR_LOCAL_DB_ADMIN_MODE:true}
     python-executable: ${SAKHTYAR_DATABASE_MIGRATION_PYTHON:python}
 
   storage:
