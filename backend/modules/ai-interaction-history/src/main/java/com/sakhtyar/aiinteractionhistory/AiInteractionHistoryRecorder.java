@@ -18,7 +18,7 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 /**
- * Append-only persistence adapter. It stores redacted message copies and metadata;
+ * Append-only persistence adapter. Phase 3 candidate admits metadata-only copies;
  * token counts and costs remain authoritative in ai_usage_event.
  */
 @Service
@@ -26,12 +26,31 @@ import tools.jackson.databind.ObjectMapper;
 public class AiInteractionHistoryRecorder implements AiInteractionRecorderPort {
     private final JdbcTemplate jdbc;
     private final ObjectMapper objectMapper;
-    private final SensitiveDataRedactor redactor;
+    private volatile HistoryContentPolicy contentPolicy = HistoryContentPolicy.metadataOnly();
 
     public AiInteractionHistoryRecorder(JdbcTemplate jdbc, ObjectMapper objectMapper) {
         this.jdbc = jdbc;
         this.objectMapper = objectMapper;
-        this.redactor = new SensitiveDataRedactor();
+    }
+
+    @org.springframework.beans.factory.annotation.Value("${sakhtyar.ai.interaction-history.message-policy:METADATA_ONLY}")
+    private String messagePolicy = "METADATA_ONLY";
+    @org.springframework.beans.factory.annotation.Value("${sakhtyar.ai.interaction-history.tool-policy:METADATA_ONLY}")
+    private String toolPolicy = "METADATA_ONLY";
+    @org.springframework.beans.factory.annotation.Value("${sakhtyar.ai.interaction-history.feedback-policy:METADATA_ONLY}")
+    private String feedbackPolicy = "METADATA_ONLY";
+    @org.springframework.beans.factory.annotation.Value("${sakhtyar.ai.interaction-history.redacted-retention-days:0}")
+    private int retentionDays;
+
+    @jakarta.annotation.PostConstruct
+    void initializePolicy() {
+        contentPolicy = new HistoryContentPolicy(HistoryContentPolicy.Mode.valueOf(messagePolicy),
+                HistoryContentPolicy.Mode.valueOf(toolPolicy), HistoryContentPolicy.Mode.valueOf(feedbackPolicy), retentionDays);
+        if (contentPolicy.mode(HistoryContentPolicy.Operation.MESSAGE) != HistoryContentPolicy.Mode.METADATA_ONLY
+                || contentPolicy.mode(HistoryContentPolicy.Operation.TOOL) != HistoryContentPolicy.Mode.METADATA_ONLY
+                || contentPolicy.mode(HistoryContentPolicy.Operation.FEEDBACK) != HistoryContentPolicy.Mode.METADATA_ONLY) {
+            throw new IllegalStateException("HISTORY_CONTENT_ADMISSION_NOT_READY");
+        }
     }
 
     @Override
@@ -60,7 +79,7 @@ public class AiInteractionHistoryRecorder implements AiInteractionRecorderPort {
                     (handoff_id, trace_id, request_id, execution_id, parent_agent_code, child_agent_code, outcome, duration_ms, occurred_at)
                     values (?, ?, ?, ?, ?, ?, ?, ?, ?) on conflict (handoff_id) do nothing
                     """, id, event.traceId(), event.requestId(), event.executionId(), safeCode(event.parentAgentCode()),
-                    safeCode(event.agentCode()), safeOutcome(event.outcome()), Math.max(0L, event.durationMs()), event.occurredAt());
+                    safeCode(event.agentCode()), safeOutcome(event.outcome()), Math.max(0L, event.durationMs()), sqlTime(event.occurredAt()));
         }
     }
 
@@ -77,7 +96,7 @@ public class AiInteractionHistoryRecorder implements AiInteractionRecorderPort {
                 """, event.attemptId(), event.traceId(), safeCode(event.agentCode()), safeCode(event.providerCode()),
                 safeModel(event.modelCode()), safeCode(event.routeKind()), event.fallbackUsed(), safeOutcome(event.outcome()),
                 event.usageEventId(), safeFingerprint(event.promptFingerprint()), safeOptionalCode(event.errorCode()),
-                event.startedAt(), event.completedAt(), Math.max(0L, event.latencyMs()));
+                sqlTime(event.startedAt()), sqlTime(event.completedAt()), Math.max(0L, event.latencyMs()));
         String eventKey = "model:" + event.attemptId();
         Map<String, Object> metadata = new LinkedHashMap<>();
         metadata.put("attemptId", event.attemptId());
@@ -96,33 +115,39 @@ public class AiInteractionHistoryRecorder implements AiInteractionRecorderPort {
     public void recordConversationMessage(ConversationMessage event) {
         ensureTrace(event.traceId(), null, event.conversationId(), event.caseId(), event.createdAt());
         String role = "ASSISTANT".equalsIgnoreCase(event.role()) ? "ASSISTANT" : "USER";
-        String redacted = redactor.redactText(event.content());
+        String redacted = contentPolicy.text(HistoryContentPolicy.Operation.MESSAGE, event.content());
         Map<String, Object> metadata = new LinkedHashMap<>();
         metadata.put("messageId", event.messageId());
         metadata.put("conversationId", event.conversationId());
         metadata.put("caseId", event.caseId());
         metadata.put("role", role);
+        addPolicyMetadata(metadata, HistoryContentPolicy.Operation.MESSAGE, event.createdAt());
         insertEvent(event.traceId(), "message:" + event.messageId(), "CONVERSATION_MESSAGE", role,
                 role + "_MESSAGE", null, event.messageId(), "RECORDED", null, event.createdAt(),
-                redacted, sha256(redacted), metadata);
+                redacted, redacted == null ? null : sha256(redacted), metadata);
     }
 
     @Override
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void recordToolCall(ToolCall event) {
         ensureTrace(event.traceId(), null, event.conversationId(), event.caseId(), event.occurredAt());
-        String args = json(redactor.redactMap(event.arguments()));
-        String result = json(redactor.redactMap(event.result()));
+        String args = json(contentPolicy.map(HistoryContentPolicy.Operation.TOOL, event.arguments()));
+        String result = json(contentPolicy.map(HistoryContentPolicy.Operation.TOOL, event.result()));
         jdbc.update("""
                 insert into ai_interaction_tool_call
                 (tool_call_id, trace_id, conversation_id, case_id, agent_code, tool_code, outcome,
-                 duration_ms, arguments_redacted, result_redacted, occurred_at)
-                values (?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb, ?::jsonb, ?)
+                 duration_ms, arguments_redacted, result_redacted, occurred_at, payload_policy, redaction_version, retention_until)
+                values (?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb, ?::jsonb, ?, ?, ?, ?::timestamptz)
                 on conflict (tool_call_id) do nothing
                 """, event.toolCallId(), event.traceId(), event.conversationId(), event.caseId(),
                 safeCode(event.agentCode()), safeCode(event.toolCode()), safeOutcome(event.outcome()),
-                Math.max(0L, event.durationMs()), args, result, event.occurredAt());
-        Map<String, Object> metadata = Map.of("toolCallId", event.toolCallId(), "toolCode", safeCode(event.toolCode()));
+                Math.max(0L, event.durationMs()), args, result, sqlTime(event.occurredAt()),
+                contentPolicy.mode(HistoryContentPolicy.Operation.TOOL).name(), HistoryContentPolicy.VERSION,
+                retentionText(HistoryContentPolicy.Operation.TOOL, event.occurredAt()));
+        Map<String, Object> metadata = new LinkedHashMap<>();
+        metadata.put("toolCallId", event.toolCallId());
+        metadata.put("toolCode", safeCode(event.toolCode()));
+        addPolicyMetadata(metadata, HistoryContentPolicy.Operation.TOOL, event.occurredAt());
         insertEvent(event.traceId(), "tool:" + event.toolCallId(), "TOOL_CALL", "TOOL", safeCode(event.toolCode()),
                 safeOptionalCode(event.agentCode()), event.toolCallId(), safeOutcome(event.outcome()), event.durationMs(),
                 event.occurredAt(), null, null, metadata);
@@ -132,26 +157,46 @@ public class AiInteractionHistoryRecorder implements AiInteractionRecorderPort {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void recordFeedback(Feedback event) {
         ensureTrace(event.traceId(), null, event.conversationId(), event.caseId(), event.createdAt());
-        String comment = redactor.redactText(event.comment());
+        String comment = contentPolicy.text(HistoryContentPolicy.Operation.FEEDBACK, event.comment());
         jdbc.update("""
                 insert into ai_interaction_feedback
-                (feedback_id, trace_id, conversation_id, case_id, rating, category_code, comment_redacted, created_at)
-                values (?, ?, ?, ?, ?, ?, ?, ?) on conflict (feedback_id) do nothing
+                (feedback_id, trace_id, conversation_id, case_id, rating, category_code, comment_redacted, created_at,
+                 payload_policy, redaction_version, retention_until)
+                values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::timestamptz) on conflict (feedback_id) do nothing
                 """, event.feedbackId(), event.traceId(), event.conversationId(), event.caseId(), event.rating(),
-                safeOptionalCode(event.categoryCode()), comment, event.createdAt());
+                safeOptionalCode(event.categoryCode()), comment, sqlTime(event.createdAt()),
+                contentPolicy.mode(HistoryContentPolicy.Operation.FEEDBACK).name(), HistoryContentPolicy.VERSION,
+                retentionText(HistoryContentPolicy.Operation.FEEDBACK, event.createdAt()));
         Map<String, Object> metadata = new LinkedHashMap<>();
         metadata.put("feedbackId", event.feedbackId());
         metadata.put("rating", event.rating());
         metadata.put("category", safeOptionalCode(event.categoryCode()));
+        addPolicyMetadata(metadata, HistoryContentPolicy.Operation.FEEDBACK, event.createdAt());
         insertEvent(event.traceId(), "feedback:" + event.feedbackId(), "USER_FEEDBACK", "USER", "FEEDBACK",
-                null, event.feedbackId(), "RECORDED", null, event.createdAt(), comment, sha256(comment), metadata);
+                null, event.feedbackId(), "RECORDED", null, event.createdAt(), comment, comment == null ? null : sha256(comment), metadata);
+    }
+
+    private static java.time.OffsetDateTime sqlTime(Instant instant) {
+        return instant == null ? null : instant.atOffset(java.time.ZoneOffset.UTC);
+    }
+
+    private String retentionText(HistoryContentPolicy.Operation op, Instant at) {
+        Instant until = contentPolicy.retentionUntil(op, at);
+        return until == null ? null : until.toString();
+    }
+
+    private void addPolicyMetadata(Map<String, Object> metadata, HistoryContentPolicy.Operation op, Instant at) {
+        metadata.put("payloadPolicy", contentPolicy.mode(op).name());
+        metadata.put("redactionVersion", HistoryContentPolicy.VERSION);
+        Instant until = contentPolicy.retentionUntil(op, at);
+        if (until != null) metadata.put("retentionUntil", until.toString());
     }
 
     private void ensureTrace(UUID traceId, UUID requestId, UUID conversationId, UUID caseId, Instant at) {
         jdbc.update("""
                 insert into ai_interaction_trace (trace_id, request_id, conversation_id, case_id, first_seen_at)
                 values (?, ?, ?, ?, ?) on conflict (trace_id) do nothing
-                """, traceId, requestId, conversationId, caseId, at == null ? Instant.now() : at);
+                """, traceId, requestId, conversationId, caseId, sqlTime(at == null ? Instant.now() : at));
     }
 
     private void insertEvent(UUID traceId, String eventKey, String eventType, String actorType, String actorCode,
@@ -161,12 +206,13 @@ public class AiInteractionHistoryRecorder implements AiInteractionRecorderPort {
                 insert into ai_interaction_event
                 (event_id, trace_id, event_key, event_type, actor_type, actor_code, parent_actor_code,
                  related_entity_id, outcome, duration_ms, occurred_at, content_redacted, content_sha256,
-                 metadata_json, created_at)
-                values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb, now())
+                 metadata_json, created_at, payload_policy, redaction_version, retention_until)
+                values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?::jsonb, now(), ?, ?, ?::timestamptz)
                 on conflict (trace_id, event_key) do nothing
                 """, stableId(traceId + ":" + eventKey), traceId, eventKey, eventType, actorType, actorCode,
                 parentActorCode, relatedEntityId, outcome, durationMs == null ? null : Math.max(0L, durationMs),
-                occurredAt == null ? Instant.now() : occurredAt, content, contentHash, json(metadata));
+                sqlTime(occurredAt == null ? Instant.now() : occurredAt), content, contentHash, json(metadata),
+                metadata.getOrDefault("payloadPolicy", "METADATA_ONLY"), HistoryContentPolicy.VERSION, metadata.get("retentionUntil"));
     }
 
     private String json(Map<String, ?> value) {

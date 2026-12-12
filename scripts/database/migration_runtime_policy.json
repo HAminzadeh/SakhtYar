@@ -868,5 +868,43 @@
       "ai_interaction_tool_call": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]},
       "ai_interaction_feedback": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]}
     }
+  },
+  "78": {
+    "review": "V78 additive payload policy columns and metadata indexes. No new tables, grants, or RLS claims. Runtime role and clone checks remain mandatory.",
+    "tables": {
+      "ai_interaction_event": {
+        "privileges": [
+          "SELECT",
+          "INSERT"
+        ],
+        "forbidden": [
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      },
+      "ai_interaction_tool_call": {
+        "privileges": [
+          "SELECT",
+          "INSERT"
+        ],
+        "forbidden": [
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      },
+      "ai_interaction_feedback": {
+        "privileges": [
+          "SELECT",
+          "INSERT"
+        ],
+        "forbidden": [
+          "UPDATE",
+          "DELETE",
+          "TRUNCATE"
+        ]
+      }
+    }
   }
 }

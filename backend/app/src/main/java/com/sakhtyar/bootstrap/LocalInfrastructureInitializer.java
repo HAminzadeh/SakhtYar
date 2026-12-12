@@ -39,13 +39,14 @@ public final class LocalInfrastructureInitializer
         Path projectRoot = findProjectRoot();
         Path composePath = projectRoot.resolve(COMPOSE_FILE);
         DockerCommandRunner docker = new DockerCommandRunner(projectRoot);
-        LocalDockerImageCache cache = new LocalDockerImageCache(projectRoot, docker);
 
         LocalInfrastructureLog.step("============================================================");
         LocalInfrastructureLog.step("SakhtYar local environment bootstrap started");
         LocalInfrastructureLog.step("============================================================");
 
         checkDocker(docker);
+        preparePostgresTestImage(environment, projectRoot);
+        LocalDockerImageCache cache = new LocalDockerImageCache(projectRoot, docker);
         checkImages(docker, cache, composePath);
         long serviceStart = System.nanoTime();
         List<String> services = composeServices(docker, composePath);
@@ -60,6 +61,23 @@ public final class LocalInfrastructureInitializer
         LocalInfrastructureLog.ok("UI (start from IntelliJ npm dev): " + LocalStartupReporter.safeAddress(environment.getProperty("app.local-startup.frontend-url", "http://localhost:5175")));
         LocalInfrastructureLog.ok("Backend configured port: " + environment.getProperty("server.port", "8080"));
         LocalInfrastructureLog.ok("============================================================");
+    }
+
+    /** Auxiliary test dependency: never replace the real database or weaken core startup gates. */
+    private static void preparePostgresTestImage(ConfigurableEnvironment environment, Path projectRoot) {
+        if (environment.matchesProfiles("production", "server", "development", "test")
+                || !environment.getProperty("app.local-infrastructure.postgres-test-image.enabled", Boolean.class, true)) {
+            return;
+        }
+        try {
+            new PostgresTestImageCache(projectRoot).ensure(environment.getProperty(
+                    "app.local-infrastructure.postgres-test-image.allow-pull", Boolean.class, true));
+        } catch (java.io.IOException e) {
+            LocalInfrastructureLog.warn("PostgreSQL test image unavailable; isolated tests remain blocked: " + e.getMessage());
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new IllegalStateException("PostgreSQL test image preparation interrupted", e);
+        }
     }
 
     private void checkDocker(DockerCommandRunner docker) {
