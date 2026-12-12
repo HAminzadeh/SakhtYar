@@ -55,7 +55,7 @@ NORTH_EAST, NORTH_WEST, SOUTH_EAST, SOUTH_WEST.
 - قرارداد => CONTRACT_REVIEW.
 - سازنده مناسب => BUILDER_MATCHING.
 - تحقیق/منابع => RESEARCH.
-- اگر intent مبهم بود PROPERTY_ANALYSIS.
+- اگر intent از نشانه‌های صریح قابل تشخیص نیست، مقدار intent را حدس نزن؛ Java وضعیت NEEDS_INPUT را تعیین می‌کند.
 
 مثال:
 متن:

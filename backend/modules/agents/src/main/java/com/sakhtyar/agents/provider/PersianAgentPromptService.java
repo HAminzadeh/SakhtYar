@@ -22,14 +22,30 @@ public class PersianAgentPromptService {
     }
 
     /**
-     * Uses the latest integrity-verified PRODUCTION version when one exists.
-     * The reviewed classpath prompt remains the deterministic configuration
-     * fallback until an administrator explicitly publishes a database version.
+     * Backward-compatible accessor. The resolved selection is integrity checked.
      */
     public String systemPrompt() {
+        return resolve().content();
+    }
+
+    /**
+     * Resolves the exact prompt version used for an invocation.
+     * Version zero denotes the reviewed classpath fallback, not a DB version.
+     */
+    public PromptSelection resolve() {
         return registry.findProduction(PROMPT_CODE)
-                .map(AiPromptRegistryService.PromptVersion::systemPrompt)
-                .orElse(classpathFallback);
+                .map(version -> new PromptSelection(
+                        version.systemPrompt(),
+                        "DATABASE_PRODUCTION",
+                        version.versionNo(),
+                        version.contentSha256()
+                ))
+                .orElseGet(() -> new PromptSelection(
+                        classpathFallback,
+                        "CLASSPATH_FALLBACK",
+                        0,
+                        AiPromptRegistryService.contentHash(classpathFallback)
+                ));
     }
 
     private String loadPrompt() {
@@ -41,6 +57,19 @@ public class PersianAgentPromptService {
                     "Could not load Persian Agent prompt: " + PROMPT_PATH,
                     ex
             );
+        }
+    }
+
+    public record PromptSelection(
+            String content,
+            String source,
+            int versionNo,
+            String contentSha256
+    ) {
+        public PromptSelection {
+            Objects.requireNonNull(content, "content");
+            Objects.requireNonNull(source, "source");
+            AiPromptRegistryService.verifyContentHash(content, contentSha256);
         }
     }
 }

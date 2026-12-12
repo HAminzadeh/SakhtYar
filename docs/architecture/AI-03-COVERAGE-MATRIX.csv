@@ -1,0 +1,9 @@
+Subphase,Decision,Implementation,Status,Evidence
+AI-03-A,REUSE,Existing 45-role catalog extended with 18 requested-role mappings,IMPLEMENTED,ai03-pre01-role-catalog.json
+AI-03-B,EXTEND,Read-only versioned contract catalog for ten registered Agents,IMPLEMENTED,AgentContractCatalog and GET /api/v1/agents/registry/contracts
+AI-03-C,EXTEND,Persian LangChain4j AiServices behind AiGateway,IMPLEMENTED_PENDING_TEST,PersianAgentAiService and GatewayChatModel
+AI-03-D,EXTEND,Prompt version/hash selection and strict typed output validation,IMPLEMENTED_PENDING_TEST,PersianAgentPromptService and PersianAiParameterPolicy
+AI-03-E,REUSE,Construction/feasibility/financial/material/market deterministic services,REUSED,Existing tools and domain services
+AI-03-F,REUSE,Regulation/legal/contract/matching evidence and services,REUSED,Existing Agents and domain services
+AI-03-G,PARTIAL,Reusable gateway-only ChatModel adapter; task-level shared classifier/summarizer/report APIs deferred,PARTIAL_DEFERRED,GatewayChatModel
+AI-03-H,EXTEND,Contract/golden/failure-boundary/source-evidence tests,IMPLEMENTED_PENDING_TEST,Added JUnit tests; execute Verify mode

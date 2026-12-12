@@ -13,6 +13,7 @@
   <name>SakhtYar AI Runtime</name>
   <description>Provider-neutral chat contracts and isolated LangChain4j adapters</description>
   <dependencies>
+    <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j</artifactId></dependency>
     <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j-ollama</artifactId></dependency>
     <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j-open-ai</artifactId></dependency>
     <dependency><groupId>dev.langchain4j</groupId><artifactId>langchain4j-anthropic</artifactId></dependency>

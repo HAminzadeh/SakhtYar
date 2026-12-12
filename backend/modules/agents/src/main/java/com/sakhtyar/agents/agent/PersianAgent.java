@@ -1,5 +1,7 @@
 package com.sakhtyar.agents.agent;
 
+import com.sakhtyar.agents.core.AgentContracts;
+import com.sakhtyar.agents.core.AgentEvidence;
 import com.sakhtyar.agents.core.AgentExecutionContext;
 import com.sakhtyar.agents.core.AgentIntent;
 import com.sakhtyar.agents.core.AgentRequest;
@@ -9,18 +11,20 @@ import com.sakhtyar.agents.core.AgentType;
 import com.sakhtyar.agents.core.SakhtyarAgent;
 import com.sakhtyar.agents.glossary.PersianGlossaryService;
 import com.sakhtyar.agents.input.PersianInputNormalizer;
-import com.sakhtyar.agents.provider.AiModelProvider;
-import com.sakhtyar.agents.provider.AiGateway;
-import com.sakhtyar.agents.provider.PersianAgentPromptService;
+import com.sakhtyar.agents.provider.PersianAgentAiService;
+import com.sakhtyar.agents.provider.PersianAiParameterPolicy;
 import com.sakhtyar.agents.support.AgentValues;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.springframework.stereotype.Component;
@@ -60,81 +64,17 @@ public class PersianAgent implements SakhtyarAgent {
             "(یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده)\\s*واحد(?:ی)?"
     );
 
-    private static final Set<String> AI_NUMERIC_PARAMETERS = Set.of(
-            "landAreaM2",
-            "frontageM",
-            "passageWidthM",
-            "buildingAreaM2",
-            "constructionYear",
-            "existingFloors",
-            "existingUnits",
-            "parkingSpaces",
-            "basementFloors",
-            "coverageRatio",
-            "allowedResidentialFloors",
-            "commonAreaRatio",
-            "landPricePerM2",
-            "landValue",
-            "constructionCostPerM2",
-            "salePricePerM2",
-            "ownerSharePercent",
-            "permitCost",
-            "demolitionCost",
-            "insuranceCost",
-            "engineeringCost",
-            "financingCost",
-            "otherCosts",
-            "grossConstructionAreaM2",
-            "saleableAreaM2"
-    );
-
-    private static final Set<String> AI_STRING_PARAMETERS = Set.of(
-            "location",
-            "province",
-            "city",
-            "district",
-            "neighborhood",
-            "address",
-            "orientation",
-            "propertyType",
-            "buildingCondition",
-            "cornerPosition",
-            "zoneCode",
-            "landUse",
-            "currencyUnit"
-    );
-
-    private static final Set<String> AI_BOOLEAN_PARAMETERS = Set.of(
-            "hasElevator",
-            "hasParking",
-            "hasBasement",
-            "isCorner",
-            "isVacantLand"
-    );
-
-    private static final Set<String> ORIENTATIONS = Set.of(
-            "NORTH",
-            "SOUTH",
-            "EAST",
-            "WEST",
-            "NORTH_EAST",
-            "NORTH_WEST",
-            "SOUTH_EAST",
-            "SOUTH_WEST"
-    );
+    private static final Set<String> AI_NUMERIC_PARAMETERS = PersianAiParameterPolicy.NUMERIC;
+    private static final Set<String> AI_STRING_PARAMETERS = PersianAiParameterPolicy.TEXT;
+    private static final Set<String> AI_BOOLEAN_PARAMETERS = PersianAiParameterPolicy.BOOLEAN;
+    private static final Set<String> ORIENTATIONS = PersianAiParameterPolicy.ORIENTATIONS;
 
     private final PersianGlossaryService glossary;
-    private final AiGateway aiGateway;
-    private final PersianAgentPromptService promptService;
+    private final PersianAgentAiService aiService;
 
-    public PersianAgent(
-            PersianGlossaryService glossary,
-            AiGateway aiGateway,
-            PersianAgentPromptService promptService
-    ) {
+    public PersianAgent(PersianGlossaryService glossary, PersianAgentAiService aiService) {
         this.glossary = glossary;
-        this.aiGateway = aiGateway;
-        this.promptService = promptService;
+        this.aiService = aiService;
     }
 
     @Override
@@ -162,53 +102,84 @@ public class PersianAgent implements SakhtyarAgent {
         String modelId = null;
         long inputTokens = 0L;
         long outputTokens = 0L;
+        long aiLatencyMs = 0L;
+        boolean aiFallbackUsed = false;
+        String promptSource = "NOT_USED";
+        int promptVersion = 0;
+        String promptSha256 = null;
+        String promptStoredSha256 = null;
+        Map<String, String> recognizedTerms = glossary.recognizedTerms(normalizedText);
 
-        try {
-            var execution = aiGateway.generate(
-                    "PERSIAN",
-                    new AiModelProvider.AiModelRequest(
-                            promptService.systemPrompt(),
-                            normalizedText,
-                            Map.of(
-                                    "existingParameters", request.parameters(),
-                                    "recognizedGlossaryTerms",
-                                    glossary.recognizedTerms(normalizedText)
-                            )
-                    )
-            );
+        if (fallbackIntent != null) {
+            Optional<PersianAgentAiService.Invocation> execution = aiService.extract(
+                    normalizedText, request.parameters(), recognizedTerms);
             if (execution.isPresent()) {
-                AiGateway.GatewayExecution gateway = execution.get();
-                AiModelProvider.AiModelResponse response = gateway.response();
-                providerId = gateway.provider();
-                modelId = response.model();
-                Map<String,Object> aiData=response.structuredData();
-                normalizedParameters.putAll(sanitizeAiParameters(AgentValues.map(aiData.get("parameters"))));
-                AgentIntent aiIntent=parseIntent(AgentValues.text(aiData,"intent"));
-                if(fallbackIntent==AgentIntent.PROPERTY_ANALYSIS && aiIntent!=null) intent=aiIntent;
-                parserMode=gateway.fallbackUsed()?"AI_FALLBACK":"AI_ROUTED";
-                inputTokens=response.inputTokens(); outputTokens=response.outputTokens();
-            } else warnings.add("هیچ Provider اجرایی سالم برای این Agent پیدا نشد؛ تحلیل قواعدی استفاده شد.");
-        } catch (SecurityException | java.util.concurrent.CancellationException ex) {
-            throw ex;
-        } catch (RuntimeException ex) {
-            warnings.add("AI Gateway پاسخ معتبر نداد؛ تحلیل قواعدی جایگزین شد. جزئیات: "+safeMessage(ex));
+                PersianAgentAiService.Invocation invocation = execution.get();
+                normalizedParameters.putAll(sanitizeAiParameters(invocation.output().parameters()));
+                if (fallbackIntent == AgentIntent.PROPERTY_ANALYSIS && invocation.output().intent() != null) {
+                    intent = invocation.output().intent();
+                }
+                parserMode = invocation.fallbackUsed() ? "AI_FALLBACK" : "AI_ROUTED";
+                providerId = invocation.provider();
+                modelId = invocation.model();
+                inputTokens = invocation.inputTokens();
+                outputTokens = invocation.outputTokens();
+                aiLatencyMs = invocation.latencyMs();
+                aiFallbackUsed = invocation.fallbackUsed();
+                promptSource = invocation.promptSource();
+                promptVersion = invocation.promptVersion();
+                promptSha256 = invocation.promptSha256();
+                promptStoredSha256 = invocation.promptStoredSha256();
+            } else {
+                warnings.add("مدل در دسترس نبود یا ورودی از سقف AI عبور کرد؛ تحلیل قواعدی استفاده شد.");
+            }
         }
+
         // Deterministic extraction wins where Java can parse the statement safely.
         normalizedParameters.putAll(deterministicParameters);
 
-        Map<String, String> recognizedTerms =
-                glossary.recognizedTerms(normalizedText);
+        if (intent == null) {
+            LinkedHashMap<String, Object> incomplete = new LinkedHashMap<>();
+            incomplete.put("normalizedText", normalizedText);
+            incomplete.put("normalizedParameters", normalizedParameters);
+            incomplete.put("recognizedTerms", recognizedTerms);
+            incomplete.put("parserMode", parserMode);
+            incomplete.put("confidenceCalibration", "UNKNOWN_UNCALIBRATED");
+            return new AgentResult(
+                    type(),
+                    AgentStatus.NEEDS_INPUT,
+                    "هدف درخواست به‌طور مطمئن قابل تشخیص نیست؛ لطفاً نوع درخواست را مشخص کنید.",
+                    incomplete,
+                    warnings,
+                    List.of("intent"),
+                    0.0d,
+                    Instant.now()
+            );
+        }
+
         LinkedHashMap<String, Object> data = new LinkedHashMap<>();
         data.put("intent", intent.name());
         data.put("normalizedText", normalizedText);
         data.put("normalizedParameters", normalizedParameters);
         data.put("recognizedTerms", recognizedTerms);
         data.put("parserMode", parserMode);
+        data.put("confidenceCalibration", "UN_CALIBRATED_HEURISTIC");
+        data.put("assumptions", List.of(
+                "تمام مقادیر استخراج‌شده ادعای ورودی کاربر هستند و تا اعتبارسنجی سرویس دامنه، تأییدشده محسوب نمی‌شوند."
+        ));
+        data.put("evidence", buildEvidence(request, normalizedParameters, deterministicParameters, promptSha256));
         if (providerId != null) {
             data.put("aiProvider", providerId);
             data.put("aiModel", modelId);
             data.put("aiInputTokens", inputTokens);
             data.put("aiOutputTokens", outputTokens);
+            data.put("aiLatencyMs", aiLatencyMs);
+            data.put("aiFallbackUsed", aiFallbackUsed);
+            data.put("promptCode", "persian-agent-system");
+            data.put("promptSource", promptSource);
+            data.put("promptVersion", promptVersion);
+            data.put("promptSha256", promptSha256);
+            data.put("promptStoredSha256", promptStoredSha256);
         }
 
         double confidence = parserMode.startsWith("AI_")
@@ -336,6 +307,56 @@ public class PersianAgent implements SakhtyarAgent {
         });
 
         return result;
+    }
+
+    private List<AgentEvidence> buildEvidence(
+            AgentRequest request,
+            Map<String, Object> normalizedParameters,
+            Map<String, Object> deterministicParameters,
+            String promptSha256
+    ) {
+        Map<String, Object> explicit = PersianAiParameterPolicy.safeContext(request.parameters());
+        LinkedHashMap<String, Object> fields = new LinkedHashMap<>(explicit);
+        normalizedParameters.forEach(fields::putIfAbsent);
+
+        String sourceRef = request.requestId() == null
+                ? "UNBOUND_REQUEST"
+                : request.requestId().toString();
+        Instant observedAt = Instant.now();
+        ArrayList<AgentEvidence> evidence = new ArrayList<>();
+
+        fields.forEach((field, value) -> {
+            if (!PersianAiParameterPolicy.ALL.contains(field)) {
+                return;
+            }
+
+            String sourceType;
+            String extractor;
+            String sourceVersion;
+            if (explicit.containsKey(field)) {
+                sourceType = "USER_ASSERTED";
+                extractor = "STRUCTURED_INPUT";
+                sourceVersion = "AgentRequest/" + AgentContracts.SCHEMA_VERSION;
+            } else if (deterministicParameters.containsKey(field)) {
+                sourceType = "RULE_EXTRACTION";
+                extractor = "JAVA_RULE";
+                sourceVersion = "PersianInputNormalizer/1.0";
+            } else {
+                sourceType = "MODEL_PROPOSAL";
+                extractor = "LLM_AI_SERVICE";
+                sourceVersion = promptSha256 == null ? "UNKNOWN" : "sha256:" + promptSha256;
+            }
+
+            UUID id = UUID.nameUUIDFromBytes(
+                    (sourceRef + ":" + field).getBytes(StandardCharsets.UTF_8)
+            );
+            evidence.add(new AgentEvidence(
+                    id, field, sourceType, "UNVERIFIED", extractor,
+                    sourceRef, sourceVersion, observedAt
+            ));
+        });
+
+        return List.copyOf(evidence);
     }
 
     private Integer extractExistingCount(
@@ -498,7 +519,10 @@ public class PersianAgent implements SakhtyarAgent {
                 "مشارکت", "صرفه", "سود پروژه", "سهم مالک", "سهم سازنده")) {
             return AgentIntent.PARTNERSHIP_ANALYSIS;
         }
-        return AgentIntent.PROPERTY_ANALYSIS;
+        if (containsAny(text, "ملک", "زمین", "آپارتمان", "ساختمان", "متراژ", "مساحت", "پلاک")) {
+            return AgentIntent.PROPERTY_ANALYSIS;
+        }
+        return null;
     }
 
     private boolean containsAny(String text, String... values) {

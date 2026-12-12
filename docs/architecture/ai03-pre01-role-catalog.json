@@ -282,5 +282,310 @@
       "state": "POTENTIAL_NOT_IMPLEMENTED",
       "newAiPermission": "DENY"
     }
+  ],
+  "reviewedAgainstCommit": "b36f5bc43499ddcaa4187d3d4b3753111db6a88d",
+  "requestedRoleMappings": [
+    {
+      "requestedRole": "Document",
+      "mappedCatalogRoles": [
+        "DOCUMENT_EXTRACTION",
+        "DOCUMENT_CLASSIFICATION"
+      ],
+      "ownerModule": "document",
+      "supportingModules": [
+        "knowledge"
+      ],
+      "executionMode": "HYBRID",
+      "implementationStatus": "PARTIAL_REUSE",
+      "dependency": "AI-04/AI-05",
+      "boundary": "DocumentService owns upload, storage and ACL. AI extraction remains review-only; no automatic publication."
+    },
+    {
+      "requestedRole": "Knowledge Retrieval",
+      "mappedCatalogRoles": [
+        "SOURCE_PROVENANCE",
+        "KNOWLEDGE_CURATOR"
+      ],
+      "ownerModule": "knowledge",
+      "supportingModules": [
+        "document"
+      ],
+      "executionMode": "HYBRID",
+      "implementationStatus": "PARTIAL_REUSE",
+      "dependency": "AI-04",
+      "boundary": "Reuse existing knowledge records and source provenance. RAG/vector retrieval is not enabled by AI-03."
+    },
+    {
+      "requestedRole": "Regulation Compliance",
+      "mappedCatalogRoles": [
+        "REGULATION_EVIDENCE",
+        "URBAN_PLANNING"
+      ],
+      "ownerModule": "regulation",
+      "supportingModules": [
+        "knowledge",
+        "analysis"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "REUSED",
+      "dependency": null,
+      "boundary": "Regulation evidence and rule evaluation remain deterministic. AI must not issue a legal or permit verdict."
+    },
+    {
+      "requestedRole": "Material",
+      "mappedCatalogRoles": [
+        "MATERIAL_SELECTION",
+        "ASSEMBLY_ANALYSIS"
+      ],
+      "ownerModule": "material",
+      "supportingModules": [
+        "assembly",
+        "scenario"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "REUSED",
+      "dependency": null,
+      "boundary": "MaterialService and MaterialPricePolicy own material facts and prices; no LLM-generated quantities or prices."
+    },
+    {
+      "requestedRole": "Market",
+      "mappedCatalogRoles": [
+        "MARKET_MONITOR",
+        "VALUATION_COMPARABLE"
+      ],
+      "ownerModule": "market-intelligence",
+      "supportingModules": [
+        "property"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "REUSED",
+      "dependency": null,
+      "boundary": "Market observations and comparables are sourced from MarketIntelligenceService; LLM may only explain sourced results."
+    },
+    {
+      "requestedRole": "Risk",
+      "mappedCatalogRoles": [
+        "RISK_ASSESSMENT",
+        "PROJECT_RISK"
+      ],
+      "ownerModule": "risk",
+      "supportingModules": [
+        "analysis",
+        "finance"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "DEFERRED",
+      "dependency": "PRODUCT-RISK",
+      "boundary": "The risk module has no production application service at this HEAD. Do not synthesize a risk score."
+    },
+    {
+      "requestedRole": "Scenario",
+      "mappedCatalogRoles": [
+        "SCENARIO_PLANNING",
+        "SENSITIVITY_ANALYSIS"
+      ],
+      "ownerModule": "scenario",
+      "supportingModules": [
+        "material",
+        "assembly"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "REUSED",
+      "dependency": null,
+      "boundary": "ScenarioService and persisted scenario cost snapshots remain the source of truth for scenario calculations."
+    },
+    {
+      "requestedRole": "Negotiation",
+      "mappedCatalogRoles": [
+        "PARTNERSHIP_STRUCTURING",
+        "CONTRACT"
+      ],
+      "ownerModule": "contract",
+      "supportingModules": [
+        "finance",
+        "builder"
+      ],
+      "executionMode": "HYBRID",
+      "implementationStatus": "DEFERRED",
+      "dependency": "AI-05/AI-06",
+      "boundary": "No negotiation workflow is activated. All terms remain proposals and require human approval."
+    },
+    {
+      "requestedRole": "Planning",
+      "mappedCatalogRoles": [
+        "PROJECT_SCHEDULE",
+        "WORKFLOW_COORDINATION"
+      ],
+      "ownerModule": "automation",
+      "supportingModules": [
+        "scenario",
+        "intelligence"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "PARTIAL_REUSE",
+      "dependency": "AI-05",
+      "boundary": "Workflow/DAG execution and scenario foundations exist; a project planning Agent is not implemented."
+    },
+    {
+      "requestedRole": "Report",
+      "mappedCatalogRoles": [
+        "FINANCIAL",
+        "FEASIBILITY",
+        "VALUATION_COMPARABLE"
+      ],
+      "ownerModule": "analysis",
+      "supportingModules": [
+        "finance",
+        "market-intelligence",
+        "knowledge"
+      ],
+      "executionMode": "HYBRID",
+      "implementationStatus": "DEFERRED",
+      "dependency": "AI-03-G",
+      "boundary": "Existing analysis snapshots may be summarized; no general report authoring or publishing Agent is enabled."
+    },
+    {
+      "requestedRole": "Knowledge Extraction/Verification",
+      "mappedCatalogRoles": [
+        "DOCUMENT_EXTRACTION",
+        "SOURCE_PROVENANCE",
+        "KNOWLEDGE_CURATOR"
+      ],
+      "ownerModule": "knowledge",
+      "supportingModules": [
+        "document"
+      ],
+      "executionMode": "HYBRID",
+      "implementationStatus": "PARTIAL_REUSE",
+      "dependency": "AI-04",
+      "boundary": "Knowledge AI import remains review-only. Verification, approval and publication are separate controlled actions."
+    },
+    {
+      "requestedRole": "Due Diligence",
+      "mappedCatalogRoles": [
+        "CASE_ACCESS_REVIEW",
+        "DOCUMENT_EXTRACTION",
+        "CONTRACT",
+        "LEGAL",
+        "REGULATION_EVIDENCE"
+      ],
+      "ownerModule": "casefile",
+      "supportingModules": [
+        "property",
+        "document",
+        "contract",
+        "finance",
+        "regulation",
+        "knowledge"
+      ],
+      "executionMode": "HYBRID",
+      "implementationStatus": "DEFERRED",
+      "dependency": "AI-04/AI-05",
+      "boundary": "Cross-domain due diligence orchestration and checklist ownership are not implemented."
+    },
+    {
+      "requestedRole": "Quality Reviewer",
+      "mappedCatalogRoles": [
+        "PROJECT_QUALITY",
+        "PROJECT_RISK",
+        "SECURITY_REVIEW"
+      ],
+      "ownerModule": "quality",
+      "supportingModules": [
+        "analysis",
+        "scenario"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "PARTIAL_REUSE",
+      "dependency": "AI-03-H",
+      "boundary": "Quality module currently provides QA/E2E controls, not a production quality-review Agent."
+    },
+    {
+      "requestedRole": "Supervisor",
+      "mappedCatalogRoles": [
+        "WORKFLOW_COORDINATION",
+        "AI_GOVERNANCE",
+        "INTENT_ROUTING"
+      ],
+      "ownerModule": "intelligence",
+      "supportingModules": [
+        "agents",
+        "automation"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "PARTIAL_REUSE",
+      "dependency": "AI-05",
+      "boundary": "WorkflowExecutor is a deterministic DAG executor; no AI supervisor authority or Agent-to-Agent direct calls."
+    },
+    {
+      "requestedRole": "User/Admin Copilot",
+      "mappedCatalogRoles": [
+        "INTENT_ROUTING",
+        "AI_GOVERNANCE",
+        "OPERATIONS_MONITOR"
+      ],
+      "ownerModule": "agents",
+      "supportingModules": [
+        "identity",
+        "audit",
+        "web-bff"
+      ],
+      "executionMode": "HYBRID",
+      "implementationStatus": "DEFERRED",
+      "dependency": "AI-05/AI-06",
+      "boundary": "No copilot tool surface is enabled. Every future effectful action requires scoped human approval."
+    },
+    {
+      "requestedRole": "Data Quality",
+      "mappedCatalogRoles": [
+        "SOURCE_PROVENANCE",
+        "DATA_COLLECTION",
+        "PROJECT_QUALITY"
+      ],
+      "ownerModule": "quality",
+      "supportingModules": [
+        "analysis",
+        "knowledge"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "PARTIAL_REUSE",
+      "dependency": "AI-03-H",
+      "boundary": "Lineage and snapshot hashing foundations exist; a complete data-quality rules engine is not implemented."
+    },
+    {
+      "requestedRole": "Cost Estimation",
+      "mappedCatalogRoles": [
+        "COST_ANALYSIS",
+        "FEASIBILITY",
+        "MATERIAL_SELECTION"
+      ],
+      "ownerModule": "analysis",
+      "supportingModules": [
+        "scenario",
+        "material",
+        "finance"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "REUSED",
+      "dependency": null,
+      "boundary": "FeasibilityService and scenario cost snapshots own all numeric calculations. LLM must not invent or calculate costs."
+    },
+    {
+      "requestedRole": "Opportunity Matching",
+      "mappedCatalogRoles": [
+        "MATCHING",
+        "BUILDER_PROFILE",
+        "OWNER_PROFILE"
+      ],
+      "ownerModule": "builder",
+      "supportingModules": [
+        "property",
+        "market-intelligence"
+      ],
+      "executionMode": "DETERMINISTIC",
+      "implementationStatus": "REUSED",
+      "dependency": null,
+      "boundary": "Reuse MatchingAgent and BuilderMatchingService; do not create a duplicate matching Agent."
+    }
   ]
 }

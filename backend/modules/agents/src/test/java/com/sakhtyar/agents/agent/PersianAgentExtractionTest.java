@@ -1,106 +1,90 @@
 package com.sakhtyar.agents.agent;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.anyMap;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import com.sakhtyar.agents.core.AgentExecutionContext;
 import com.sakhtyar.agents.core.AgentRequest;
 import com.sakhtyar.agents.core.AgentResult;
+import com.sakhtyar.agents.core.AgentStatus;
 import com.sakhtyar.agents.glossary.PersianGlossaryService;
-import com.sakhtyar.agents.provider.AiGateway;
-import com.sakhtyar.agents.provider.PersianAgentPromptService;
+import com.sakhtyar.agents.provider.PersianAgentAiService;
 import java.math.BigDecimal;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 class PersianAgentExtractionTest {
 
-    @Test
-    void extractsExplicitPropertyFactsEvenWithoutAiProvider() {
-        PersianGlossaryService glossary = mock(PersianGlossaryService.class);
-        AiGateway aiGateway = mock(AiGateway.class);
-        PersianAgentPromptService promptService =
-                mock(PersianAgentPromptService.class);
+    private final PersianGlossaryService glossary = mock(PersianGlossaryService.class);
+    private final PersianAgentAiService aiService = mock(PersianAgentAiService.class);
+    private final PersianAgent agent = new PersianAgent(glossary, aiService);
 
-        when(aiGateway.generate(anyString(), org.mockito.ArgumentMatchers.any()))
-                .thenReturn(Optional.empty());
+    @BeforeEach
+    void setUp() {
         when(glossary.recognizedTerms(anyString())).thenReturn(Map.of());
+        when(aiService.extract(anyString(), anyMap(), anyMap())).thenReturn(Optional.empty());
+    }
 
-        PersianAgent agent = new PersianAgent(
-                glossary,
-                aiGateway,
-                promptService
+    @Test
+    void extractsPersianPropertyFactsWithDeterministicFallback() {
+        AgentResult result = agent.execute(
+                request("یه ملک ۵۰۰ متری تو پیروزی دارم که برای سال ۱۳۵۰ هست، دو طبقه و جنوبی هست"),
+                mock(AgentExecutionContext.class)
         );
 
-        AgentRequest request = new AgentRequest(
-                UUID.randomUUID(),
-                UUID.randomUUID(),
-                UUID.randomUUID(),
-                "یه ملک ۵۰۰ متری تو پیروزی دارم که برای سال ۱۳۵۰ هست دو طبقه و جنوبی هست",
-                Map.of()
-        );
-
-        AgentExecutionContext context =
-                mock(AgentExecutionContext.class);
-        AgentResult result = agent.execute(request, context);
-
+        assertThat(result.status()).isEqualTo(AgentStatus.SUCCESS);
+        assertThat(result.data()).containsEntry("parserMode", "RULE_FALLBACK");
         @SuppressWarnings("unchecked")
-        Map<String, Object> parameters =
-                (Map<String, Object>) result.data()
-                        .get("normalizedParameters");
-
-        assertThat(parameters.get("landAreaM2"))
-                .isEqualTo(new BigDecimal("500"));
-        assertThat(parameters.get("location"))
-                .isEqualTo("پیروزی");
-        assertThat(parameters.get("constructionYear"))
-                .isEqualTo(new BigDecimal("1350"));
-        assertThat(parameters.get("existingFloors"))
-                .isEqualTo(2);
-        assertThat(parameters.get("orientation"))
-                .isEqualTo("SOUTH");
+        Map<String, Object> parameters = (Map<String, Object>) result.data().get("normalizedParameters");
+        assertThat(parameters)
+                .containsEntry("landAreaM2", new BigDecimal("500"))
+                .containsEntry("location", "پیروزی")
+                .containsEntry("constructionYear", new BigDecimal("1350"))
+                .containsEntry("existingFloors", 2)
+                .containsEntry("orientation", "SOUTH");
+        assertThat(result.data()).containsKey("evidence");
+        assertThat(result.data()).containsKey("assumptions");
     }
 
     @Test
     void doesNotTreatAllowedFloorsAsExistingFloors() {
-        PersianGlossaryService glossary = mock(PersianGlossaryService.class);
-        AiGateway aiGateway = mock(AiGateway.class);
-        PersianAgentPromptService promptService =
-                mock(PersianAgentPromptService.class);
-
-        when(aiGateway.generate(anyString(), org.mockito.ArgumentMatchers.any()))
-                .thenReturn(Optional.empty());
-        when(glossary.recognizedTerms(anyString())).thenReturn(Map.of());
-
-        PersianAgent agent = new PersianAgent(
-                glossary,
-                aiGateway,
-                promptService
-        );
-
-        AgentRequest request = new AgentRequest(
-                UUID.randomUUID(),
-                UUID.randomUUID(),
-                null,
-                "این ملک ۵ طبقه مجاز دارد",
-                Map.of()
-        );
-
         AgentResult result = agent.execute(
-                request,
+                request("ملک ۵ طبقه مجاز دارد"),
                 mock(AgentExecutionContext.class)
         );
 
+        assertThat(result.status()).isEqualTo(AgentStatus.SUCCESS);
         @SuppressWarnings("unchecked")
-        Map<String, Object> parameters =
-                (Map<String, Object>) result.data()
-                        .get("normalizedParameters");
+        Map<String, Object> parameters = (Map<String, Object>) result.data().get("normalizedParameters");
+        assertThat(parameters).doesNotContainKey("existingFloors");
+    }
 
-        assertThat(parameters)
-                .doesNotContainKey("existingFloors");
+    @Test
+    void asksForIntentInsteadOfGuessingForUnclassifiedText() {
+        AgentResult result = agent.execute(
+                request("سلام، یک سوال دارم"),
+                mock(AgentExecutionContext.class)
+        );
+
+        assertThat(result.status()).isEqualTo(AgentStatus.NEEDS_INPUT);
+        assertThat(result.missingFields()).contains("intent");
+        verifyNoInteractions(aiService);
+    }
+
+    private AgentRequest request(String message) {
+        return new AgentRequest(
+                UUID.randomUUID(),
+                UUID.randomUUID(),
+                UUID.randomUUID(),
+                message,
+                Map.of()
+        );
     }
 }

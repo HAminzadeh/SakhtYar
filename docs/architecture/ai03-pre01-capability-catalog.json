@@ -1,6 +1,6 @@
 {
   "baseCommit": "b35a3b18aeb36cf0d043f689f81b2fb437a15834",
-  "note": "Potential catalog proposed here, not executable Registry. Two schema examples only; all 60 disabled; eight base codes are PRE-02 scope. No production authorization.",
+  "note": "Potential catalog proposed here, not executable Registry. All 60 generic AiCapabilityPort capabilities remain disabled. AI-03-C adds one existing-Agent-only LangChain4j AiServices path for PersianAgent through AiGateway; it does not activate a generic capability, MCP tool, RAG, memory, or direct-provider path.",
   "capabilities": [
     {
       "code": "INTENT_DETECTION",
