@@ -13,6 +13,12 @@
   <artifactId>sakhtyar-knowledge</artifactId>
 
   <dependencies>
+    <!-- AI-06: use the existing EmbeddingPort contract in synthetic tests only. -->
+    <dependency>
+      <groupId>com.sakhtyar</groupId>
+      <artifactId>sakhtyar-ai-runtime</artifactId>
+      <scope>test</scope>
+    </dependency>
     <dependency>
       <groupId>com.sakhtyar</groupId>
       <artifactId>sakhtyar-shared-kernel</artifactId>
