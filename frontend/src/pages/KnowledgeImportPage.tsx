@@ -10,6 +10,7 @@ import {
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '../api/client'
 import { KnowledgeArchiveFolderImport } from './KnowledgeArchiveFolderImport'
+import { PublicDocumentIntelligencePanel } from './PublicDocumentIntelligencePanel'
 import { KnowledgeLifecyclePanel } from './KnowledgeLifecyclePanel' // SAKHTYAR_V533_LIFECYCLE
 import { KnowledgeReviewWorkspace, KnowledgePackageScopePicker, KnowledgeScopeSummary } from './KnowledgeReviewWorkspace' // SAKHTYAR_V534_WORKSPACE
 import type { WorkspaceMode } from './KnowledgeReviewWorkspace'
@@ -231,6 +232,7 @@ export function KnowledgeImportPage() {
   const tabs=[
     {key:'lifecycle',label:'مدیریت جامع دانش',children:<KnowledgeLifecyclePanel/>},
     {key:'upload',label:'۱. ساخت دستور و بارگذاری',children:<Space direction="vertical" size="large" style={{width:'100%'}}>
+      <PublicDocumentIntelligencePanel/>
       <Row gutter={[16,16]}>
         <Col xs={24} xl={12}><Card className="sakhtyar-import-step" title={<><ThunderboltOutlined/> ساخت دستور استخراج برای هوش مصنوعی</>}>
           <Typography.Paragraph>نوع منبع را جداگانه انتخاب کن. خروجی قوانین و جزوه‌های آموزشی از هم تفکیک شده و هیچ مطلب آموزشی به‌صورت خودکار حکم قانونی نمی‌شود.</Typography.Paragraph>

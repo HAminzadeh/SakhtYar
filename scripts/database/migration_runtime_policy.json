@@ -913,5 +913,11 @@
       "agent_conversation": {"privileges": ["SELECT", "INSERT", "UPDATE"], "forbidden": ["DELETE", "TRUNCATE"]},
       "agent_message": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]}
     }
+  },
+  "80": {
+    "review": "AI-08 case document review jobs: encrypted draft/review payloads and bounded job metadata. No automatic grants; clone, restricted role, ACL and restore tests required before enablement.",
+    "tables": {
+      "case_document_intelligence_job": {"privileges": ["SELECT", "INSERT", "UPDATE"], "forbidden": ["DELETE", "TRUNCATE"]}
+    }
   }
 }

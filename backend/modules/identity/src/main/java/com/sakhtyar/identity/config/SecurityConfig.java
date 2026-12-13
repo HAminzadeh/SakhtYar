@@ -264,6 +264,7 @@ http
                                 "/api/v1/agents/**"
                         ).hasAuthority("AGENT_USE")
 
+                        .requestMatchers(HttpMethod.POST, "/api/v1/documents/*/intelligence/**").hasAuthority("DOCUMENT_WRITE")
                         .requestMatchers(
                                 HttpMethod.GET,
                                 "/api/v1/documents/**"

@@ -1,4 +1,5 @@
 import { CloudUploadRoundedIcon } from '../../ui/antdIcons'
+import { DocumentIntelligencePanel } from './DocumentIntelligencePanel'
 import {
   Alert,
   Button,
@@ -171,7 +172,7 @@ export function DocumentsPanel({ caseId }: { caseId: string }) {
               >
                 <ListItemText
                   primary={document.originalFilename}
-                  secondary={`${readableSize(document.sizeBytes)} • ${document.uploadedBy}`}
+                  secondary={<><span>{`${readableSize(document.sizeBytes)} • ${document.uploadedBy}`}</span><div style={{marginTop:8}}><DocumentIntelligencePanel key={document.id} documentId={document.id}/></div></>}
                 />
               </ListItem>
             ))}
