@@ -906,5 +906,12 @@
         ]
       }
     }
+  },
+  "79": {
+    "review": "AI-07 candidate: opt-in and revision columns only; existing REAL conversation and message tables. Disposable clone and runtime-role checks required before activation; no new grants.",
+    "tables": {
+      "agent_conversation": {"privileges": ["SELECT", "INSERT", "UPDATE"], "forbidden": ["DELETE", "TRUNCATE"]},
+      "agent_message": {"privileges": ["SELECT", "INSERT"], "forbidden": ["UPDATE", "DELETE", "TRUNCATE"]}
+    }
   }
 }
