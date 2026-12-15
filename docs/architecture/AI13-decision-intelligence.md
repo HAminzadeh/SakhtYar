@@ -1,0 +1,25 @@
+# AI-13 — Decision Intelligence candidate 01
+
+Baseline: `ccb7c2696f11640ce56711def0b2c677b2076f41` (`v2`, HAminzadeh/SakhtYar). Status: **PARTIAL / NO_GO**. No production authorization. No database change.
+
+## Architecture
+`DecisionController` → `DecisionService` (case admission, REAL access, identity/permission recheck, read-only transaction, cooperative 20-second budget, emergency stop) → existing financial, feasibility, regulation and knowledge evidence services → `DecisionEngine` / `DecisionDrafts`. No AI provider or model invocation, cache, database write, contract selection, builder assignment, or external send. The frontend extends the existing ScenarioComparisonPanel; no additional route or menu. Existing scenario tools remain unchanged.
+
+`DecisionContract` version 1.0, rule AI13_MCDA_1. Explicit same-currency option IDs (2–12), maximum project cost and positive weights totaling 100. Criteria: profit, cost (minimize), ROI, margin. Never impute missing metrics. Normalize within eligible alternatives; equal values receive 0.5. Weighted sums, shared ranks for equal scores, and weight sensitivity at +/-20% with renormalization. Report includes explicit constraints, reasons, unknown likelihood/confidence, immutable typed source projections, source IDs, versions, timestamps, canonical SHA-256, separate correlation ID and human review requirement. Hash is reproducibility evidence, not signature or approval. No actual market forecast or financial/legal guarantee. Source calculations are checked with the existing FinancialCalculator. Conservative freshness policy: 30 days; this does not certify current market or legal facts.
+
+## Read-only API
+All paths under `/api/v1/agents/decisions/cases/{caseId}`. Requires AGENT_USE and CASE_READ and existing REAL case admission; denies ROLE_TESTER. The property `sakhtyar.ai.decision.enabled` defaults to false. Do not enable in production; only controlled integration validation after build and security review. Existing agent security matcher is reused. Responses no-store.
+
+- `GET /capability` — feature status and explicit false legal/model/write capabilities.
+- `POST /compare` — version, financialAnalysisIds, currency, maxProjectCost, criteria [{metric,weight}]. No arbitrary client metrics.
+- `POST /scenarios` — version, financialAnalysisId, shocks [{scenario,salePriceChangePercent,sellableAreaChangePercent,constructionCostChangePercent}]. Explicit conservative/base/optimistic shocks, baseline zero, authoritative SensitivityCalculator. Draft only; no new persisted analysis.
+- `POST /negotiation-draft` — version, financialAnalysisId, shares [{allocationId,valuePercent,costPercent}]. Existing allocations only, exact share totals, at most 32 allocations, authoritative FinancialCalculator, before/after net delta. No send, approval or mutation.
+
+## Critical legal gate
+The reviewed RegulationService returns REVIEW_REQUIRED after known-rule success because legal coverage is not certified. Historical COMPLIANT records do not establish current legal coverage. The service deliberately sets coverageCertified=false; this means NO_RANKING for actual production-source alternatives. Numeric historical comparison remains possible subject to source checks. Hypothetical scenario and negotiation outputs are not valid decisions. Do not change the gate to true without a real product-level legal certification workflow and independent verification. Existing rule references and conflicts are checked; current evidence does not establish exhaustive coverage. The product roadmap available in HEAD covers Phase 0–8; separate 40-phase mapping is unverified.
+
+## Limitations and follow-up
+Standalone 42 checks ran against actual FinancialCalculator and SensitivityCalculator Git blobs. JUnit wrapper and nine Mockito admission tests prepared, not run here. TypeScript parser check only; complete Maven reactor, Spring endpoint wiring/serialization, ACL/revocation E2E, browser, regression, actual signed release evidence and PS 5.1 execution remain pending. Market data freshness/verification, time/cashflow/NPV and contractor/contract alternative integration, negotiation UI, scenario UI, Copilot/grounded LLM, persistent authenticated approval/receipt, and all 24 business scenarios are not completed. Existing BuilderMatchingService V2 is unchanged and self-reported. No invented provider calls, legal approval or business data. Decision module remains feature-disabled. No new migration, permissions, model configuration, or dependency version upgrades.
+
+## Operational safety
+Installer only applies source, not a deployment. Use Audit then DryRun then ApplySource and Verify; exact baseline and ZIP hash required. Maven is offline unless explicitly allowed. Frontend needs existing node_modules and Node >=24. Use Rollback with original backup before committing, only when installed bytes remain exact and unstaged. If tests fail, inspect log; do not activate feature. No migration or remote Git operation. AI-12 NO_GO remains authoritative.
