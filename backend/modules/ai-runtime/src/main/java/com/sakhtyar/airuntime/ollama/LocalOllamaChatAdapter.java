@@ -84,6 +84,7 @@ public final class LocalOllamaChatAdapter implements ChatPort {
         }
         String text = response.aiMessage().text();
         if (text == null || text.isBlank()) throw new ChatFailure(ChatFailure.Code.INVALID_RESPONSE);
+        ModelPayloadGuard.text(text);
         if (input.outputMode() != ChatInput.OutputMode.TEXT) validateJson(text, input.outputMode());
         var usage = response.tokenUsage();
         return new ChatResult(text, response.modelName(), usage == null ? null : usage.inputTokenCount(),
@@ -91,6 +92,7 @@ public final class LocalOllamaChatAdapter implements ChatPort {
     }
 
     private void requireAllowed() {
+        RuntimeSafety.requireRunning();
         if (Thread.currentThread().isInterrupted()) throw new ChatFailure(ChatFailure.Code.CANCELLED);
         try { admission.requireAllowed(); }
         catch (RuntimeException ex) { throw new ChatFailure(ChatFailure.Code.POLICY_DENIED); }
@@ -120,10 +122,13 @@ public final class LocalOllamaChatAdapter implements ChatPort {
     private void validateJson(String text, ChatInput.OutputMode mode) {
         try {
             // Read the complete document, rejecting a second JSON value/trailing garbage.
+            ModelPayloadGuard.jsonText(text);
             var reader = mapper.readerFor(JsonNode.class)
-                    .with(tools.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS);
+                    .with(tools.jackson.databind.DeserializationFeature.FAIL_ON_TRAILING_TOKENS)
+                    .with(tools.jackson.databind.DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY);
             JsonNode root = reader.readValue(text);
             if (root == null || !root.isObject()) throw new ChatFailure(ChatFailure.Code.INVALID_RESPONSE);
+            ModelPayloadGuard.result(text,mapper.readValue(text,java.util.Map.class));
             if (mode == ChatInput.OutputMode.PERSIAN_INTENT) {
                 if (!root.path("intent").isTextual() || !INTENTS.contains(root.path("intent").asText())
                         || !root.path("parameters").isObject()

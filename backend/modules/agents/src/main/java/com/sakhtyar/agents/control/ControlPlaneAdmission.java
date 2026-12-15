@@ -17,6 +17,7 @@ public record ControlPlaneAdmission(Authentication authentication,String actor,S
         return new ControlPlaneAdmission(a,a.getName(),Set.copyOf(codes));
     }
     public void recheck(){var current=capture();if(current.authentication()!=authentication||!actor.equals(current.actor())||!authorities.equals(current.authorities()))throw denied();}
+    public String receiptSubject(){StringBuilder s=new StringBuilder();s.append(actor.length()).append(':').append(actor);for(String code:new TreeSet<>(authorities))s.append(code.length()).append(':').append(code);return s.toString();}
     public boolean has(String... permissions){return authorities.containsAll(List.of(permissions));}
     private static AccessDeniedException denied(){return new AccessDeniedException("AI_CONTROL_ACCESS_DENIED");}
 }

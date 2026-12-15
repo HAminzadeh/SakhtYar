@@ -28,13 +28,13 @@ public final class CopilotService {
     public CopilotService(AgentDataAdmission admission,CaseToolService tools,AiModelRegistry models,AuditService audit,
                           @Value("${sakhtyar.ai.copilot.enabled:false}") boolean enabled){this.admission=admission;this.tools=tools;this.models=models;this.audit=audit;this.enabled=enabled;}
     public record Capability(boolean enabled, List<Topic> topics, boolean modelInvoked, boolean writeEnabled) {}
-    public Capability capability(Scope scope,UUID caseId){var owner=owner(scope,caseId);return new Capability(enabled,topics(scope).stream().filter(t->t!=Topic.PROPERTY||owner.permissions().contains("PROPERTY_READ")).sorted().toList(),false,false);}
+    public Capability capability(Scope scope,UUID caseId){var owner=owner(scope,caseId);return new Capability(enabled&&!com.sakhtyar.airuntime.api.RuntimeSafety.stopped(),topics(scope).stream().filter(t->t!=Topic.PROPERTY||owner.permissions().contains("PROPERTY_READ")).sorted().toList(),false,false);}
     public Ticket create(Request r){var owner=active(r.scope(),r.caseId());requireTopic(owner,r.topic());return runs.create(owner,r,digest(r.question()));}
     public void execute(UUID id,Request r){var owner=active(r.scope(),r.caseId());requireTopic(owner,r.topic());
         if(!execution.tryAcquire())throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"COPILOT_BUSY");
         try{runs.execute(owner,id,r,digest(r.question()),()->recheck(owner),()->{recheck(owner);audit.record("COPILOT_RUN",id,"COPILOT_START",Map.of("scope",owner.scope().name(),"readOnly",true,"schemaVersion",VERSION));Answer a=answer(owner,r.topic(),id);recheck(owner);audit.record("COPILOT_RUN",id,"COPILOT_FINISH",Map.of("scope",owner.scope().name(),"readOnly",true,"status",a.status().name()));return a;});}finally{execution.release();}}
     public Page events(UUID id,Scope scope,UUID caseId,int after){var owner=active(scope,caseId);var page=runs.events(owner,id,after);recheck(owner);return page;}
-    public void cancel(UUID id,Scope scope,UUID caseId){runs.cancel(active(scope,caseId),id);}
+    public void cancel(UUID id,Scope scope,UUID caseId){runs.cancel(owner(scope,caseId),id);}
     public void clear(UUID id,Scope scope,UUID caseId){runs.clear(owner(scope,caseId),id);}
     private Answer answer(CopilotRuns.Owner owner,Topic topic,UUID correlation){
         return switch(owner.scope()){
@@ -49,9 +49,9 @@ public final class CopilotService {
             }
         };
     }
-    private CopilotRuns.Owner active(Scope s,UUID id){var o=owner(s,id);if(!enabled)throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"COPILOT_DISABLED");return o;}
+    private CopilotRuns.Owner active(Scope s,UUID id){var o=owner(s,id);if(!enabled||com.sakhtyar.airuntime.api.RuntimeSafety.stopped())throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE,"COPILOT_DISABLED");return o;}
     private static void requireTopic(CopilotRuns.Owner o,Topic topic){if(topic==Topic.PROPERTY&&!o.permissions().contains("PROPERTY_READ"))throw denied();}
-    private void recheck(CopilotRuns.Owner expected){if(Thread.currentThread().isInterrupted()||!enabled||!expected.equals(owner(expected.scope(),expected.caseId())))throw denied();}
+    private void recheck(CopilotRuns.Owner expected){if(Thread.currentThread().isInterrupted()||!enabled||com.sakhtyar.airuntime.api.RuntimeSafety.stopped()||!expected.equals(owner(expected.scope(),expected.caseId())))throw denied();}
     private CopilotRuns.Owner owner(Scope s,UUID id){
         if(s==null||(s==Scope.CASE)!=(id!=null))throw new IllegalArgumentException("COPILOT_SCOPE");
         var a=SecurityContextHolder.getContext().getAuthentication();

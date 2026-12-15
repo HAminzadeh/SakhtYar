@@ -47,8 +47,8 @@ public final class RouteChangeRules {
     }
     public static boolean matches(Stamp expected,Stamp actual){return expected!=null&&expected.equals(actual);}
     public static final class Signer {
-        private final byte[] key; private final Clock clock;
-        public Signer(Clock clock){this.clock=Objects.requireNonNull(clock);key=new byte[32];new SecureRandom().nextBytes(key);}
+        private final byte[] key; private final Clock clock;private final ReviewReceiptBook book;
+        public Signer(Clock clock){this.clock=Objects.requireNonNull(clock);book=new ReviewReceiptBook(clock,4096);key=new byte[32];new SecureRandom().nextBytes(key);}
         public Receipt issue(String actor,Stamp stamp,Config config,String action){
             return issueFor(actor,List.of("ROUTE",stamp.toString(),config.toString(),action));
         }
@@ -56,21 +56,23 @@ public final class RouteChangeRules {
             return verifyFor(actor,List.of("ROUTE",stamp.toString(),config.toString(),action),receipt);
         }
         public Receipt issueFor(String actor,List<String> fields){
-            long expiry=clock.instant().getEpochSecond()+120;return new Receipt(expiry,sign(actor,fields,expiry));
+            long expiry=clock.instant().getEpochSecond()+120;return new Receipt(expiry,book.issue(expiry,nonce->sign(actor,fields,expiry,nonce)));
         }
         public boolean verifyFor(String actor,List<String> fields,Receipt receipt){
-            if(receipt==null||receipt.signature()==null||!receipt.signature().matches("[0-9a-f]{64}"))return false;
-            long now=clock.instant().getEpochSecond();
-            if(receipt.expiresAt()<=now||receipt.expiresAt()>now+120)return false;
-            return MessageDigest.isEqual(receipt.signature().getBytes(StandardCharsets.US_ASCII),
-                    sign(actor,fields,receipt.expiresAt()).getBytes(StandardCharsets.US_ASCII));
+            return check(actor,fields,receipt,false);
         }
-        private String sign(String actor,List<String> fields,long expiry){
+        public boolean consume(String actor,Stamp stamp,Config config,String action,Receipt receipt){return consumeFor(actor,List.of("ROUTE",stamp.toString(),config.toString(),action),receipt);}
+        public boolean consumeFor(String actor,List<String> fields,Receipt receipt){return check(actor,fields,receipt,true);}
+        private boolean check(String actor,List<String> fields,Receipt receipt,boolean consume){
+            if(receipt==null)return false;
+            return book.check(receipt.signature(),receipt.expiresAt(),nonce->MessageDigest.isEqual(receipt.signature().getBytes(StandardCharsets.US_ASCII),sign(actor,fields,receipt.expiresAt(),nonce).getBytes(StandardCharsets.US_ASCII)),consume);
+        }
+        private String sign(String actor,List<String> fields,long expiry,String nonce){
             try {
                 var mac=Mac.getInstance("HmacSHA256");mac.init(new SecretKeySpec(key,"HmacSHA256"));
                 // Record fields are constrained scalars. Length prefixes remove delimiter ambiguity.
                 StringBuilder data=new StringBuilder();
-                var parts=new ArrayList<>(List.of("AI11_REVIEW_V1",actor,Long.toString(expiry)));parts.addAll(fields);
+                var parts=new ArrayList<>(List.of("AI12_REVIEW_V2",actor,Long.toString(expiry),nonce));parts.addAll(fields);
                 for(String part:parts)
                     data.append(part.length()).append(':').append(part);
                 return HexFormat.of().formatHex(mac.doFinal(data.toString().getBytes(StandardCharsets.UTF_8)));

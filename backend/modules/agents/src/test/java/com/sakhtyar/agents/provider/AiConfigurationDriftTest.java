@@ -18,7 +18,7 @@ class AiConfigurationDriftTest {
     private final Map<String,Object> model=Map.of("provider_id",UUID.randomUUID(),"model_id",UUID.randomUUID(),"provider_model_id","synthetic","provider_enabled",true,"model_enabled",true,"environment","LOCAL","lifecycle_status","ACTIVE","supports_json",true);
     private AiGateway gateway;
     @BeforeEach void setup(){
-      SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("synthetic","",List.of(new SimpleGrantedAuthority("ROLE_USER"))));
+      SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("synthetic","",List.of(new SimpleGrantedAuthority("ROLE_USER"),new SimpleGrantedAuthority("AGENT_USE"))));
       when(p.providerId()).thenReturn("ollama");when(backup.providerId()).thenReturn("backup");when(p.modelId()).thenReturn("synthetic");
       when(p.routingProfile()).thenReturn(Optional.of(new AiRoutingPolicy.RuntimeProfile("synthetic",URI.create("http://127.0.0.1:11434"),4096,128,1000,true,false,false)));
       when(p.available()).thenReturn(true);when(p.generate(request)).thenReturn(response);

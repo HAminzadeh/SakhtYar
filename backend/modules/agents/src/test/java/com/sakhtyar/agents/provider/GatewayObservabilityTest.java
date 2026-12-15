@@ -22,7 +22,7 @@ class GatewayObservabilityTest {
     private final SimpleMeterRegistry meters=new SimpleMeterRegistry();
     private AiGateway gateway;
     @BeforeEach void setup(){
-        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("synthetic","",List.of(new SimpleGrantedAuthority("ROLE_USER"))));
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("synthetic","",List.of(new SimpleGrantedAuthority("ROLE_USER"),new SimpleGrantedAuthority("AGENT_USE"))));
         for(var p:List.of(primary,backup)){
             String name=p==primary?"ollama":"backup";
             when(p.providerId()).thenReturn(name);when(p.modelId()).thenReturn("synthetic");

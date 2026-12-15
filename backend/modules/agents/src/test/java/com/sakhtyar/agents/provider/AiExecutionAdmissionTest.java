@@ -21,7 +21,7 @@ class AiExecutionAdmissionTest {
     private AiGateway gateway;
 
     private static void authenticate(String name, String... roles) {
-        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(name, "", Arrays.stream(roles).map(SimpleGrantedAuthority::new).toList()));
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(name, "", java.util.stream.Stream.concat(Arrays.stream(roles),java.util.stream.Stream.of("AGENT_USE")).distinct().map(SimpleGrantedAuthority::new).toList()));
     }
     @BeforeEach void setup() {
         authenticate("caller", "ROLE_USER");

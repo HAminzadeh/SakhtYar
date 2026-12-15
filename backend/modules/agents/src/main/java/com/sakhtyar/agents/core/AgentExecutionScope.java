@@ -29,6 +29,7 @@ final class AgentExecutionScope {
     private void checkThread(){
         if(Thread.currentThread()!=owner)throw denied();
         if(invalid)throw denied();
+        if(com.sakhtyar.airuntime.api.RuntimeSafety.stopped()){invalid=true;results.clear();throw denied();}
         if(Thread.currentThread().isInterrupted()){invalid=true;results.clear();throw new CancellationException("AGENT_CANCELLED");}
         if(System.nanoTime()-started>=MAX_NANOS){invalid=true;results.clear();throw new CancellationException("AGENT_EXECUTION_EXPIRED");}
     }

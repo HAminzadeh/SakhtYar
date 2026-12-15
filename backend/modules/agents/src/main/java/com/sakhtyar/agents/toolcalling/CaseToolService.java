@@ -69,7 +69,7 @@ public final class CaseToolService {
         }
         private void same(ToolExecutionPipeline.Binding b){var auth=current();if(auth!=b.authentication()||!b.actor().equals(auth.getName())||!b.permissions().equals(codes(auth)))throw denied();}
         private String actor(UUID id){try{return admission.requireCase(id);}catch(ResponseStatusException|org.springframework.security.access.AccessDeniedException ex){throw denied();}}
-        private static Authentication current(){var a=SecurityContextHolder.getContext().getAuthentication();if(a==null||!a.isAuthenticated()||a.getName()==null||a.getName().isBlank()||a.getAuthorities()==null||a instanceof org.springframework.security.authentication.AnonymousAuthenticationToken)throw denied();return a;}
+        private static Authentication current(){if(com.sakhtyar.airuntime.api.RuntimeSafety.stopped())throw denied();var a=SecurityContextHolder.getContext().getAuthentication();if(a==null||!a.isAuthenticated()||a.getName()==null||a.getName().isBlank()||a.getAuthorities()==null||a instanceof org.springframework.security.authentication.AnonymousAuthenticationToken)throw denied();return a;}
         private static Set<String> codes(Authentication a){var codes=new HashSet<String>();for(var g:a.getAuthorities()){if(g==null||g.getAuthority()==null||g.getAuthority().isBlank())throw denied();codes.add(g.getAuthority());}return Set.copyOf(codes);}
         private static SecurityException denied(){return new SecurityException("TOOL_ACCESS_DENIED");}
     }

@@ -17,6 +17,7 @@ public final class McpAdmission {
     @FunctionalInterface public interface Guard { Binding current(); }
     public static void require(Binding expected,Binding actual,Instant now,boolean network){
         if(Thread.currentThread().isInterrupted())throw fail(Code.CANCELLED);
+        if(com.sakhtyar.airuntime.api.RuntimeSafety.stopped())throw fail(Code.DISABLED);
         if(expected==null||actual==null||!expected.equals(actual)||now==null||!now.isBefore(expected.expiresAt())||expected.workspace()!=Workspace.PRODUCT)throw fail(Code.DENIED);
         if(expected.scope()==Scope.REAL)throw fail(Code.DISABLED);
         if(network && expected.scope()!=Scope.LOCAL_FIXTURE)throw fail(Code.DENIED);

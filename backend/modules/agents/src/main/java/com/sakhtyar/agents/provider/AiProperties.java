@@ -15,7 +15,7 @@ public class AiProperties {
     private String provider = "ollama";
 
     public boolean isEnabled() {
-        return enabled;
+        return enabled && !com.sakhtyar.airuntime.api.RuntimeSafety.stopped();
     }
 
     public void setEnabled(boolean enabled) {

@@ -29,20 +29,20 @@ public class RouteGovernanceService {
     @Transactional(readOnly=true,timeout=5)
     public Preview preview(Stamp expected,Config config){
         var admission=ControlPlaneAdmission.capture();validate(config);var before=read(config.agentCode(),false);check(expected,before);
-        admission.recheck();return new Preview(before,config,signer.issue(admission.actor(),expected,config,"CHANGE"),"CHANGE");
+        admission.recheck();return new Preview(before,config,signer.issue(admission.receiptSubject(),expected,config,"CHANGE"),"CHANGE");
     }
     @Transactional(timeout=8)
     public Result apply(Change change){
         var admission=ControlPlaneAdmission.capture();
         if(change==null||!change.confirmed()||change.expected()==null||change.config()==null||!Set.of("CHANGE","UNDO").contains(Objects.toString(change.action(),"")))throw bad();
         Config config=change.config();validate(config);
-        if(!signer.verify(admission.actor(),change.expected(),config,change.action(),change.receipt()))throw conflict("AI_ROUTE_REVIEW_EXPIRED_OR_CHANGED");
+        if(!signer.verify(admission.receiptSubject(),change.expected(),config,change.action(),change.receipt()))throw conflict("AI_ROUTE_REVIEW_EXPIRED_OR_CHANGED");
         // Serializes case-insensitive create/update; SELECT/INSERT/UPDATE grants already reviewed in V75.
         jdbc.execute("lock table ai_agent_route in share row exclusive mode");
         Snapshot before=read(config.agentCode(),true);check(change.expected(),before);
         // Repeat catalog validation while transaction is active; row share locks prevent concurrent provider/model edits.
         validateTargets(config,true);admission.recheck();
-        if(!signer.verify(admission.actor(),change.expected(),config,change.action(),change.receipt()))throw conflict("AI_ROUTE_REVIEW_EXPIRED_OR_CHANGED");
+        if(!signer.consume(admission.receiptSubject(),change.expected(),config,change.action(),change.receipt()))throw conflict("AI_ROUTE_REVIEW_EXPIRED_OR_CHANGED");
         UUID id=before.stamp().routeId();
         if(id==null){id=UUID.randomUUID();jdbc.update("""
             insert into ai_agent_route(id,agent_code,primary_provider_id,primary_model_id,fallback_provider_id,fallback_model_id,
@@ -66,7 +66,7 @@ public class RouteGovernanceService {
         admission.recheck();
         // A new route cannot be deleted by runtime. An old unsafe configuration is not offered for restore.
         Preview undo=null;
-        if(before.config()!=null){try{before.config().validate();undo=new Preview(after,before.config(),signer.issue(admission.actor(),after.stamp(),before.config(),"UNDO"),"UNDO");}catch(IllegalArgumentException ignored){/* prior route violates current policy */}}
+        if(before.config()!=null){try{before.config().validate();undo=new Preview(after,before.config(),signer.issue(admission.receiptSubject(),after.stamp(),before.config(),"UNDO"),"UNDO");}catch(IllegalArgumentException ignored){/* prior route violates current policy */}}
         return new Result(after,undo);
     }
     private void validate(Config c){

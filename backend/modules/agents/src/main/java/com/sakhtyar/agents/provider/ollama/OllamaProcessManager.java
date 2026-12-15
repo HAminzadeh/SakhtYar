@@ -343,14 +343,12 @@ public class OllamaProcessManager implements SmartLifecycle {
             try (BufferedReader reader = new BufferedReader(
                     new InputStreamReader(target.getInputStream(), StandardCharsets.UTF_8)
             )) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    LOG.log(System.Logger.Level.DEBUG, "[ollama] {0}", line);
-                }
+                char[] discard=new char[4096];
+                while (reader.read(discard)!=-1) { /* drain without copying daemon payloads into shared logs */ }
             } catch (IOException ex) {
                 if (target.isAlive()) {
                     LOG.log(System.Logger.Level.WARNING,
-                            "Could not read Ollama process output: {0}", ex.getMessage());
+                            "Could not read Ollama process output: {0}", ex.getClass().getSimpleName());
                 }
             }
         }, "sakhtyar-ollama-log");

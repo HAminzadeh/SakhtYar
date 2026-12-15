@@ -36,10 +36,10 @@ public final class OllamaRuntimeBridge {
                 Math.max(512,ollama.getContextLength()),Math.max(32,ollama.getMaxPredictTokens()),Math.max(1,ollama.getNumBatch()),
                 Math.max(1,tuner.numThreads()),ollama.isUseMmap(),parseKeepAlive(ollama.getKeepAlive()),ollama.isThink(),
                 Duration.ofSeconds(Math.max(5,ollama.getTimeoutSeconds())));
-        port=new LocalOllamaChatAdapter(settings,this::requireAdmission);
+        port=new LocalOllamaChatAdapter(settings,()->{com.sakhtyar.agents.provider.ModelInvocationPermit.requireClaimed();requireAdmission();});
     }
     public boolean legacyAllowed() { return legacy; }
-    public boolean globalEnabled() { return ai.isEnabled(); }
+    public boolean globalEnabled() { return ai.isEnabled() && !legacy && attested && ollama.isNoCloud(); }
     public void requireGlobalEnabled() { if (!globalEnabled()) throw new SecurityException("AI_DISABLED"); }
     void requireAdmission() {
         requireGlobalEnabled();
@@ -55,6 +55,7 @@ public final class OllamaRuntimeBridge {
         return LocalOllamaHealth.available(settings,this::requireAdmission);
     }
     public ChatResult chat(String system,String user) {
+        com.sakhtyar.agents.provider.ModelInvocationPermit.beginTransport();
         requireAdmission();
         if (port==null) throw new SecurityException("AI_LOCAL_ADMISSION_DENIED");
         if (!LocalOllamaHealth.available(settings,this::requireAdmission))

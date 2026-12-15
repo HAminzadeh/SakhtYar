@@ -45,6 +45,8 @@ jobs:
       - name: TypeScript and Vite build
         working-directory: frontend
         run: npm run build
+      - name: AI-12 release evidence self-tests (synthetic only)
+        run: node --test tests/ai12/release-gate.test.mjs
   golden-and-compose:
     runs-on: ubuntu-latest
     steps:
@@ -83,6 +85,8 @@ jobs:
           GRAFANA_ADMIN_USER: admin
           GRAFANA_ADMIN_PASSWORD: ci-only-grafana
         run: docker compose -f docker-compose.yml config --quiet
+      - name: AI-12 scoped secret scan
+        run: python3 scripts/security/ai12_secret_scan.py --root .
       - name: Validate Flyway naming and ordering
         run: python scripts/testing/validate_migrations.py
       - name: Test database migration lifecycle safety contracts
@@ -129,6 +133,7 @@ jobs:
           docker exec -i sakhtyar-ci-db psql -X -U sakhtyar -d sakhtyar -v ON_ERROR_STOP=1 < scripts/testing/ai_financial_ledger_smoke.sql
           docker exec -i sakhtyar-ci-db psql -X -U sakhtyar -d sakhtyar -v ON_ERROR_STOP=1 < scripts/testing/ai_route_revision_smoke.sql
           python3 scripts/testing/ai_financial_ledger_concurrency.py
+          docker exec -i sakhtyar-ci-db psql -X -U sakhtyar -d sakhtyar -v ON_ERROR_STOP=1 < scripts/testing/ai12_prompt_revision_smoke.sql
       - name: Database logs on failure
         if: failure()
         run: docker logs sakhtyar-ci-db || true

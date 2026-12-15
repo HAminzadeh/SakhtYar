@@ -114,6 +114,7 @@ public class OllamaAiModelProvider implements AiModelProvider {
 
     @Override
     public AiModelResponse generate(AiModelRequest request) {
+        com.sakhtyar.agents.provider.ModelInvocationPermit.claim(this,request);
         if (!realLocalCaller()) {
             throw new SecurityException("AI_LOCAL_ADMISSION_DENIED");
         }
@@ -213,7 +214,8 @@ public class OllamaAiModelProvider implements AiModelProvider {
                 || auth instanceof org.springframework.security.authentication.AnonymousAuthenticationToken
                 || auth.getName()==null || auth.getName().isBlank() || auth.getAuthorities()==null
                 || auth.getAuthorities().stream().anyMatch(a->a==null || a.getAuthority()==null || "ROLE_TESTER".equals(a.getAuthority()))
-                || Thread.currentThread().isInterrupted() || properties==null) return false;
+                || auth.getAuthorities().stream().noneMatch(a->"AGENT_USE".equals(a.getAuthority())||"ROLE_ADMIN".equals(a.getAuthority()))
+                || Thread.currentThread().isInterrupted() || properties==null || runtimeBridge==null || !runtimeBridge.globalEnabled()) return false;
         var profile=routingProfile().orElse(null);
         return profile!=null && com.sakhtyar.agents.provider.AiRoutingPolicy.loopback(profile.endpoint())
                 && !profile.model().toLowerCase(java.util.Locale.ROOT).contains("cloud");

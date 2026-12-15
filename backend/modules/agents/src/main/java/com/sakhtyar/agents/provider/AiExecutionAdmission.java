@@ -9,6 +9,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 
 /** Request-local guard for the synchronous Gateway. Not a case ACL or session revocation service. */
 final class AiExecutionAdmission {
+    private final Thread owner=Thread.currentThread();
     private final Authentication authentication;
     private final String name;
     private final Set<String> authorities;
@@ -39,7 +40,13 @@ final class AiExecutionAdmission {
         return new AiExecutionAdmission(auth, name, Set.copyOf(codes));
     }
 
+    void requireModelUse() {
+        requireUnchanged();
+        if(!authorities.contains("AGENT_USE")&&!authorities.contains("ROLE_ADMIN"))throw denied();
+    }
+
     void requireUnchanged() {
+        if(Thread.currentThread()!=owner)throw denied();
         AiExecutionAdmission current = capture();
         if (current.authentication != authentication || !name.equals(current.name)
                 || !authorities.equals(current.authorities)) {

@@ -26,7 +26,7 @@ class Ai01GatewayAdmissionTest {
 
     private AiGateway gateway() {
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
-                "synthetic-user", "", List.of(new SimpleGrantedAuthority("ROLE_USER"))));
+                "synthetic-user", "", List.of(new SimpleGrantedAuthority("ROLE_USER"),new SimpleGrantedAuthority("AGENT_USE"))));
         when(primary.providerId()).thenReturn("ollama");
         when(backup.providerId()).thenReturn("backup");
         when(primary.modelId()).thenReturn("synthetic-model");

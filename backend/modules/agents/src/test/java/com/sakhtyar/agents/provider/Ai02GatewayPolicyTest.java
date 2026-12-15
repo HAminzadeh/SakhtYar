@@ -20,7 +20,7 @@ class Ai02GatewayPolicyTest {
     private final AiModelProvider.AiModelRequest request=new AiModelProvider.AiModelRequest("synthetic","synthetic",Map.of());
     private final AiModelProvider.AiModelResponse response=new AiModelProvider.AiModelResponse("{}",Map.of(),"synthetic",1,1);
     private AiGateway gateway;
-    static void authenticate(){SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("synthetic","",List.of(new SimpleGrantedAuthority("ROLE_USER"))));}
+    static void authenticate(){SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken("synthetic","",List.of(new SimpleGrantedAuthority("ROLE_USER"),new SimpleGrantedAuthority("AGENT_USE"))));}
     @BeforeEach void setup(){authenticate();for(var p:List.of(primary,backup)){
         when(p.providerId()).thenReturn(p==primary?"ollama":"backup");when(p.modelId()).thenReturn("synthetic");
         when(p.routingProfile()).thenReturn(Optional.of(new AiRoutingPolicy.RuntimeProfile("synthetic",URI.create("http://127.0.0.1:11434"),4096,128,1000,true,false,false)));

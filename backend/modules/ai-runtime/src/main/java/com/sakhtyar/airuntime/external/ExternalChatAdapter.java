@@ -27,15 +27,21 @@ public final class ExternalChatAdapter implements ChatPort {
             "BUILDABILITY_ANALYSIS","CONTRACT_REVIEW","BUILDER_MATCHING","RESEARCH");
     private final ExternalModelSettings settings;
     private final ExternalEgressAdmission approval;
+    private final boolean productionTransport;
     private final Function<String,String> secretLookup;
     private final Function<Runnable,HttpClientBuilder> transport;
     private final ObjectMapper mapper=new ObjectMapper();
     public ExternalChatAdapter(ExternalModelSettings settings, ExternalEgressAdmission approval) {
-        this(settings,approval,System::getenv,check->new PinnedChatHttpBuilder(settings.chatUri(),settings.timeout(),check));
+        this(settings,approval,System::getenv,check->new PinnedChatHttpBuilder(settings.chatUri(),settings.timeout(),check),true);
     }
     // Package-private synthetic transport seam; never wired from Spring, HTTP, or model output.
     ExternalChatAdapter(ExternalModelSettings settings,ExternalEgressAdmission approval,Function<String,String> secretLookup,
             Function<Runnable,HttpClientBuilder> transport) {
+        this(settings,approval,secretLookup,transport,false);
+    }
+    private ExternalChatAdapter(ExternalModelSettings settings,ExternalEgressAdmission approval,Function<String,String> secretLookup,
+            Function<Runnable,HttpClientBuilder> transport,boolean productionTransport) {
+        this.productionTransport=productionTransport;
         this.settings=Objects.requireNonNull(settings); this.approval=Objects.requireNonNull(approval);
         this.secretLookup=Objects.requireNonNull(secretLookup); this.transport=Objects.requireNonNull(transport);
     }
@@ -73,6 +79,7 @@ public final class ExternalChatAdapter implements ChatPort {
             throw new ChatFailure(ChatFailure.Code.OUTPUT_LIMIT);
         String text=response.aiMessage().text();
         if (text==null || text.isBlank()) throw new ChatFailure(ChatFailure.Code.INVALID_RESPONSE);
+        ModelPayloadGuard.text(text);
         validate(text,input.outputMode());
         var usage=response.tokenUsage();
         return new ChatResult(text,response.modelName()==null?settings.model():response.modelName(),
@@ -80,7 +87,8 @@ public final class ExternalChatAdapter implements ChatPort {
     }
     private void check(ChatInput input) {
         if (Thread.currentThread().isInterrupted()) throw new ChatFailure(ChatFailure.Code.CANCELLED);
-        if (!settings.enabled()) throw new ChatFailure(ChatFailure.Code.POLICY_DENIED);
+        RuntimeSafety.requireRunning();
+        if (productionTransport || !settings.enabled()) throw new ChatFailure(ChatFailure.Code.POLICY_DENIED);
         try { approval.requireAllowed(settings,input); }
         catch (RuntimeException ex) { throw new ChatFailure(ChatFailure.Code.POLICY_DENIED); }
     }
@@ -100,8 +108,10 @@ public final class ExternalChatAdapter implements ChatPort {
     private void validate(String text,ChatInput.OutputMode mode) {
         if (mode==ChatInput.OutputMode.TEXT) return;
         try {
-            JsonNode root=mapper.readerFor(JsonNode.class).with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).readValue(text);
+            ModelPayloadGuard.jsonText(text);
+            JsonNode root=mapper.readerFor(JsonNode.class).with(DeserializationFeature.FAIL_ON_TRAILING_TOKENS).with(DeserializationFeature.FAIL_ON_READING_DUP_TREE_KEY).readValue(text);
             if (root==null || !root.isObject()) throw new ChatFailure(ChatFailure.Code.INVALID_RESPONSE);
+            ModelPayloadGuard.result(text,mapper.readValue(text,java.util.Map.class));
             if (mode==ChatInput.OutputMode.PERSIAN_INTENT && (!root.path("intent").isTextual()
                     || !INTENTS.contains(root.path("intent").asText()) || !root.path("parameters").isObject()
                     || (root.has("normalizedText") && !root.path("normalizedText").isTextual())

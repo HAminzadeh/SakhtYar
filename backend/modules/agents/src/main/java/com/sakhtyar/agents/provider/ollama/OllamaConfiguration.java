@@ -18,6 +18,9 @@ public class OllamaConfiguration {
             @Override
             protected void prepareConnection(java.net.HttpURLConnection connection,String method) throws java.io.IOException {
                 java.net.URL endpoint=connection.getURL();
+                com.sakhtyar.airuntime.api.RuntimeSafety.requireRunning();
+                if (!"GET".equals(method) || !"/api/tags".equals(endpoint.getPath()))
+                    throw new java.io.IOException("AI_LEGACY_TRANSPORT_QUARANTINED");
                 if (!"http".equals(endpoint.getProtocol()) || !"127.0.0.1".equals(endpoint.getHost())
                         || endpoint.getPort()<1 || endpoint.getPort()>65535 || endpoint.getUserInfo()!=null
                         || endpoint.getQuery()!=null || endpoint.getRef()!=null)

@@ -919,5 +919,11 @@
     "tables": {
       "case_document_intelligence_job": {"privileges": ["SELECT", "INSERT", "UPDATE"], "forbidden": ["DELETE", "TRUNCATE"]}
     }
+  },
+  "81": {
+    "review": "AI-12 monotonic prompt review revision. No automatic grants; verify both V76 and V81 triggers and restricted runtime on disposable clone.",
+    "tables": {
+      "ai_prompt_version": {"privileges": ["SELECT", "INSERT", "UPDATE"], "forbidden": ["DELETE", "TRUNCATE"], "triggers": ["trg_ai_prompt_version_integrity", "trg_ai12_prompt_review_revision"]}
+    }
   }
 }

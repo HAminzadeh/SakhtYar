@@ -38,6 +38,7 @@ public class AiGateway {
 
     public Optional<GatewayExecution> generate(String agent,AiModelProvider.AiModelRequest request) {
         var admission=AiExecutionAdmission.capture();
+        admission.requireModelUse();
         if(!registry.isEnabled()) return Optional.empty();
         if(agent==null || !agent.matches("[A-Za-z0-9_-]{1,64}") || request==null)
             throw new IllegalArgumentException("AI_INVALID_REQUEST");
@@ -112,7 +113,9 @@ public class AiGateway {
                 admission.requireUnchanged();
                 if(!registry.isEnabled())return Optional.empty();
                 if(elapsed(started)>=route.deadlineMs())throw new IllegalStateException("AI_REQUEST_DEADLINE");
-                response=provider.generate(request);
+                response=ModelInvocationPermit.invoke(provider,request,()->{
+                    admission.requireUnchanged();if(!registry.isEnabled())throw new SecurityException("AI_DISABLED");
+                },()->provider.generate(request));
             }catch(RuntimeException ex){
                 // Do not write usage or retry under a changed or cancelled caller.
                 admission.requireUnchanged();
@@ -137,6 +140,7 @@ public class AiGateway {
                         || response.inputTokens()<0 || response.outputTokens()<0 || response.outputTokens()>runtime.maxOutputTokens()
                         || response.inputTokens()>effectiveContext(runtime,model) || response.outputTokens()>effectiveContext(runtime,model)-response.inputTokens())
                     throw new IllegalStateException("AI_RESPONSE_CONTRACT_VIOLATION");
+                com.sakhtyar.airuntime.api.ModelPayloadGuard.result(response.text(),response.structuredData());
                 if(elapsed(started)>route.deadlineMs())throw new IllegalStateException("AI_REQUEST_DEADLINE");
             }catch(RuntimeException ex){
                 admission.requireUnchanged();
