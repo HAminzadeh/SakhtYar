@@ -1,0 +1,20 @@
+const assert=require('node:assert/strict');const p=require(process.argv[2]);let passed=0;
+function test(name,fn){fn();passed++;console.log('[PASS] '+name)}
+const id='11111111-2222-3333-4444-555555555555';const answer={status:'READY',text:'پاسخ فارسی',facts:[{key:'area',label:'مساحت',value:'125.50',unit:'m²'}],evidence:[],missingFields:[],links:[{label:'پرونده',path:'/cases/'+id}],assumptions:[],draft:null};
+const e={sequence:3,type:'answer',text:null,answer};const frame=`id: 3\nevent: copilot\ndata: ${JSON.stringify(e)}\n\n`;
+test('Persian SSE replay',()=>assert.deepEqual(p.parseSse(frame,2),[e]));
+test('heartbeat',()=>assert.deepEqual(p.parseSse(': heartbeat\n\n',1),[]));
+test('sequence mismatch',()=>assert.throws(()=>p.parseSse(frame,0)));
+test('event id mismatch',()=>assert.throws(()=>p.parseSse(frame.replace('id: 3','id: 4'),2)));
+test('oversize rejected',()=>assert.throws(()=>p.parseSse('x'.repeat(65537),0)));
+test('unknown event rejected',()=>assert.throws(()=>p.validateEvents([{...e,type:'script'}],2)));
+test('wrong status rejected',()=>assert.throws(()=>p.checkAnswer({...answer,status:'UNTRUSTED'})));
+test('write draft rejected',()=>assert.throws(()=>p.checkAnswer({...answer,draft:{action:'write',fields:[],executable:true}})));
+test('external link rejected',()=>assert.equal(p.safeLink('https://bad.example/',id),false));
+test('javascript link rejected',()=>assert.equal(p.safeLink('javascript:alert(1)',id),false));
+test('cross case link rejected',()=>assert.equal(p.safeLink('/cases/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',id),false));
+test('exact case link accepted',()=>assert.equal(p.safeLink('/cases/'+id,id),true));
+test('XSS remains literal data (not browser rendering test)',()=>assert.equal(p.checkAnswer({...answer,text:'<script>alert(1)</script>'}).text,'<script>alert(1)</script>'));
+test('real report contents',()=>assert.match(p.reportText(answer),/125\.50 m²/));
+test('malformed facts rejected',()=>assert.throws(()=>p.checkAnswer({...answer,facts:[{key:'area',value:125}]})));
+console.log('AI10_FRONTEND_PROTOCOL_RESULT passed='+passed);

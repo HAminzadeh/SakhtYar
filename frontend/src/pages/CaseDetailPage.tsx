@@ -17,7 +17,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { ApiError, api } from '../api/client'
 import { useAuth } from '../auth/AuthProvider'
 import type { CaseItem, CaseStatus } from '../api/types'
-import { AssistantPanel } from '../features/case/AssistantPanel'
+import { CopilotPanel } from '../features/copilot/CopilotPanel'
 import { CaseOverview } from '../features/case/CaseOverview'
 import { DocumentsPanel } from '../features/case/DocumentsPanel'
 import { OwnersPanel } from '../features/case/OwnersPanel'
@@ -238,7 +238,7 @@ export function CaseDetailPage() {
         {tab === 'assistant'
           ? <div className="sy-case-workflow-content">
             <Alert type="info" showIcon message="دستیار هوشمند، ابزار کمکی همه مراحل پرونده است" />
-            <AssistantPanel caseId={id} />
+            <CopilotPanel scope="CASE" caseId={id} />
           </div>
           : <div className="sy-case-workflow-content">
             <div className="sy-case-stage-description">
