@@ -1,0 +1,34 @@
+chore(ukg-00): establish pinned baseline and repair migration dry-run fixture
+
+Architecture
+- Record the v2 baseline commit and declared reactor graph; retain the
+  modular monolith, existing gateway, workflow engine, and domain ownership.
+- Propose versioned UKG storage, ontology, worker, UI, and delivery ADRs
+  without adding dependencies or activating any runtime service.
+- Add a phase-level ownership and dependency proposal with explicit
+  cross-phase security and worker/model acceptance gates.
+
+Engineering contracts
+- Add read-only deterministic Git inventory and validation tooling for
+  manifest paths, pre/post hashes, evidence, and dependency cycles.
+- Add a path-level module inventory with clear confidence limitations.
+
+Database and security
+- Initialize the mocked DryRun operator's local_admin_mode to false,
+  matching production constructor semantics.
+- Assert validate-only invocation, role policy preparation, backup, and
+  clone preflight; leave production migration code and Flyway history intact.
+- Do not connect to or alter REAL or TEST databases.
+
+Tests and build evidence
+- Reproduced the baseline migration lifecycle AttributeError.
+- Passed 19/19 offline lifecycle tests and 9/9 UKG contract tests.
+- Verified 39 declared reactor children and 132 internal edges with no cycle.
+- Baseline CI: backend, frontend and disposable Flyway smoke passed;
+  golden-and-compose failed on the DryRun fixture.
+
+Known limitations
+- Candidate effective Maven, full backend/frontend builds, physical TEST DB,
+  business E2E and Windows PowerShell installer execution not run.
+- Historical 48-family and 203-subphase source register not available.
+- Candidate is PARTIAL / NO_GO; no production activation or Git write.

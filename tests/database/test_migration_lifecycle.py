@@ -55,8 +55,15 @@ class LifecycleTest(unittest.TestCase):
         self.assertRaises(m.GateError,op.execute); op.backup.assert_not_called(); op.clone_preflight.assert_not_called()
     def test_dryrun_never_live_migrate(self):
         op=object.__new__(m.Operator); op.a=MagicMock(mode='DryRun'); op.entries=self.entries; op.head='abcdef123456789'; op.pending=self.entries[-1:]
+        # DryRun is never permitted to use local database-owner mode (Operator.__init__).
+        op.local_admin_mode=False
         for attr in ('source','connect','audit','image','fly','gate','backup','clone_preflight','prepare_role_policy'): setattr(op,attr,MagicMock())
-        op.c='x'; op.password='not-real'; op.execute(); op.fly.assert_called_once_with('x','not-real','validate'); op.clone_preflight.assert_called_once_with(True)
+        op.c='x'; op.password='not-real'
+        op.execute()
+        op.fly.assert_called_once_with('x','not-real','validate')
+        op.prepare_role_policy.assert_called_once_with()
+        op.backup.assert_called_once_with()
+        op.clone_preflight.assert_called_once_with(True)
     def test_audit_no_flyway_or_backup(self):
         op=object.__new__(m.Operator); op.a=MagicMock(mode='Audit')
         for attr in ('source','connect','audit','image','fly','gate','backup','clone_preflight','prepare_role_policy'): setattr(op,attr,MagicMock())

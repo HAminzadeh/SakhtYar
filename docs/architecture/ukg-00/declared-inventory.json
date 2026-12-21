@@ -1,0 +1,1681 @@
+{
+  "capabilityCandidates": [
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/agent-contracts/src/main/java/com/sakhtyar/agentcontracts/AiCapabilityPort.java",
+        "backend/modules/agent-contracts/src/main/java/com/sakhtyar/agentcontracts/AiInteractionRecorderPort.java",
+        "backend/modules/agent-contracts/src/main/java/com/sakhtyar/agentcontracts/ContractSchemas.java",
+        "backend/modules/agent-contracts/src/main/java/com/sakhtyar/agentcontracts/ContractXmlCodec.java",
+        "backend/modules/agent-contracts/src/main/java/com/sakhtyar/agentcontracts/ExtractionResponseMapper.java",
+        "backend/modules/agent-contracts/src/main/java/com/sakhtyar/agentcontracts/PersianFactPolicy.java",
+        "backend/modules/agent-contracts/src/main/java/com/sakhtyar/agentcontracts/TypedExtraction.java",
+        "backend/modules/agent-contracts/src/main/java/com/sakhtyar/agentcontracts/package-info.java"
+      ],
+      "candidateTests": [
+        "backend/modules/agent-contracts/src/test/java/com/sakhtyar/agentcontracts/ContractCodecChecks.java",
+        "backend/modules/agent-contracts/src/test/java/com/sakhtyar/agentcontracts/ContractCodecTest.java",
+        "backend/modules/agent-contracts/src/test/java/com/sakhtyar/agentcontracts/ContractFoundationChecks.java",
+        "backend/modules/agent-contracts/src/test/java/com/sakhtyar/agentcontracts/ContractFoundationTest.java",
+        "backend/modules/agent-contracts/src/test/java/com/sakhtyar/agentcontracts/PersianFactPolicyChecks.java",
+        "backend/modules/agent-contracts/src/test/java/com/sakhtyar/agentcontracts/PersianFactPolicyTest.java",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ConstructionRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ConstructionResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ContractRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ContractResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/FeasibilityPreviewRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/FeasibilityPreviewResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/FinancialExplanationRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/FinancialExplanationResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/FinancialRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/FinancialResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/InconsistencyDetectionRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/InconsistencyDetectionResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/IntentDetectionRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/IntentDetectionResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/LegalRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/LegalResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/MatchingRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/MatchingResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/MunicipalityRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/MunicipalityResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/PersianExtractionRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/PersianExtractionResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/PersianRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/PersianResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/PropertyRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/PropertyResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/QuestionGenerationRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/QuestionGenerationResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ResearchRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ResearchResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ResponseGenerationRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ResponseGenerationResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/TextClassificationRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/TextClassificationResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/TextSummarizationRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/TextSummarizationResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ValuationRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/ValuationResponse.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/WorkflowRequest.xml",
+        "backend/modules/agent-contracts/src/test/resources/pre01/fixtures/WorkflowResponse.xml"
+      ],
+      "evidence": {
+        "gitBlob": "06aeb71cbb8d4fed2cc67d10b43435d954248891",
+        "path": "backend/modules/agent-contracts/pom.xml"
+      },
+      "id": "MODULE-AGENT-CONTRACTS",
+      "owner": "agent-contracts",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 8,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/AgentCatalogController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/AgentController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/Ai02RoutingPreviewController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/AiAdminController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/AiPlaygroundController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/ContractInspectorController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/GlossaryController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/InputGatewayController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/LearningController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/control/PlaygroundSafetyController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/control/PromptGovernanceController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/control/RouteGovernanceController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/copilot/CopilotController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/decision/DecisionController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/memory/ConversationMemoryController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/toolcalling/CaseToolController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/toolcalling/LocalProductMcpController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/agent/ConstructionAgent.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/agent/ContractAgent.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/agent/FinancialAgent.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/agent/LegalAgent.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/agent/MatchingAgent.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/agent/MunicipalityAgent.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/agent/PersianAgent.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/agent/PropertyAgent.java"
+      ],
+      "candidateTests": [
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/agent/AgentRequestAiMergeTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/agent/PersianAgentExtractionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/agent/PersianAgentFailureBoundaryTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/api/AgentChatTraceTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/api/AgentControllerAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/api/ContractInspectorTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/control/Ai11ControlAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/control/Ai11ControlCoreTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/control/Ai11ControlSelfTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/control/Ai11GovernanceControllerTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/control/Ai12ReceiptSelfTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/control/Ai12ReceiptTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/conversation/AgentConversationAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/copilot/Ai10CopilotAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/copilot/Ai10CopilotControllerTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/copilot/Ai10CopilotCoreTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/copilot/Ai10CopilotSelfTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/AgentBoundaryFixture.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/AgentContractCatalogTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/AgentExecutionScopeTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/AgentObservabilityTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/AgentRestCompatibilityTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/AgentSecurityBoundaryTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/AgentWorkflowBoundaryTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/Ai04AgentPartialBoundaryTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/core/PropertyXmlExchangeTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/decision/Ai13DecisionAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/decision/Ai13DecisionSelfTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/decision/Ai13DecisionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/input/KnowledgeJurisdictionPolicyTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/input/PersianInputCanonicalizerTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/input/PersianInputNormalizerTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/learning/LearningCandidatePolicyTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/memory/Ai07ConversationMemoryServiceTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/memory/Ai07MemoryWindowTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/memory/MemoryWindowSelfTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/Ai01GatewayAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/Ai02GatewayPolicyTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/Ai02RoutingPolicyTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/Ai12InvocationPermitSelfTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/Ai12InvocationPermitTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/Ai12SyntheticPermit.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/AiBudgetAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/AiConfigurationDriftTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/AiExecutionAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/AiFallbackBackoffTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/AiPriceRevisionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/AiPromptRegistryServiceTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/AiRecoveryProbeTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/AiRouteRevisionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/GatewayObservabilityTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/PersianAgentAiServiceTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/PersianAiParameterPolicyTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/Phase06FakeAiModelProviderTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/ollama/LegacyLocalAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/ollama/OllamaRuntimeBridgeTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/provider/ollama/OllamaTesterBoundaryTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/security/AgentDataAdmissionTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/support/AgentNumbersTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/toolcalling/Ai05CaseToolServiceTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/toolcalling/Ai05DomainReadToolsTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/toolcalling/Ai05ToolPipelineTest.java",
+        "backend/modules/agents/src/test/java/com/sakhtyar/agents/toolcalling/Ai09LocalProductMcpTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "d991f24fd3efe6d69f508083925239d51f0acf7b",
+        "path": "backend/modules/agents/pom.xml"
+      },
+      "id": "MODULE-AGENTS",
+      "owner": "agents",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 139,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/ai-capabilities/src/main/java/com/sakhtyar/aicapabilities/CapabilityRegistry.java",
+        "backend/modules/ai-capabilities/src/main/java/com/sakhtyar/aicapabilities/DisabledCapabilityPort.java",
+        "backend/modules/ai-capabilities/src/main/java/com/sakhtyar/aicapabilities/WorkflowCallBudget.java",
+        "backend/modules/ai-capabilities/src/main/java/com/sakhtyar/aicapabilities/package-info.java"
+      ],
+      "candidateTests": [
+        "backend/modules/ai-capabilities/src/test/java/com/sakhtyar/aicapabilities/CapabilityFixtureChecks.java",
+        "backend/modules/ai-capabilities/src/test/java/com/sakhtyar/aicapabilities/CapabilityFixtureTest.java",
+        "backend/modules/ai-capabilities/src/test/java/com/sakhtyar/aicapabilities/DisabledCapabilityPortChecks.java",
+        "backend/modules/ai-capabilities/src/test/java/com/sakhtyar/aicapabilities/DisabledCapabilityPortTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "9b171c658b201f68a2a9ac52739f0dfcb1cb76a5",
+        "path": "backend/modules/ai-capabilities/pom.xml"
+      },
+      "id": "MODULE-AI-CAPABILITIES",
+      "owner": "ai-capabilities",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 4,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/ai-interaction-history/src/main/java/com/sakhtyar/aiinteractionhistory/AiInteractionHistoryRecorder.java",
+        "backend/modules/ai-interaction-history/src/main/java/com/sakhtyar/aiinteractionhistory/HistoryAttemptStatistics.java",
+        "backend/modules/ai-interaction-history/src/main/java/com/sakhtyar/aiinteractionhistory/HistoryContentPolicy.java",
+        "backend/modules/ai-interaction-history/src/main/java/com/sakhtyar/aiinteractionhistory/HistoryPayloadCrypto.java",
+        "backend/modules/ai-interaction-history/src/main/java/com/sakhtyar/aiinteractionhistory/SensitiveDataRedactor.java"
+      ],
+      "candidateTests": [
+        "backend/modules/ai-interaction-history/src/test/java/com/sakhtyar/aiinteractionhistory/AiInteractionHistoryRecorderTest.java",
+        "backend/modules/ai-interaction-history/src/test/java/com/sakhtyar/aiinteractionhistory/HistoryAttemptStatisticsTest.java",
+        "backend/modules/ai-interaction-history/src/test/java/com/sakhtyar/aiinteractionhistory/HistoryPhase3SecurityTest.java",
+        "backend/modules/ai-interaction-history/src/test/java/com/sakhtyar/aiinteractionhistory/HistoryRecorderPrivacyTest.java",
+        "backend/modules/ai-interaction-history/src/test/java/com/sakhtyar/aiinteractionhistory/SensitiveDataRedactorTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "50f2e855aacb37eea5c6ab392ef6138f243143b5",
+        "path": "backend/modules/ai-interaction-history/pom.xml"
+      },
+      "id": "MODULE-AI-INTERACTION-HISTORY",
+      "owner": "ai-interaction-history",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 5,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/ai-runtime/src/main/java/com/sakhtyar/airuntime/api/ChatAdmission.java",
+        "backend/modules/ai-runtime/src/main/java/com/sakhtyar/airuntime/api/ChatFailure.java",
+        "backend/modules/ai-runtime/src/main/java/com/sakhtyar/airuntime/api/ChatInput.java",
+        "backend/modules/ai-runtime/src/main/java/com/sakhtyar/airuntime/api/ChatPort.java",
+        "backend/modules/ai-runtime/src/main/java/com/sakhtyar/airuntime/api/ChatResult.java",
+        "backend/modules/ai-runtime/src/main/java/com/sakhtyar/airuntime/api/EmbeddingPort.java",
+        "backend/modules/ai-runtime/src/main/java/com/sakhtyar/airuntime/api/ModelPayloadGuard.java",
+        "backend/modules/ai-runtime/src/main/java/com/sakhtyar/airuntime/api/RerankingPort.java"
+      ],
+      "candidateTests": [
+        "backend/modules/ai-runtime/src/test/java/com/sakhtyar/airuntime/api/Ai12RuntimeSafetySelfTest.java",
+        "backend/modules/ai-runtime/src/test/java/com/sakhtyar/airuntime/api/Ai12RuntimeSafetyTest.java",
+        "backend/modules/ai-runtime/src/test/java/com/sakhtyar/airuntime/external/ExternalChatContractTest.java",
+        "backend/modules/ai-runtime/src/test/java/com/sakhtyar/airuntime/mcp/Ai09McpCoreTest.java",
+        "backend/modules/ai-runtime/src/test/java/com/sakhtyar/airuntime/mcp/Ai09McpJsonWireTest.java",
+        "backend/modules/ai-runtime/src/test/java/com/sakhtyar/airuntime/mcp/Ai09McpSelfTest.java",
+        "backend/modules/ai-runtime/src/test/java/com/sakhtyar/airuntime/ollama/OllamaLoopbackContractTest.java",
+        "backend/modules/ai-runtime/src/test/java/com/sakhtyar/airuntime/transport/PinnedTransportContractTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "20f31da26a6f59e0884f68e54d627c72f882d1f8",
+        "path": "backend/modules/ai-runtime/pom.xml"
+      },
+      "id": "MODULE-AI-RUNTIME",
+      "owner": "ai-runtime",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 29,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/api/AnalysisSnapshotController.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/feasibility/api/FeasibilityController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/api/AnalysisSnapshotController.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/api/AnalysisSnapshotDtos.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/application/AnalysisSnapshotService.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/application/Phase05NumericSnapshot.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/application/SnapshotHasher.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/domain/AnalysisSnapshotEntity.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/domain/AnalysisSnapshotRepository.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/domain/DataLineageEntity.java"
+      ],
+      "candidateTests": [
+        "backend/modules/analysis/src/test/java/com/sakhtyar/analysis/application/Phase05CaseAclTest.java",
+        "backend/modules/analysis/src/test/java/com/sakhtyar/analysis/application/Phase05NumericSnapshotTest.java",
+        "backend/modules/analysis/src/test/java/com/sakhtyar/analysis/application/SnapshotHasherTest.java",
+        "backend/modules/analysis/src/test/java/com/sakhtyar/analysis/feasibility/application/FeasibilityCalculatorTest.java",
+        "backend/modules/analysis/src/test/java/com/sakhtyar/analysis/feasibility/application/FeasibilityMissingRegulationTest.java",
+        "backend/modules/analysis/src/test/java/com/sakhtyar/analysis/feasibility/application/Phase05FarIndependentOracleTest.java",
+        "backend/modules/analysis/src/test/java/com/sakhtyar/analysis/feasibility/application/Phase05FeasibilityAclTest.java",
+        "backend/modules/analysis/src/test/java/com/sakhtyar/analysis/feasibility/application/Phase17CFeasibilityRegulationGateTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "d7ec6c1682272589f0426303ebea476269e6936c",
+        "path": "backend/modules/analysis/pom.xml"
+      },
+      "id": "MODULE-ANALYSIS",
+      "owner": "analysis",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 20,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14AutomationController.java",
+        "backend/app/src/main/java/com/sakhtyar/health/api/HealthController.java",
+        "backend/app/src/main/java/com/sakhtyar/operations/AiControlOverviewController.java",
+        "backend/app/src/main/java/com/sakhtyar/operations/OperationsController.java"
+      ],
+      "candidateSymbols": [
+        "backend/app/src/main/java/com/sakhtyar/SakhtYarApplication.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14AutomationController.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14AutomationPolicy.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14AutomationService.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14MarketFreshnessComponent.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/DatabaseMigrationPreflightInitializer.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/DatabaseMigrationStartupInitializer.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/DevSeedRunner.java"
+      ],
+      "candidateTests": [
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/Ai08DocumentReviewWorkflowTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/Ai14AutomationAdmissionTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/Ai14AutomationPolicyTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/Ai14AutomationSelfTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/DatabaseMigrationPreflightInitializerTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/DatabaseMigrationStartupInitializerTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/LocalInfrastructurePolicyTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/LocalStartupReporterTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/Phase09ProfileSafetyInitializerTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/PostgresTestImageCacheSelfTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/PostgresTestImageCacheTest.java",
+        "backend/app/src/test/java/com/sakhtyar/observability/CorrelationIdFilterTest.java",
+        "backend/app/src/test/java/com/sakhtyar/operations/Ai11ControlOverviewTest.java",
+        "backend/app/src/test/java/com/sakhtyar/runtime/Phase01ProductionSecurityContractTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "eeb90a5d03359d7b4eea6c8f43a5207b3baaedc6",
+        "path": "backend/app/pom.xml"
+      },
+      "id": "MODULE-APP",
+      "owner": "app",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 26,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/api/AssemblyController.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/api/AssemblyDefinitionController.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/api/AssemblyWorkspaceController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/api/AssemblyController.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/api/AssemblyDefinitionController.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/api/AssemblyDtos.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/api/AssemblyWorkspaceController.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/application/AssemblyCalculationPolicy.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/application/AssemblyCostCalculator.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/application/AssemblyDefinitionPolicy.java",
+        "backend/modules/assembly/src/main/java/com/sakhtyar/assembly/application/AssemblyDefinitionService.java"
+      ],
+      "candidateTests": [
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/api/Phase19CWorkspaceControllerTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/AssemblyCostCalculatorTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/AssemblyCostInputValidationTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase05AssemblyGoldenTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase05AssemblyIndependentOracleTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase18CPriceResolverTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase19AAssemblyControllerTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase19AAssemblyServiceTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase19ADefinitionPolicyTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase19BAssemblyServiceTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase19BCalculationTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase19BComparisonTest.java",
+        "backend/modules/assembly/src/test/java/com/sakhtyar/assembly/application/Phase19BControllerTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "c53152ab6a5a7a66d5a3ece97f077927314e3453",
+        "path": "backend/modules/assembly/pom.xml"
+      },
+      "id": "MODULE-ASSEMBLY",
+      "owner": "assembly",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 21,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/audit/src/main/java/com/sakhtyar/audit/api/AuditReadController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/audit/src/main/java/com/sakhtyar/audit/api/AuditReadController.java",
+        "backend/modules/audit/src/main/java/com/sakhtyar/audit/application/AuditPayloadSanitizer.java",
+        "backend/modules/audit/src/main/java/com/sakhtyar/audit/application/AuditService.java",
+        "backend/modules/audit/src/main/java/com/sakhtyar/audit/domain/AuditEventEntity.java",
+        "backend/modules/audit/src/main/java/com/sakhtyar/audit/domain/AuditEventRepository.java"
+      ],
+      "candidateTests": [
+        "backend/modules/audit/src/test/java/com/sakhtyar/audit/Phase06AuditReadControllerTest.java",
+        "backend/modules/audit/src/test/java/com/sakhtyar/audit/Phase06AuditServiceTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "16759716e4265450b4680062cb12a5aabf683e33",
+        "path": "backend/modules/audit/pom.xml"
+      },
+      "id": "MODULE-AUDIT",
+      "owner": "audit",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 5,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/automation/src/main/java/com/sakhtyar/automation/AutomationPlatformController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/automation/src/main/java/com/sakhtyar/automation/AutomationPlatformController.java",
+        "backend/modules/automation/src/main/java/com/sakhtyar/automation/AutomationPlatformService.java",
+        "backend/modules/automation/src/main/java/com/sakhtyar/automation/AutomationStartupReporter.java"
+      ],
+      "candidateTests": [],
+      "evidence": {
+        "gitBlob": "1a397c4b2229368c0edf2178d092db558828c94f",
+        "path": "backend/modules/automation/pom.xml"
+      },
+      "id": "MODULE-AUTOMATION",
+      "owner": "automation",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 3,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/api/BuilderController.java",
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/api/BuilderWorkflowController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/api/BuilderController.java",
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/api/BuilderDtos.java",
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/api/BuilderWorkflowController.java",
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/application/BuilderEngagementService.java",
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/application/BuilderMatchingService.java",
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/application/BuilderPolicy.java",
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/application/BuilderService.java",
+        "backend/modules/builder/src/main/java/com/sakhtyar/builder/domain/BuilderAccountBindingEntity.java"
+      ],
+      "candidateTests": [
+        "backend/modules/builder/src/test/java/com/sakhtyar/builder/api/Phase13BuilderWorkflowHttpTest.java",
+        "backend/modules/builder/src/test/java/com/sakhtyar/builder/application/Phase05BuilderMatchingAccessTest.java",
+        "backend/modules/builder/src/test/java/com/sakhtyar/builder/application/Phase13BuilderEngagementTest.java",
+        "backend/modules/builder/src/test/java/com/sakhtyar/builder/application/Phase13BuilderMatchingTest.java",
+        "backend/modules/builder/src/test/java/com/sakhtyar/builder/application/Phase13BuilderPolicyTest.java",
+        "backend/modules/builder/src/test/java/com/sakhtyar/builder/application/Phase13BuilderServiceSafetyTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "b4b6ccb686fada2f7de16c331b9247045a613d6b",
+        "path": "backend/modules/builder/pom.xml"
+      },
+      "id": "MODULE-BUILDER",
+      "owner": "builder",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 21,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/api/CaseController.java",
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/api/CaseMembershipController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/api/CaseController.java",
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/api/CaseDtos.java",
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/api/CaseMembershipController.java",
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/application/CaseAccessService.java",
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/application/CaseLifecycle.java",
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/application/CaseMembershipService.java",
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/application/CasePathAuthorization.java",
+        "backend/modules/casefile/src/main/java/com/sakhtyar/casefile/application/CaseRevision.java"
+      ],
+      "candidateTests": [
+        "backend/modules/casefile/src/test/java/com/sakhtyar/casefile/application/CaseTesterBoundaryTest.java",
+        "backend/modules/casefile/src/test/java/com/sakhtyar/casefile/application/Phase01CaseScopeSecurityTest.java",
+        "backend/modules/casefile/src/test/java/com/sakhtyar/casefile/application/Phase03CaseAclTest.java",
+        "backend/modules/casefile/src/test/java/com/sakhtyar/casefile/application/Phase08CaseHttpContractTest.java",
+        "backend/modules/casefile/src/test/java/com/sakhtyar/casefile/application/Phase08CaseIdorAndMemberTest.java",
+        "backend/modules/casefile/src/test/java/com/sakhtyar/casefile/application/Phase08CaseMembershipValidationTest.java",
+        "backend/modules/casefile/src/test/java/com/sakhtyar/casefile/application/Phase08CaseRevisionLifecycleTest.java",
+        "backend/modules/casefile/src/test/java/com/sakhtyar/casefile/application/Phase08CaseServiceConcurrencyTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "648e1e90b23f9501c69454c0ef5dc658457391f3",
+        "path": "backend/modules/casefile/pom.xml"
+      },
+      "id": "MODULE-CASEFILE",
+      "owner": "casefile",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 14,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/config/src/main/java/com/sakhtyar/config/PlatformConfigAdminController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigDefinition.java",
+        "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigDoctorService.java",
+        "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigRegistry.java",
+        "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigRuntimeStatusService.java",
+        "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigStartupReporter.java",
+        "backend/modules/config/src/main/java/com/sakhtyar/config/Phase06ConfigSandbox.java",
+        "backend/modules/config/src/main/java/com/sakhtyar/config/PlatformConfigAdminController.java",
+        "backend/modules/config/src/main/java/com/sakhtyar/config/PlatformConfigService.java"
+      ],
+      "candidateTests": [
+        "backend/modules/config/src/test/java/com/sakhtyar/config/Phase06ConfigSandboxTest.java",
+        "backend/modules/config/src/test/java/com/sakhtyar/config/Phase3ConfigSandboxIsolationTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "3477207d0b212dfe3b37bfede4a23be083cc44c0",
+        "path": "backend/modules/config/pom.xml"
+      },
+      "id": "MODULE-CONFIG",
+      "owner": "config",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 9,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/api/ContractController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/api/ContractController.java",
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/api/ContractDtos.java",
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/application/ContractInputPolicy.java",
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/application/ContractService.java",
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/domain/ContractRecordEntity.java",
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/domain/ContractRecordRepository.java",
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/domain/ContractRevisionEntity.java",
+        "backend/modules/contract/src/main/java/com/sakhtyar/contract/domain/ContractRevisionRepository.java"
+      ],
+      "candidateTests": [
+        "backend/modules/contract/src/test/java/com/sakhtyar/contract/api/ContractControllerHttpTest.java",
+        "backend/modules/contract/src/test/java/com/sakhtyar/contract/application/ContractInputPolicyTest.java",
+        "backend/modules/contract/src/test/java/com/sakhtyar/contract/application/ContractServiceSecurityTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "ca9ed079d9be73571713b6076ea1aade9d0b914c",
+        "path": "backend/modules/contract/pom.xml"
+      },
+      "id": "MODULE-CONTRACT",
+      "owner": "contract",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 8,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/api/CrawlerController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/api/CrawlerController.java",
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/api/CrawlerDtos.java",
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/application/CrawlSourceService.java",
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/application/IngestionPipeline.java",
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/application/JurisdictionCrawlerService.java",
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/domain/CrawlJobEntity.java",
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/domain/CrawlJobRepository.java",
+        "backend/modules/crawler/src/main/java/com/sakhtyar/crawler/domain/CrawlJobStatus.java"
+      ],
+      "candidateTests": [
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/ContentExtractorTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/CrawlTargetPolicyTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/IngestionPipelineTesterScopeTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/PageFetcherPhase04BoundaryTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/PageFetcherPhase04FakeTransportTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/PageFetcherTesterBoundaryTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/Phase04CrawlerBoundaryTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/Phase04CrawlerOperatorBoundaryTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/Phase04PageFetcherMimeTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/Phase04RobotsPolicyTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/Phase04UrlCanonicalizerRegressionTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/UrlCanonicalizerTest.java",
+        "backend/modules/crawler/src/test/java/com/sakhtyar/crawler/infrastructure/UrlDiscoveryPhase04Test.java"
+      ],
+      "evidence": {
+        "gitBlob": "64304a248fe0eee8a77d4a5d5caf5d0998c1f33c",
+        "path": "backend/modules/crawler/pom.xml"
+      },
+      "id": "MODULE-CRAWLER",
+      "owner": "crawler",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 27,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/document/src/main/java/com/sakhtyar/document/api/DocumentController.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/intelligence/DocumentIntelligenceController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/document/src/main/java/com/sakhtyar/document/api/DocumentController.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/api/DocumentDtos.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/application/DocumentService.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/application/Phase03DocumentSafety.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/domain/DocumentEntity.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/domain/DocumentRepository.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/infrastructure/MinioConfig.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/infrastructure/StorageProperties.java"
+      ],
+      "candidateTests": [
+        "backend/modules/document/src/test/java/com/sakhtyar/document/api/Phase11DocumentControllerTest.java",
+        "backend/modules/document/src/test/java/com/sakhtyar/document/application/Phase03DocumentSafetyTest.java",
+        "backend/modules/document/src/test/java/com/sakhtyar/document/application/Phase11DocumentServiceTest.java",
+        "backend/modules/document/src/test/java/com/sakhtyar/document/application/Phase11OfficeValidationTest.java",
+        "backend/modules/document/src/test/java/com/sakhtyar/document/intelligence/Ai08AdvancedCoreSelfTest.java",
+        "backend/modules/document/src/test/java/com/sakhtyar/document/intelligence/Ai08AdvancedCoreTest.java",
+        "backend/modules/document/src/test/java/com/sakhtyar/document/intelligence/Ai08DocumentJobAdmissionTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "9269d714d6cad9f5aad7bfe45e0376ca6a471625",
+        "path": "backend/modules/document/pom.xml"
+      },
+      "id": "MODULE-DOCUMENT",
+      "owner": "document",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 15,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/feasibility/src/main/java/com/sakhtyar/feasibility/package-info.java"
+      ],
+      "candidateTests": [],
+      "evidence": {
+        "gitBlob": "e23efabc86095e5589af8f4d8c4d50aeaf501c60",
+        "path": "backend/modules/feasibility/pom.xml"
+      },
+      "id": "MODULE-FEASIBILITY",
+      "owner": "feasibility",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 1,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/api/FinancialAnalysisController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/api/FinanceDtos.java",
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/api/FinancialAnalysisController.java",
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/application/FinancialAnalysisService.java",
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/application/FinancialCalculator.java",
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/domain/FinancialAnalysisEntity.java",
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/domain/FinancialAnalysisRepository.java",
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/domain/FinancialParticipationAllocationEntity.java",
+        "backend/modules/finance/src/main/java/com/sakhtyar/finance/domain/FinancialParticipationAllocationRepository.java"
+      ],
+      "candidateTests": [
+        "backend/modules/finance/src/test/java/com/sakhtyar/finance/application/FinancialCalculatorTest.java",
+        "backend/modules/finance/src/test/java/com/sakhtyar/finance/application/FinancialParticipantValidationTest.java",
+        "backend/modules/finance/src/test/java/com/sakhtyar/finance/application/Phase05FinanceCaseAccessTest.java",
+        "backend/modules/finance/src/test/java/com/sakhtyar/finance/application/Phase05FinanceDeterminismTest.java",
+        "backend/modules/finance/src/test/java/com/sakhtyar/finance/application/Phase05FinancialConservationTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "b2478f11dd2401f5c62e5661051013f717b502f7",
+        "path": "backend/modules/finance/pom.xml"
+      },
+      "id": "MODULE-FINANCE",
+      "owner": "finance",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 9,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/api/GeoController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/api/GeoController.java",
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/application/GeoInputPolicy.java",
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/application/GeoService.java",
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/domain/GeoProvider.java",
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/domain/GeoSearchResult.java",
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/domain/NearbyProperty.java",
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/domain/ReverseGeocodeResult.java",
+        "backend/modules/geo/src/main/java/com/sakhtyar/geo/infrastructure/GeoSpatialRepository.java"
+      ],
+      "candidateTests": [
+        "backend/modules/geo/src/test/java/com/sakhtyar/geo/api/Phase14GeoControllerHttpTest.java",
+        "backend/modules/geo/src/test/java/com/sakhtyar/geo/application/Phase14GeoInputPolicyTest.java",
+        "backend/modules/geo/src/test/java/com/sakhtyar/geo/application/Phase14GeoServiceTest.java",
+        "backend/modules/geo/src/test/java/com/sakhtyar/geo/infrastructure/Phase14GeoSpatialSqlContractTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "be2d16d7e2d9d1cdada0dbbedbe423aa2015c788",
+        "path": "backend/modules/geo/pom.xml"
+      },
+      "id": "MODULE-GEO",
+      "owner": "geo",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 8,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/api/GlobalController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/api/GlobalController.java",
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/application/CatalogService.java",
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/application/CurrencyCatalogBootstrap.java",
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/application/FxService.java",
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/application/GeoNamesImporter.java",
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/application/GlobalizationAccess.java",
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/application/GlobalizationPolicy.java",
+        "backend/modules/globalization/src/main/java/com/sakhtyar/globalization/application/JurisdictionService.java"
+      ],
+      "candidateTests": [
+        "backend/modules/globalization/src/test/java/com/sakhtyar/globalization/GlobalScenarioContractTest.java",
+        "backend/modules/globalization/src/test/java/com/sakhtyar/globalization/Phase16CatalogValidationTest.java",
+        "backend/modules/globalization/src/test/java/com/sakhtyar/globalization/Phase16FxSecurityTest.java",
+        "backend/modules/globalization/src/test/java/com/sakhtyar/globalization/Phase16JurisdictionAccessTest.java",
+        "backend/modules/globalization/src/test/java/com/sakhtyar/globalization/Phase16MasterDataSafetyTest.java",
+        "backend/modules/globalization/src/test/java/com/sakhtyar/globalization/Phase16PolicyTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "14c4889c352ec3664c0e5b5b1ab617430119db16",
+        "path": "backend/modules/globalization/pom.xml"
+      },
+      "id": "MODULE-GLOBALIZATION",
+      "owner": "globalization",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 12,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/identity/src/main/java/com/sakhtyar/auth/api/AuthController.java",
+        "backend/modules/identity/src/main/java/com/sakhtyar/auth/api/UserAdminController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/identity/src/main/java/com/sakhtyar/auth/api/AuthController.java",
+        "backend/modules/identity/src/main/java/com/sakhtyar/auth/api/AuthDtos.java",
+        "backend/modules/identity/src/main/java/com/sakhtyar/auth/api/UserAdminController.java",
+        "backend/modules/identity/src/main/java/com/sakhtyar/auth/api/UserAdminDtos.java",
+        "backend/modules/identity/src/main/java/com/sakhtyar/identity/application/AdminBootstrap.java",
+        "backend/modules/identity/src/main/java/com/sakhtyar/identity/application/AuthService.java",
+        "backend/modules/identity/src/main/java/com/sakhtyar/identity/application/AuthSessionService.java",
+        "backend/modules/identity/src/main/java/com/sakhtyar/identity/application/DatabaseUserDetailsService.java"
+      ],
+      "candidateTests": [
+        "backend/modules/identity/src/test/java/com/sakhtyar/auth/api/Phase03ClientIpBoundaryTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/application/PasswordPolicyTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/application/Phase03RefreshLockContractTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/application/Phase05AdminBootstrapSafetyTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/application/Phase05IdentityConcurrencyTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/application/Phase05RegistrationRaceTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/application/Phase05SessionRevocationTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/config/Phase03AllowedOriginsTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/domain/UserRolePermissionTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/security/JwtFilterRegistrationPolicyTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/security/JwtServiceTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/security/Phase01SecurityPrivacyRegressionTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/security/Phase03TokenLifetimeTest.java",
+        "backend/modules/identity/src/test/java/com/sakhtyar/identity/security/SecurityDiagnosticsFilterTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "dfbb7450948e80477f25c33f69ad9db8b9babbd2",
+        "path": "backend/modules/identity/pom.xml"
+      },
+      "id": "MODULE-IDENTITY",
+      "owner": "identity",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 23,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/integration-neshan/src/main/java/com/sakhtyar/integration/neshan/NeshanConfiguration.java",
+        "backend/modules/integration-neshan/src/main/java/com/sakhtyar/integration/neshan/NeshanDestinationPolicy.java",
+        "backend/modules/integration-neshan/src/main/java/com/sakhtyar/integration/neshan/NeshanGeoProvider.java",
+        "backend/modules/integration-neshan/src/main/java/com/sakhtyar/integration/neshan/NeshanProperties.java",
+        "backend/modules/integration-neshan/src/main/java/com/sakhtyar/integration/neshan/NeshanTrafficGuard.java"
+      ],
+      "candidateTests": [
+        "backend/modules/integration-neshan/src/test/java/com/sakhtyar/integration/neshan/NeshanTesterBoundaryTest.java",
+        "backend/modules/integration-neshan/src/test/java/com/sakhtyar/integration/neshan/Phase14NeshanEgressPolicyTest.java",
+        "backend/modules/integration-neshan/src/test/java/com/sakhtyar/integration/neshan/Phase14NeshanMockHttpTest.java",
+        "backend/modules/integration-neshan/src/test/java/com/sakhtyar/integration/neshan/Phase15NeshanDestinationTest.java",
+        "backend/modules/integration-neshan/src/test/java/com/sakhtyar/integration/neshan/Phase15NeshanFailureContractTest.java",
+        "backend/modules/integration-neshan/src/test/java/com/sakhtyar/integration/neshan/Phase15NeshanTrafficGuardTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "8965e9b8ef929be0495d268263a98dcf1e2db857",
+        "path": "backend/modules/integration-neshan/pom.xml"
+      },
+      "id": "MODULE-INTEGRATION-NESHAN",
+      "owner": "integration-neshan",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 5,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/api/IntelligenceController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/api/IntelligenceController.java",
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/api/IntelligenceDtos.java",
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/application/ComponentRegistry.java",
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/application/WorkflowDagValidator.java",
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/application/WorkflowExecutionPolicy.java",
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/application/WorkflowExecutor.java",
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/application/WorkflowInputSnapshot.java",
+        "backend/modules/intelligence/src/main/java/com/sakhtyar/intelligence/application/WorkflowParallelExecutor.java"
+      ],
+      "candidateTests": [
+        "backend/modules/intelligence/src/test/java/com/sakhtyar/intelligence/application/Ai04WorkflowExecutorTest.java",
+        "backend/modules/intelligence/src/test/java/com/sakhtyar/intelligence/application/Ai04WorkflowPolicyTest.java",
+        "backend/modules/intelligence/src/test/java/com/sakhtyar/intelligence/application/Phase06WorkflowDagBoundaryTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "1cf5a46106161966f18c22581b105780f5180796",
+        "path": "backend/modules/intelligence/pom.xml"
+      },
+      "id": "MODULE-INTELLIGENCE",
+      "owner": "intelligence",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 10,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAdminController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiCatalogueController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiCurationController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiImportController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiLifecycleController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiTextEditController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiWorkspaceController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeExecutionController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeIntakeReviewController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeLegalSegmentController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeOcrPageReviewController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/PublicDocumentIntelligenceController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/ResumableKnowledgePipelineController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/governance/KnowledgeCatalogController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/governance/KnowledgeGovernanceController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/governance/RegulationCandidateBridgeController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/platform/KnowledgePlatformController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/preparation/KnowledgePreparationController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/rag/RagController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAdminController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiCatalogueController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiCurationController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiImportController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiLifecycleController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiTextEditController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeAiWorkspaceController.java",
+        "backend/modules/knowledge/src/main/java/com/sakhtyar/knowledge/api/KnowledgeController.java"
+      ],
+      "candidateTests": [
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/application/Ai08PublicReviewBundleTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/application/KnowledgeAiPromptLibraryTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/application/KnowledgeSourcePathResolverTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/application/KnowledgeTextNormalizerTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/application/Phase04ArchiveGuardTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/application/Phase04SyntheticContractsTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/governance/RegulationCandidateBridgeAuthorizationTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/governance/RegulationCandidatePolicyTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/platform/Phase17BReleaseCompatibilityTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/rag/Ai06EvidenceVectorProjectionTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/rag/Ai06PublishedRuleReaderTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/rag/Ai06RagBenchmarkTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/rag/Ai06RagCoreTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/rag/Ai06RagServiceTest.java",
+        "backend/modules/knowledge/src/test/java/com/sakhtyar/knowledge/rag/RagTestFixture.java"
+      ],
+      "evidence": {
+        "gitBlob": "32251c712bb6f03bbcd0500c60e0b330d1557b66",
+        "path": "backend/modules/knowledge/pom.xml"
+      },
+      "id": "MODULE-KNOWLEDGE",
+      "owner": "knowledge",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 84,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/market-intelligence/src/main/java/com/sakhtyar/market/api/MarketIntelligenceController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/market-intelligence/src/main/java/com/sakhtyar/market/api/MarketDtos.java",
+        "backend/modules/market-intelligence/src/main/java/com/sakhtyar/market/api/MarketIntelligenceController.java",
+        "backend/modules/market-intelligence/src/main/java/com/sakhtyar/market/application/MarketIntelligenceService.java"
+      ],
+      "candidateTests": [],
+      "evidence": {
+        "gitBlob": "df8d74d76acb0185f6a79699900c3a6b8d17dda6",
+        "path": "backend/modules/market-intelligence/pom.xml"
+      },
+      "id": "MODULE-MARKET-INTELLIGENCE",
+      "owner": "market-intelligence",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 3,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/material/src/main/java/com/sakhtyar/material/api/MaterialController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/material/src/main/java/com/sakhtyar/material/api/MaterialController.java",
+        "backend/modules/material/src/main/java/com/sakhtyar/material/api/MaterialDtos.java",
+        "backend/modules/material/src/main/java/com/sakhtyar/material/application/MaterialFoundation.java",
+        "backend/modules/material/src/main/java/com/sakhtyar/material/application/MaterialPricePolicy.java",
+        "backend/modules/material/src/main/java/com/sakhtyar/material/application/MaterialService.java",
+        "backend/modules/material/src/main/java/com/sakhtyar/material/application/PriceAnomalyDetector.java",
+        "backend/modules/material/src/main/java/com/sakhtyar/material/application/PriceStatistics.java",
+        "backend/modules/material/src/main/java/com/sakhtyar/material/domain/MaterialItemEntity.java"
+      ],
+      "candidateTests": [
+        "backend/modules/material/src/test/java/com/sakhtyar/material/application/Phase05MaterialPriceBoundaryTest.java",
+        "backend/modules/material/src/test/java/com/sakhtyar/material/application/Phase05PriceStatisticsNegativeTest.java",
+        "backend/modules/material/src/test/java/com/sakhtyar/material/application/Phase18BPricePolicyTest.java",
+        "backend/modules/material/src/test/java/com/sakhtyar/material/application/Phase18BPriceServiceTest.java",
+        "backend/modules/material/src/test/java/com/sakhtyar/material/application/Phase18MaterialFoundationTest.java",
+        "backend/modules/material/src/test/java/com/sakhtyar/material/application/Phase18MaterialServiceTest.java",
+        "backend/modules/material/src/test/java/com/sakhtyar/material/application/PriceAnomalyDetectorTest.java",
+        "backend/modules/material/src/test/java/com/sakhtyar/material/application/PriceStatisticsTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "3c4594b7b4137a7257e98c96d7dee8243314686b",
+        "path": "backend/modules/material/pom.xml"
+      },
+      "id": "MODULE-MATERIAL",
+      "owner": "material",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 21,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/monitoring/src/main/java/com/sakhtyar/monitoring/api/MonitoringController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/monitoring/src/main/java/com/sakhtyar/monitoring/api/MonitoringController.java",
+        "backend/modules/monitoring/src/main/java/com/sakhtyar/monitoring/api/MonitoringDtos.java",
+        "backend/modules/monitoring/src/main/java/com/sakhtyar/monitoring/application/MonitoringService.java",
+        "backend/modules/monitoring/src/main/java/com/sakhtyar/monitoring/application/Phase06FakeMarketFeed.java",
+        "backend/modules/monitoring/src/main/java/com/sakhtyar/monitoring/config/MonitoringSchedulingConfig.java"
+      ],
+      "candidateTests": [
+        "backend/modules/monitoring/src/test/java/com/sakhtyar/monitoring/application/Phase06FakeMarketFeedTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "784cc91ee856430e3da791a20d94a73ec0c3346a",
+        "path": "backend/modules/monitoring/pom.xml"
+      },
+      "id": "MODULE-MONITORING",
+      "owner": "monitoring",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 5,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/notification/src/main/java/com/sakhtyar/notification/api/NotificationController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/notification/src/main/java/com/sakhtyar/notification/api/NotificationController.java",
+        "backend/modules/notification/src/main/java/com/sakhtyar/notification/api/NotificationDtos.java",
+        "backend/modules/notification/src/main/java/com/sakhtyar/notification/application/NotificationService.java",
+        "backend/modules/notification/src/main/java/com/sakhtyar/notification/application/Phase06FakeNotificationOutbox.java"
+      ],
+      "candidateTests": [
+        "backend/modules/notification/src/test/java/com/sakhtyar/notification/application/NotificationScopeBoundaryTest.java",
+        "backend/modules/notification/src/test/java/com/sakhtyar/notification/application/Phase06FakeNotificationOutboxTest.java",
+        "backend/modules/notification/src/test/java/com/sakhtyar/notification/application/Phase3NotificationOutboxIsolationTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "24822e7e7abaecbe0c8276530108fef855fecf8b",
+        "path": "backend/modules/notification/pom.xml"
+      },
+      "id": "MODULE-NOTIFICATION",
+      "owner": "notification",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 4,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/owner/src/main/java/com/sakhtyar/owner/api/OwnerController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/owner/src/main/java/com/sakhtyar/owner/api/OwnerController.java",
+        "backend/modules/owner/src/main/java/com/sakhtyar/owner/api/OwnerDtos.java",
+        "backend/modules/owner/src/main/java/com/sakhtyar/owner/application/OwnerService.java",
+        "backend/modules/owner/src/main/java/com/sakhtyar/owner/application/OwnershipFractions.java",
+        "backend/modules/owner/src/main/java/com/sakhtyar/owner/domain/OwnerEntity.java",
+        "backend/modules/owner/src/main/java/com/sakhtyar/owner/domain/OwnerRepository.java",
+        "backend/modules/owner/src/main/java/com/sakhtyar/owner/mapper/OwnerMapper.java"
+      ],
+      "candidateTests": [
+        "backend/modules/owner/src/test/java/com/sakhtyar/owner/application/Phase10OwnerPrivacyContractTest.java",
+        "backend/modules/owner/src/test/java/com/sakhtyar/owner/application/Phase10OwnerServiceSecurityTest.java",
+        "backend/modules/owner/src/test/java/com/sakhtyar/owner/application/Phase10OwnershipFractionsTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "7ad303b27006551d189a06a491ba0cc53a5e6cdd",
+        "path": "backend/modules/owner/pom.xml"
+      },
+      "id": "MODULE-OWNER",
+      "owner": "owner",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 7,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/persian-intelligence/src/main/java/com/sakhtyar/persian/PersianIntelligenceCapability.java",
+        "backend/modules/persian-intelligence/src/main/java/com/sakhtyar/persian/PersianIntelligenceDependencyManager.java",
+        "backend/modules/persian-intelligence/src/main/java/com/sakhtyar/persian/PersianTextNormalizer.java"
+      ],
+      "candidateTests": [],
+      "evidence": {
+        "gitBlob": "03a495a8d105434ef90465425f743d8a286afc30",
+        "path": "backend/modules/persian-intelligence/pom.xml"
+      },
+      "id": "MODULE-PERSIAN-INTELLIGENCE",
+      "owner": "persian-intelligence",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 3,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/property/src/main/java/com/sakhtyar/property/api/PropertyController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/property/src/main/java/com/sakhtyar/property/api/PropertyController.java",
+        "backend/modules/property/src/main/java/com/sakhtyar/property/api/PropertyDtos.java",
+        "backend/modules/property/src/main/java/com/sakhtyar/property/application/PropertyNumeric.java",
+        "backend/modules/property/src/main/java/com/sakhtyar/property/application/PropertyService.java",
+        "backend/modules/property/src/main/java/com/sakhtyar/property/domain/PropertyEntity.java",
+        "backend/modules/property/src/main/java/com/sakhtyar/property/domain/PropertyRepository.java",
+        "backend/modules/property/src/main/java/com/sakhtyar/property/mapper/PropertyMapper.java"
+      ],
+      "candidateTests": [
+        "backend/modules/property/src/test/java/com/sakhtyar/property/application/Phase09PropertyNumericTest.java",
+        "backend/modules/property/src/test/java/com/sakhtyar/property/application/Phase09PropertySchemaContractTest.java",
+        "backend/modules/property/src/test/java/com/sakhtyar/property/application/Phase09PropertyServiceSecurityTest.java",
+        "backend/modules/property/src/test/java/com/sakhtyar/property/application/Phase09PropertyWriteContractTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "f5f372ed73e129b90ae8c5a26da11834c10887c5",
+        "path": "backend/modules/property/pom.xml"
+      },
+      "id": "MODULE-PROPERTY",
+      "owner": "property",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 7,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase02FixtureCatalogController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase02SharedDatabaseAuditController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase07DiagnosticCenterController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase08SafetyReadinessController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase09PreflightSessionController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase09RuntimeModeController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/QualityController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/SimulationBusinessE2EController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/SimulationController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/E2E14FixtureExecutor.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/E2EArtifactIntegrity.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/E2EEvidenceCollector.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/E2EExecutionContext.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/E2ETesterIdentityService.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/ExternalEffectGuard.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/FixtureContext.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/IsolationEvidence.java"
+      ],
+      "candidateTests": [
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/E2EArtifactIntegrityTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/E2EEvidenceCollectorHardeningTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/E2EEvidenceCollectorTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/E2ETesterIdentityServiceTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02BlockedFixtureLifecycleTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02FakeEffectsTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02FixtureCatalogControllerTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02FixtureCatalogTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02OutboundGuardTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02RestrictedIsolationProbeContractTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02RestrictedIsolationProbeIT.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02ScopedFakeStorageTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02SharedDatabaseAuditCglibTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02SharedDatabaseAuditControllerTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase02SharedDbContractTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase05SyntheticFixtureManifestTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase06ReusePhase02GuardTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase07DiagnosticControllerTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase07DiagnosticExecutorsTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase08BusinessAdmissionBeforeWriteTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase08SafetyAdmissionTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase08SafetyReadinessControllerTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase08SyntheticFixturePlanTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase09PreflightSessionControllerTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase09RestrictedLoginInspectorTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase09RuntimeModeControllerTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase09RuntimePolicyTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/Phase09SafetyBlockerCatalogTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/QualityCatalogTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/ScenarioExecutorFailClosedContractTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/ScenarioExecutorRegistryTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/SimulationAutoRoleContractTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/SimulationBusinessE2ESecurityTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/SimulationCatalogContractTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/SimulationControllerWorkspaceAccessContractTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/SimulationCoreFixtureBootstrapGateTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/SimulationScenarioDomainAuditTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/SimulationScenarioPlansTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/SimulationWorkspaceAuthorizationServiceTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/T10DatasourceIdentityProbeTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/T10FixtureAdminConnectionProviderTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/T10RuntimeRoleGuardTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/phase2/Phase2OfflineContractsTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/phase2/Phase2RegistryOfflineContractTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/phase3/Phase3OfflineContractsTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/phase3/Phase3RegistryFailClosedTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/t10/SimulationDependencyPlannerTest.java",
+        "backend/modules/quality/src/test/java/com/sakhtyar/quality/t10/SimulationSafetyPolicyTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "5ece282e57312ed676760ccd33588583ddb69c4f",
+        "path": "backend/modules/quality/pom.xml"
+      },
+      "id": "MODULE-QUALITY",
+      "owner": "quality",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 99,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/api/RegulationController.java",
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/api/RegulationEvidenceController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/api/RegulationController.java",
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/api/RegulationDtos.java",
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/api/RegulationEvidenceController.java",
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/application/RegulationEvidenceService.java",
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/application/RegulationService.java",
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/application/UrbanRuleConflictPolicy.java",
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/application/UrbanRuleEvaluator.java",
+        "backend/modules/regulation/src/main/java/com/sakhtyar/regulation/domain/EvaluationOutcome.java"
+      ],
+      "candidateTests": [
+        "backend/modules/regulation/src/test/java/com/sakhtyar/regulation/application/Phase17BBindingInvalidationTest.java",
+        "backend/modules/regulation/src/test/java/com/sakhtyar/regulation/application/Phase17BConflictPolicyTest.java",
+        "backend/modules/regulation/src/test/java/com/sakhtyar/regulation/application/Phase17BExactArithmeticTest.java",
+        "backend/modules/regulation/src/test/java/com/sakhtyar/regulation/application/Phase17EvidenceAuthorizationTest.java",
+        "backend/modules/regulation/src/test/java/com/sakhtyar/regulation/application/Phase17RegulationAuthorizationTest.java",
+        "backend/modules/regulation/src/test/java/com/sakhtyar/regulation/application/UrbanRuleEvaluatorTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "7d79f9a98b942365db13e823e14dde9fb39ff075",
+        "path": "backend/modules/regulation/pom.xml"
+      },
+      "id": "MODULE-REGULATION",
+      "owner": "regulation",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 16,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/risk/src/main/java/com/sakhtyar/risk/package-info.java"
+      ],
+      "candidateTests": [],
+      "evidence": {
+        "gitBlob": "018eff976b6a09baa85f54d1bd2c386326a45115",
+        "path": "backend/modules/risk/pom.xml"
+      },
+      "id": "MODULE-RISK",
+      "owner": "risk",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 1,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/api/ScenarioController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/api/ScenarioController.java",
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/api/ScenarioDtos.java",
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/application/ScenarioService.java",
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/domain/ConstructionScenarioEntity.java",
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/domain/ConstructionScenarioItemEntity.java",
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/domain/ConstructionScenarioItemRepository.java",
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/domain/ConstructionScenarioRepository.java",
+        "backend/modules/scenario/src/main/java/com/sakhtyar/scenario/domain/QualityLevel.java"
+      ],
+      "candidateTests": [
+        "backend/modules/scenario/src/test/java/com/sakhtyar/scenario/application/Phase18CCostChainTest.java",
+        "backend/modules/scenario/src/test/java/com/sakhtyar/scenario/domain/ScenarioEnumsTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "0b28033fbb714262fbf206339a94bfabf68a7e02",
+        "path": "backend/modules/scenario/pom.xml"
+      },
+      "id": "MODULE-SCENARIO",
+      "owner": "scenario",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 18,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/api/SensitivityController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/api/SensitivityController.java",
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/api/SensitivityDtos.java",
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/application/SensitivityCalculator.java",
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/application/SensitivityService.java",
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/domain/SensitivityAnalysisEntity.java",
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/domain/SensitivityAnalysisRepository.java",
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/domain/SensitivityPointEntity.java",
+        "backend/modules/sensitivity/src/main/java/com/sakhtyar/sensitivity/domain/SensitivityPointRepository.java"
+      ],
+      "candidateTests": [
+        "backend/modules/sensitivity/src/test/java/com/sakhtyar/sensitivity/application/Phase05SensitivityCaseAccessTest.java",
+        "backend/modules/sensitivity/src/test/java/com/sakhtyar/sensitivity/application/Phase05SensitivityGoldenTest.java",
+        "backend/modules/sensitivity/src/test/java/com/sakhtyar/sensitivity/application/SensitivityCalculatorTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "c9c49271213be3df25aebb3c2c0440a8f981a1ef",
+        "path": "backend/modules/sensitivity/pom.xml"
+      },
+      "id": "MODULE-SENSITIVITY",
+      "owner": "sensitivity",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 8,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/shared-kernel/src/main/java/com/sakhtyar/shared/api/ApiExceptionHandler.java",
+        "backend/modules/shared-kernel/src/main/java/com/sakhtyar/shared/contract/CanonicalAgentRequest.java",
+        "backend/modules/shared-kernel/src/main/java/com/sakhtyar/shared/contract/CanonicalAgentResponse.java",
+        "backend/modules/shared-kernel/src/main/java/com/sakhtyar/shared/contract/DataOrigin.java",
+        "backend/modules/shared-kernel/src/main/java/com/sakhtyar/shared/contract/SchemaVersions.java",
+        "backend/modules/shared-kernel/src/main/java/com/sakhtyar/shared/xml/XmlContractException.java",
+        "backend/modules/shared-kernel/src/main/java/com/sakhtyar/shared/xml/XmlContractValidator.java"
+      ],
+      "candidateTests": [
+        "backend/modules/shared-kernel/src/test/java/com/sakhtyar/shared/api/Phase04ApiErrorContractTest.java",
+        "backend/modules/shared-kernel/src/test/java/com/sakhtyar/shared/api/Phase07HttpErrorContractTest.java",
+        "backend/modules/shared-kernel/src/test/java/com/sakhtyar/shared/contract/Phase04CanonicalContractsTest.java",
+        "backend/modules/shared-kernel/src/test/java/com/sakhtyar/shared/xml/Phase04XmlSecurityTest.java",
+        "backend/modules/shared-kernel/src/test/java/com/sakhtyar/shared/xml/XmlContractValidatorTest.java"
+      ],
+      "evidence": {
+        "gitBlob": "b48a83583b33cb83963babc10374b3d0eca6256f",
+        "path": "backend/modules/shared-kernel/pom.xml"
+      },
+      "id": "MODULE-SHARED-KERNEL",
+      "owner": "shared-kernel",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 7,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [],
+      "candidateSymbols": [
+        "backend/modules/urban-planning/src/main/java/com/sakhtyar/urbanplanning/package-info.java"
+      ],
+      "candidateTests": [],
+      "evidence": {
+        "gitBlob": "160d76e50ab67e8c20b13d5fef4dcba1e706657a",
+        "path": "backend/modules/urban-planning/pom.xml"
+      },
+      "id": "MODULE-URBAN-PLANNING",
+      "owner": "urban-planning",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 1,
+      "status": "UNVERIFIED"
+    },
+    {
+      "candidateApis": [
+        "backend/modules/web-bff/src/main/java/com/sakhtyar/webbff/api/Phase517WebController.java",
+        "backend/modules/web-bff/src/main/java/com/sakhtyar/webbff/api/WebBffController.java"
+      ],
+      "candidateSymbols": [
+        "backend/modules/web-bff/src/main/java/com/sakhtyar/webbff/api/Phase517WebController.java",
+        "backend/modules/web-bff/src/main/java/com/sakhtyar/webbff/api/WebBffController.java",
+        "backend/modules/web-bff/src/main/java/com/sakhtyar/webbff/application/WebBffService.java"
+      ],
+      "candidateTests": [],
+      "evidence": {
+        "gitBlob": "66496a5bb3efdb3b8dfc35c4a2c8d1c6c599744a",
+        "path": "backend/modules/web-bff/pom.xml"
+      },
+      "id": "MODULE-WEB-BFF",
+      "owner": "web-bff",
+      "reason": "Git path evidence only; inspect implementation and execute acceptance tests",
+      "sourceCount": 3,
+      "status": "UNVERIFIED"
+    }
+  ],
+  "commit": "ff43f80a6fd52bfd3e69c169b49ef9b4df0dbbc3",
+  "declaredOnly": true,
+  "modules": {
+    "agent-contracts": {
+      "dependsOn": [],
+      "pom": "backend/modules/agent-contracts/pom.xml",
+      "sha256": "eebfdddc74747f629d37a66b7d3f7b51140dbec297d6be5277a40a4799c3bc27"
+    },
+    "agents": {
+      "dependsOn": [
+        "agent-contracts",
+        "ai-runtime",
+        "analysis",
+        "audit",
+        "builder",
+        "casefile",
+        "contract",
+        "finance",
+        "globalization",
+        "knowledge",
+        "market-intelligence",
+        "property",
+        "regulation",
+        "sensitivity",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/agents/pom.xml",
+      "sha256": "a45421627ed077b102fe2ccdddb85ae0a30b19980a8bf390dc0b7f6ca4c8299f"
+    },
+    "ai-capabilities": {
+      "dependsOn": [
+        "agent-contracts"
+      ],
+      "pom": "backend/modules/ai-capabilities/pom.xml",
+      "sha256": "cab5b72d40107a610533336d0aefad7c1178a944804071f7201d0d8e11092c20"
+    },
+    "ai-interaction-history": {
+      "dependsOn": [
+        "agent-contracts"
+      ],
+      "pom": "backend/modules/ai-interaction-history/pom.xml",
+      "sha256": "00550f8b780e368bed67eb99866925a4751c97cdd2f0779abe882acdbcce8e4c"
+    },
+    "ai-runtime": {
+      "dependsOn": [],
+      "pom": "backend/modules/ai-runtime/pom.xml",
+      "sha256": "4131fa8452331ad8c5be238a5a52ae51928a5e0232113e1e54de4465c9333502"
+    },
+    "analysis": {
+      "dependsOn": [
+        "audit",
+        "casefile",
+        "property",
+        "regulation",
+        "scenario",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/analysis/pom.xml",
+      "sha256": "39d6808af77990139f98bfe26402c3924d1ff2c3c177dcd257976c07b9ae6917"
+    },
+    "app": {
+      "dependsOn": [
+        "agents",
+        "ai-interaction-history",
+        "analysis",
+        "assembly",
+        "audit",
+        "automation",
+        "builder",
+        "casefile",
+        "config",
+        "contract",
+        "crawler",
+        "document",
+        "finance",
+        "geo",
+        "globalization",
+        "identity",
+        "integration-neshan",
+        "intelligence",
+        "knowledge",
+        "market-intelligence",
+        "material",
+        "monitoring",
+        "notification",
+        "owner",
+        "persian-intelligence",
+        "property",
+        "quality",
+        "regulation",
+        "scenario",
+        "sensitivity",
+        "shared-kernel",
+        "web-bff"
+      ],
+      "pom": "backend/app/pom.xml",
+      "sha256": "cbaf9473d5fbbc47b4a765f44f8fa1644fcb5a22927a49c1f5518e97e3d3a7c4"
+    },
+    "assembly": {
+      "dependsOn": [
+        "audit",
+        "material",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/assembly/pom.xml",
+      "sha256": "398410ecc98ce8fa5d8b477d62b49c09d913d5f483549ce9f092f4b0d5308de2"
+    },
+    "audit": {
+      "dependsOn": [],
+      "pom": "backend/modules/audit/pom.xml",
+      "sha256": "ec562d13d5ee8067ee47b2f226bdbf14de9aed6fc4d9671be076d4d4eaec14fe"
+    },
+    "automation": {
+      "dependsOn": [],
+      "pom": "backend/modules/automation/pom.xml",
+      "sha256": "a67ace13564cf6a2b641dcd09e3b667e2d13d909d6c765cbe1eb44882a2caab4"
+    },
+    "builder": {
+      "dependsOn": [
+        "audit",
+        "casefile",
+        "contract",
+        "property",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/builder/pom.xml",
+      "sha256": "ec2c0f237b7ee0108d8d03c38bd2edd8c73c232f01506c73ccf753177fb3ee0d"
+    },
+    "casefile": {
+      "dependsOn": [
+        "audit",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/casefile/pom.xml",
+      "sha256": "aab90902b227932c756189d77f0de44e8e3e6c1d704b4e34b2aa36fce2bffbe6"
+    },
+    "config": {
+      "dependsOn": [],
+      "pom": "backend/modules/config/pom.xml",
+      "sha256": "65ac5bd7f5a926d6b5520c16dbb591b574af1de71530aeb79eea9e8ae2b13d01"
+    },
+    "contract": {
+      "dependsOn": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/contract/pom.xml",
+      "sha256": "4d9402f4966dc63cfa1f931df70e002b739c0535592ae1e77593d9ded7865a3c"
+    },
+    "crawler": {
+      "dependsOn": [
+        "audit",
+        "globalization",
+        "knowledge",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/crawler/pom.xml",
+      "sha256": "dcf572e05d00f1d85038fa20aa98c2a82aee7f26713106970a7fc990d4970c9a"
+    },
+    "document": {
+      "dependsOn": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/document/pom.xml",
+      "sha256": "af3644f5930b2c82f2b9215c638d366fb2701573170663f42e0c6714e1d95bcb"
+    },
+    "feasibility": {
+      "dependsOn": [],
+      "pom": "backend/modules/feasibility/pom.xml",
+      "sha256": "48bea3a0a06db5de989b729c18c4899bcf5937aed3281ed09bafe97becb8d670"
+    },
+    "finance": {
+      "dependsOn": [
+        "analysis",
+        "audit",
+        "builder",
+        "casefile",
+        "owner",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/finance/pom.xml",
+      "sha256": "1e29113a87e3aa62afe5496371e5eebe68300c2152a6ca9526197d9cfa89ff75"
+    },
+    "geo": {
+      "dependsOn": [
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/geo/pom.xml",
+      "sha256": "9214b248bb4a8d22317d791033680ed8ab2a66dbf9d83f27d42703f265841f46"
+    },
+    "globalization": {
+      "dependsOn": [
+        "audit",
+        "casefile",
+        "identity",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/globalization/pom.xml",
+      "sha256": "71ecc90a1cf4bd05c9c8575b48fe478bbd4220bf35640e0a95172488032d92f8"
+    },
+    "identity": {
+      "dependsOn": [
+        "audit",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/identity/pom.xml",
+      "sha256": "c585e3667f5bc0febdf259f7786ce5b61d513c80c418519af8643c65a7b62815"
+    },
+    "integration-neshan": {
+      "dependsOn": [
+        "geo"
+      ],
+      "pom": "backend/modules/integration-neshan/pom.xml",
+      "sha256": "5e4f22bf3246362b1c3c99f3b15f06978c8d59421873417b21b6f64d9a6148e3"
+    },
+    "intelligence": {
+      "dependsOn": [],
+      "pom": "backend/modules/intelligence/pom.xml",
+      "sha256": "c24df406c4ad75c46157aa4990e3156bd93df2d1a5b77ea8e91f9165c1e1444f"
+    },
+    "knowledge": {
+      "dependsOn": [
+        "ai-runtime",
+        "audit",
+        "document",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/knowledge/pom.xml",
+      "sha256": "3be443b000cf351823199b9223ff89c8f9ca7368be39a5e167c340142612dd1a"
+    },
+    "market-intelligence": {
+      "dependsOn": [
+        "audit",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/market-intelligence/pom.xml",
+      "sha256": "aa9693d4a288aa1fcfc4116379a03f1e54f15684dd525b500b9aff10bb2a8162"
+    },
+    "material": {
+      "dependsOn": [
+        "audit",
+        "knowledge",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/material/pom.xml",
+      "sha256": "d7ae064b77e7e93cab3b824adefc74e2a48a27d410f64db5a8a26ac0207ccbba"
+    },
+    "monitoring": {
+      "dependsOn": [
+        "audit",
+        "market-intelligence",
+        "notification"
+      ],
+      "pom": "backend/modules/monitoring/pom.xml",
+      "sha256": "547bb88b7715811c98758ec9244e36723fecb0f762ef2960a08be3ae7bc34304"
+    },
+    "notification": {
+      "dependsOn": [
+        "audit"
+      ],
+      "pom": "backend/modules/notification/pom.xml",
+      "sha256": "ea528bd62facade6393bc486004cbf8f39cb2c649c0cf40fba5a29daff088861"
+    },
+    "owner": {
+      "dependsOn": [
+        "audit",
+        "property",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/owner/pom.xml",
+      "sha256": "5cca417ef493afc2fb5be6c51aa5f1d4c77ea323195fb6621b56ef39a1eec969"
+    },
+    "persian-intelligence": {
+      "dependsOn": [],
+      "pom": "backend/modules/persian-intelligence/pom.xml",
+      "sha256": "148c6545fdf17dd41c7acf0eb3f75f6cabd74107fb4873a403307e705d973f3e"
+    },
+    "property": {
+      "dependsOn": [
+        "audit",
+        "casefile",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/property/pom.xml",
+      "sha256": "a1eba5804915147e38ae16277c9940505aca7ef85a1e7710585e37d791ed0423"
+    },
+    "quality": {
+      "dependsOn": [
+        "identity"
+      ],
+      "pom": "backend/modules/quality/pom.xml",
+      "sha256": "35559723b38d37e1deb2a023128c70ca77bb8e4ce41836c2cc0fe8fe93067830"
+    },
+    "regulation": {
+      "dependsOn": [
+        "audit",
+        "casefile",
+        "globalization",
+        "knowledge",
+        "property",
+        "scenario",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/regulation/pom.xml",
+      "sha256": "161a94b1779133ecf645fba297504d51b27f544a1fb9fd95e2fa06d89138649e"
+    },
+    "risk": {
+      "dependsOn": [],
+      "pom": "backend/modules/risk/pom.xml",
+      "sha256": "8d5c96ea0dd00ea206a6ba3210e488d2c714ba97df352a54d4274937d78ce907"
+    },
+    "scenario": {
+      "dependsOn": [
+        "assembly",
+        "audit",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/scenario/pom.xml",
+      "sha256": "0b2ea8b182244135f470468b54de4faab6994b06ff2d5c1413f2f37596731298"
+    },
+    "sensitivity": {
+      "dependsOn": [
+        "audit",
+        "casefile",
+        "finance",
+        "shared-kernel"
+      ],
+      "pom": "backend/modules/sensitivity/pom.xml",
+      "sha256": "70b3694fe86d14e07abdbb4f41db630db38f5f18ac70bc3d234c8b6f710aa453"
+    },
+    "shared-kernel": {
+      "dependsOn": [],
+      "pom": "backend/modules/shared-kernel/pom.xml",
+      "sha256": "f8f3157a131ef7cb22412e0e64208ed396cd023556cfc9bb6dcb528bb17ec4c7"
+    },
+    "urban-planning": {
+      "dependsOn": [],
+      "pom": "backend/modules/urban-planning/pom.xml",
+      "sha256": "752c37953355af10b764b07a8f28bd7938716da6bbedd9462e837cd4554e78e6"
+    },
+    "web-bff": {
+      "dependsOn": [
+        "analysis",
+        "builder",
+        "casefile",
+        "contract",
+        "finance",
+        "market-intelligence",
+        "property",
+        "regulation",
+        "sensitivity"
+      ],
+      "pom": "backend/modules/web-bff/pom.xml",
+      "sha256": "836617c9fc6fd2b087ba1fe4bcd87a3aadc40929f13e9ac1af2aa3c42ccaa748"
+    }
+  },
+  "schemaVersion": "1.0",
+  "tree": "498bf74150cdd55fed652ebdc537a8f0f6fcb50d"
+}

@@ -1,0 +1,363 @@
+{
+  "schemaVersion": "1.0",
+  "baselineCommit": "ff43f80a6fd52bfd3e69c169b49ef9b4df0dbbc3",
+  "scope": "Owner proposals, NOT implementation or acceptance; product and engineering owners preserved.",
+  "crossPhaseGates": [
+    "Security/ACL/REAL-TEST and resource limits are mandatory from phase 00, not deferred to 18.",
+    "04-implementation requires RDF/SHACL contract from 05-01/02 before writes; phase graph intentionally does not wait for all phase 05.",
+    "07/08 model-free only until 09 accepted; embeddings, reranking and LLM disabled.",
+    "11/12 share Worker contract; actual code execution waits for 12 acceptance; Git delivery waits for 13.",
+    "14 may start after 00."
+  ],
+  "phases": [
+    {
+      "id": "UKG-00",
+      "name": "Baseline Architecture",
+      "owner": "engineering",
+      "status": "UNVERIFIED",
+      "confidence": "SOURCE_REVIEWED",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "gitBlob": "ed8403b1d0ace074e554da204569c3362d3def5c"
+        }
+      ],
+      "requires": []
+    },
+    {
+      "id": "UKG-01",
+      "name": "Data separation",
+      "owner": "config",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/config/pom.xml",
+          "gitBlob": "3477207d0b212dfe3b37bfede4a23be083cc44c0"
+        }
+      ],
+      "requires": [
+        "UKG-00"
+      ]
+    },
+    {
+      "id": "UKG-02",
+      "name": "Unified Knowledge Graph",
+      "owner": "knowledge",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/knowledge/pom.xml",
+          "gitBlob": "32251c712bb6f03bbcd0500c60e0b330d1557b66"
+        }
+      ],
+      "requires": [
+        "UKG-00",
+        "UKG-01"
+      ]
+    },
+    {
+      "id": "UKG-03",
+      "name": "Engineering Knowledge Graph",
+      "owner": "context-engine",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "engineering/context-engine/pom.xml",
+          "gitBlob": "320d27ef0f78781d223af3aa58d7c118ea9d7f80"
+        }
+      ],
+      "requires": [
+        "UKG-02"
+      ]
+    },
+    {
+      "id": "UKG-04",
+      "name": "Business Knowledge Graph",
+      "owner": "knowledge",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/knowledge/pom.xml",
+          "gitBlob": "32251c712bb6f03bbcd0500c60e0b330d1557b66"
+        }
+      ],
+      "requires": [
+        "UKG-02"
+      ]
+    },
+    {
+      "id": "UKG-05",
+      "name": "Ontology and governance",
+      "owner": "knowledge",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/knowledge/pom.xml",
+          "gitBlob": "32251c712bb6f03bbcd0500c60e0b330d1557b66"
+        }
+      ],
+      "requires": [
+        "UKG-02"
+      ]
+    },
+    {
+      "id": "UKG-06",
+      "name": "Git intelligence",
+      "owner": "context-engine",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "engineering/context-engine/pom.xml",
+          "gitBlob": "320d27ef0f78781d223af3aa58d7c118ea9d7f80"
+        }
+      ],
+      "requires": [
+        "UKG-03"
+      ]
+    },
+    {
+      "id": "UKG-07",
+      "name": "Search and GraphRAG",
+      "owner": "knowledge",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/knowledge/pom.xml",
+          "gitBlob": "32251c712bb6f03bbcd0500c60e0b330d1557b66"
+        }
+      ],
+      "requires": [
+        "UKG-02",
+        "UKG-03"
+      ]
+    },
+    {
+      "id": "UKG-08",
+      "name": "Context Engine and memory",
+      "owner": "context-engine",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "engineering/context-engine/pom.xml",
+          "gitBlob": "320d27ef0f78781d223af3aa58d7c118ea9d7f80"
+        }
+      ],
+      "requires": [
+        "UKG-03",
+        "UKG-07"
+      ]
+    },
+    {
+      "id": "UKG-09",
+      "name": "AI API gateway",
+      "owner": "ai-runtime",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/ai-runtime/pom.xml",
+          "gitBlob": "20f31da26a6f59e0884f68e54d627c72f882d1f8"
+        }
+      ],
+      "requires": [
+        "UKG-00"
+      ]
+    },
+    {
+      "id": "UKG-10",
+      "name": "Agent platform",
+      "owner": "agents",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/agents/pom.xml",
+          "gitBlob": "d991f24fd3efe6d69f508083925239d51f0acf7b"
+        }
+      ],
+      "requires": [
+        "UKG-09"
+      ]
+    },
+    {
+      "id": "UKG-11",
+      "name": "Software development agent",
+      "owner": "agents",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/agents/pom.xml",
+          "gitBlob": "d991f24fd3efe6d69f508083925239d51f0acf7b"
+        }
+      ],
+      "requires": [
+        "UKG-06",
+        "UKG-08",
+        "UKG-10"
+      ]
+    },
+    {
+      "id": "UKG-12",
+      "name": "Development worker",
+      "owner": "automation",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/automation/pom.xml",
+          "gitBlob": "1a397c4b2229368c0edf2178d092db558828c94f"
+        }
+      ],
+      "requires": [
+        "UKG-00",
+        "UKG-10"
+      ]
+    },
+    {
+      "id": "UKG-13",
+      "name": "Delivery and DevOps",
+      "owner": "automation",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/automation/pom.xml",
+          "gitBlob": "1a397c4b2229368c0edf2178d092db558828c94f"
+        }
+      ],
+      "requires": [
+        "UKG-06",
+        "UKG-11",
+        "UKG-12"
+      ]
+    },
+    {
+      "id": "UKG-14",
+      "name": "Frontend and design system",
+      "owner": "frontend",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "frontend/package.json",
+          "gitBlob": "9b1557305ead9cba7e9ea9b561c1e5294df61140"
+        }
+      ],
+      "requires": [
+        "UKG-00"
+      ]
+    },
+    {
+      "id": "UKG-15",
+      "name": "Graph studio",
+      "owner": "frontend",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "frontend/package.json",
+          "gitBlob": "9b1557305ead9cba7e9ea9b561c1e5294df61140"
+        }
+      ],
+      "requires": [
+        "UKG-02",
+        "UKG-05",
+        "UKG-14"
+      ]
+    },
+    {
+      "id": "UKG-16",
+      "name": "Context and development studio",
+      "owner": "frontend",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "frontend/package.json",
+          "gitBlob": "9b1557305ead9cba7e9ea9b561c1e5294df61140"
+        }
+      ],
+      "requires": [
+        "UKG-08",
+        "UKG-11",
+        "UKG-12",
+        "UKG-14"
+      ]
+    },
+    {
+      "id": "UKG-17",
+      "name": "AI gateway studio",
+      "owner": "frontend",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "frontend/package.json",
+          "gitBlob": "9b1557305ead9cba7e9ea9b561c1e5294df61140"
+        }
+      ],
+      "requires": [
+        "UKG-09",
+        "UKG-14"
+      ]
+    },
+    {
+      "id": "UKG-18",
+      "name": "Security and governance",
+      "owner": "identity/audit/quality",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/identity/pom.xml",
+          "gitBlob": "dfbb7450948e80477f25c33f69ad9db8b9babbd2"
+        }
+      ],
+      "requires": [
+        "UKG-00"
+      ]
+    },
+    {
+      "id": "UKG-19",
+      "name": "Integration and rollout",
+      "owner": "quality",
+      "status": "UNVERIFIED",
+      "confidence": "PATH_ONLY",
+      "evidence": [
+        {
+          "path": "backend/modules/quality/pom.xml",
+          "gitBlob": "5ece282e57312ed676760ccd33588583ddb69c4f"
+        }
+      ],
+      "requires": [
+        "UKG-01",
+        "UKG-02",
+        "UKG-03",
+        "UKG-04",
+        "UKG-05",
+        "UKG-06",
+        "UKG-07",
+        "UKG-08",
+        "UKG-09",
+        "UKG-10",
+        "UKG-11",
+        "UKG-12",
+        "UKG-13",
+        "UKG-14",
+        "UKG-15",
+        "UKG-16",
+        "UKG-17",
+        "UKG-18"
+      ]
+    }
+  ]
+}
