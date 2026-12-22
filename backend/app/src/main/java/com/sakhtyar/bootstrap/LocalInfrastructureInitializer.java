@@ -55,6 +55,23 @@ public final class LocalInfrastructureInitializer
         validateServices(docker, composePath, services);
         LocalInfrastructureLog.info("Compose convergence and validation ms: " + (System.nanoTime() - serviceStart) / 1_000_000L);
         verifyEndpoints(docker, composePath);
+        if (!environment.matchesProfiles("production", "server", "development", "test")
+                && environment.getProperty("app.ukg.local-bootstrap.enabled", Boolean.class, false)) {
+            try {
+                var result = docker.run(Duration.ofMinutes(12),
+                        environment.getProperty("app.database-migration.python-executable", "python"),
+                        "-B", projectRoot.resolve("scripts/ukg/local_graph_bootstrap.py").toString(),
+                        "--root", projectRoot.toString());
+                if (result.exitCode() == 0) {
+                    LocalInfrastructureLog.info("Neo4j: authenticated query passed; CA trust unverified.");
+                } else {
+                    LocalInfrastructureLog.warn("Neo4j: BLOCKED; graph integration remains disabled.");
+                }
+            } catch (IllegalStateException ex) {
+                LocalInfrastructureLog.warn("Neo4j: DEGRADED; core startup continues.");
+            }
+        }
+
 
         LocalInfrastructureLog.ok("============================================================");
         LocalInfrastructureLog.ok("Core local infrastructure is READY; observability may be degraded.");
