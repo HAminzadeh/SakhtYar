@@ -1,0 +1,64 @@
+# Use a unique explicit -p sakhtyar-ukg01-test-<random hex> each run.
+# No production volumes, ports, network, or seed data.
+services:
+  test-postgres:
+    image: ${UKG01_TEST_PG_IMAGE:?Approved PostgreSQL 17 image and digest required}
+    restart: "no"
+    environment:
+      POSTGRES_DB: ukg01_disposable
+      POSTGRES_USER: ukg01_test_owner
+      POSTGRES_PASSWORD_FILE: /run/secrets/test_pg_auth
+    secrets: [test_pg_auth]
+    tmpfs:
+      - /var/lib/postgresql/data:rw,noexec,nosuid,size=2g
+    networks: [test_pg_private]
+    mem_limit: 2g
+    cpus: 2
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "ukg01_test_owner", "-d", "ukg01_disposable"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  test-graph:
+    image: ${UKG01_NEO4J_IMAGE:?Approved Neo4j Community version and digest required}
+    restart: "no"
+    environment:
+      NEO4J_AUTH_FILE: /run/secrets/test_graph_auth
+      NEO4J_server_http_enabled: "false"
+      NEO4J_server_https_enabled: "false"
+      NEO4J_server_bolt_tls__level: REQUIRED
+      NEO4J_dbms_ssl_policy_bolt_enabled: "true"
+      NEO4J_dbms_ssl_policy_bolt_base__directory: /ssl/bolt
+      NEO4J_dbms_ssl_policy_bolt_client__auth: NONE
+      NEO4J_server_memory_heap_initial__size: 256m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    secrets: [test_graph_auth]
+    tmpfs:
+      - /data:rw,nosuid,size=2g
+    volumes:
+      - type: bind
+        source: ${UKG01_TEST_TLS_DIR:?Separate test certificates required}
+        target: /ssl/bolt
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [test_graph_private]
+    mem_limit: 2g
+    cpus: 1
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/7687'"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 60s
+networks:
+  test_pg_private:
+    internal: true
+  test_graph_private:
+    internal: true
+secrets:
+  test_pg_auth:
+    file: ${UKG01_TEST_PG_AUTH_FILE:?Unique test-only secret required}
+  test_graph_auth:
+    file: ${UKG01_TEST_GRAPH_AUTH_FILE:?Unique test-only secret required}

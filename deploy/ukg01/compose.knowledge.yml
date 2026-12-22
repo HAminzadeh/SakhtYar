@@ -1,0 +1,44 @@
+# Standalone project; do not merge with the existing product compose.
+name: sakhtyar-ukg01-knowledge
+services:
+  knowledge-graph:
+    image: ${UKG01_NEO4J_IMAGE:?Approved Neo4j Community version and digest required}
+    restart: "no"
+    environment:
+      NEO4J_AUTH_FILE: /run/secrets/knowledge_auth
+      NEO4J_server_http_enabled: "false"
+      NEO4J_server_https_enabled: "false"
+      NEO4J_server_bolt_tls__level: REQUIRED
+      NEO4J_dbms_ssl_policy_bolt_enabled: "true"
+      NEO4J_dbms_ssl_policy_bolt_base__directory: /ssl/bolt
+      NEO4J_dbms_ssl_policy_bolt_client__auth: NONE
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 1G
+      NEO4J_server_memory_pagecache_size: 512m
+    secrets:
+      - knowledge_auth
+    volumes:
+      - graph_data:/data
+      - type: bind
+        source: ${UKG01_KNOWLEDGE_TLS_DIR:?Approved private cert directory required}
+        target: /ssl/bolt
+        read_only: true
+        bind:
+          create_host_path: false
+    networks: [knowledge_private]
+    cpus: 2
+    mem_limit: 3g
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/7687'"]
+      interval: 10s
+      timeout: 3s
+      retries: 12
+      start_period: 60s
+networks:
+  knowledge_private:
+    internal: true
+volumes:
+  graph_data:
+secrets:
+  knowledge_auth:
+    file: ${UKG01_KNOWLEDGE_AUTH_FILE:?Unique secret file outside repository required}

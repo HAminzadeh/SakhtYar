@@ -1,0 +1,3500 @@
+{
+  "baseCommit": "5b2e0feeb3e1e67ef4fd15207639c5a9836688be",
+  "branch": "v2",
+  "privilegeObjects": 240,
+  "evidence": [
+    {
+      "path": "AGENTS.md",
+      "gitBlobSha1": "ed8403b1d0ace074e554da204569c3362d3def5c"
+    },
+    {
+      "path": "engineering/ai-harness/CHATGPT-PROJECT-INSTRUCTIONS.md",
+      "gitBlobSha1": "c1d4822dd8da9cd38f17f864af583871346f62e8"
+    },
+    {
+      "path": "docker-compose.yml",
+      "gitBlobSha1": "1b10692a7f5b2a4e90f885db2e78582ffd465e06"
+    },
+    {
+      "path": "compose.spring-local.yml",
+      "gitBlobSha1": "b03c113b3a16e7483f23f69a3884dc1cf38411bf"
+    },
+    {
+      "path": "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigRegistry.java",
+      "gitBlobSha1": "683c33f21478fe9ac896d32d82598f9b3dd1a4e5"
+    },
+    {
+      "path": "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigDoctorService.java",
+      "gitBlobSha1": "7b4e8b08b317cb0a47d6a0de69f9509ce389b1e2"
+    },
+    {
+      "path": "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase02SharedDatabaseAuditController.java",
+      "gitBlobSha1": "e808a600bfb2db79f6a996a6b1a2f6d75954c5bc"
+    },
+    {
+      "path": "backend/modules/quality/src/main/java/com/sakhtyar/quality/T10DatasourceIdentityProbe.java",
+      "gitBlobSha1": "eacfb9283bcb0a62c8ea257175e469f82979288b"
+    },
+    {
+      "path": "tests/phase02/docker-compose.test-clone.yml",
+      "gitBlobSha1": "9742b0845a48de147c0dab96aef8a68bf2e3b366"
+    },
+    {
+      "path": "scripts/maintenance/backup-server.sh",
+      "gitBlobSha1": "5a0ec4737a92aa710f015b8cfa193099baff12e2"
+    },
+    {
+      "path": "docs/architecture/ukg-00/TEST-REPORT.md",
+      "gitBlobSha1": "2fabb075f29a43201f3c78c5f8a83e4df3badd11"
+    },
+    {
+      "path": "docs/architecture/ukg-00/ADRS.md",
+      "gitBlobSha1": "dfdd93c66f0e7bf7a976a3915f739e68dc14af4e"
+    },
+    {
+      "path": "backend/pom.xml",
+      "gitBlobSha1": "c861c047fb398ac77753e58f87a417bae19d20b8"
+    },
+    {
+      "path": "scripts/database/runtime_privileges.reviewed.json",
+      "gitBlobSha1": "0824a7b85643692ef770c96d84be42392baacb33"
+    },
+    {
+      "path": "scripts/database/phase02_isolation_gate_readonly.sql",
+      "gitBlobSha1": "e89113d65199e2e040ca1aa01a92e20317bffef1"
+    },
+    {
+      "path": "scripts/database/phase02_catalog_readonly.sql",
+      "gitBlobSha1": "3812654d91c4b0ab4842a3dd5cb265711dd63289"
+    },
+    {
+      "path": "backend/modules/config/src/main/java/com/sakhtyar/config/PlatformConfigAdminController.java",
+      "gitBlobSha1": "62315a80aca651ff7f2aa8ef5aba5e9a0b2d9045"
+    },
+    {
+      "path": "backend/modules/config/src/main/java/com/sakhtyar/config/PlatformConfigService.java",
+      "gitBlobSha1": "579cc4e3e11106e4a7d9ec4b7306140bab4c6605"
+    },
+    {
+      "path": "backend/app/src/main/resources/application.yml",
+      "gitBlobSha1": "7b9eada52c0b1fb9eca299ce57f5e3ac749042c8"
+    },
+    {
+      "path": "backend/app/src/main/resources/application-development.yml",
+      "gitBlobSha1": "30c67f85b170430342b2f56f0199d2651cd902d5"
+    },
+    {
+      "path": "backend/app/src/main/resources/application-production.yml",
+      "gitBlobSha1": "ebd58fe455fb47ec2233db4bfcbd67a9591851c3"
+    },
+    {
+      "path": "deploy/postgres/Dockerfile",
+      "gitBlobSha1": "a188aeeaa838dc481fec3f946c71d90e8961ebfb"
+    },
+    {
+      "path": "backend/modules/quality/pom.xml",
+      "gitBlobSha1": "5ece282e57312ed676760ccd33588583ddb69c4f"
+    },
+    {
+      "path": "backend/app/src/main/resources/db/migration/V46__phase516_service_backed_intelligence.sql",
+      "gitBlobSha1": "dd3de7271ea12e31278038157e940f5beb2e0151"
+    },
+    {
+      "path": "backend/app/src/main/resources/db/migration/V57__construction_case_access.sql",
+      "gitBlobSha1": "86188cd10d3e7e6598c8e9f45cacb0e6093d5e0b"
+    },
+    {
+      "path": "backend/app/src/main/resources/db/migration/V60__core_test_scope_guard.sql",
+      "gitBlobSha1": "5807e358af75440106e5fbee03b84c22861efe2d"
+    },
+    {
+      "path": "backend/app/src/main/resources/db/migration/V61__simulation_external_safety_guards.sql",
+      "gitBlobSha1": "183be64f912146e5bc817f76b7c2ac3781d4d5db"
+    },
+    {
+      "path": "backend/app/src/main/resources/db/migration/V74__ai_financial_reservation_foundation.sql",
+      "gitBlobSha1": "df6c5b7a936266ebab87de3021442a6a2c6abce8"
+    },
+    {
+      "path": "backend/app/src/main/resources/db/migration/V80__ai08_document_review_jobs.sql",
+      "gitBlobSha1": "cb6d2502eb22cd5cc2c32c0333b116d9ad6684d1"
+    },
+    {
+      "path": "backend/app/src/main/resources/db/migration/V81__ai12_prompt_review_revision.sql",
+      "gitBlobSha1": "f7b93af7995dd1d39b2035509afff562269e2d32"
+    }
+  ],
+  "topology": [
+    {
+      "id": "postgres-existing",
+      "scope": "REAL_AND_LOGICAL_TEST",
+      "owner": "existing Flyway/schema owner",
+      "consumer": "existing domain runtime and quality",
+      "classification": "RESTRICTED",
+      "retention": "existing policy; review pending",
+      "privilegeReference": "scripts/database/runtime_privileges.reviewed.json",
+      "status": "PHYSICAL_ISOLATION_UNVERIFIED"
+    },
+    {
+      "id": "neo4j-knowledge",
+      "scope": "KNOWLEDGE",
+      "owner": "proposed knowledge operator",
+      "consumer": "future graph runtime",
+      "classification": "DERIVED_RESTRICTED",
+      "retention": "review pending",
+      "privilegeReference": "UKG01_KNOWLEDGE_AUTH_FILE",
+      "status": "DISABLED"
+    },
+    {
+      "id": "postgres-test",
+      "scope": "TEST",
+      "owner": "ukg01_test_owner",
+      "consumer": "approved test runner",
+      "classification": "SYNTHETIC",
+      "retention": "disposable",
+      "privilegeReference": "UKG01_TEST_PG_AUTH_FILE",
+      "status": "NOT_PROVISIONED"
+    },
+    {
+      "id": "neo4j-test",
+      "scope": "TEST",
+      "owner": "test graph administrator",
+      "consumer": "approved test runner",
+      "classification": "SYNTHETIC",
+      "retention": "disposable",
+      "privilegeReference": "UKG01_TEST_GRAPH_AUTH_FILE",
+      "status": "NOT_PROVISIONED"
+    },
+    {
+      "id": "minio-existing",
+      "scope": "REAL_AND_LOGICAL_TEST",
+      "owner": "existing storage operator",
+      "consumer": "existing domain services",
+      "classification": "RESTRICTED",
+      "retention": "existing policy; review pending",
+      "privilegeReference": "MINIO_SECRET_KEY",
+      "status": "DEV_ACCESS_DENIED"
+    },
+    {
+      "id": "development-artifacts",
+      "scope": "DEVELOPMENT",
+      "owner": "artifact owner",
+      "consumer": "future isolated worker",
+      "classification": "SYNTHETIC_OR_ENGINEERING",
+      "retention": "maximum 7 days proposed",
+      "privilegeReference": "future separate scoped object-storage credential",
+      "status": "CONTRACT_ONLY"
+    },
+    {
+      "id": "redis-existing",
+      "scope": "REAL_AND_LOGICAL_TEST",
+      "owner": "existing runtime operator",
+      "consumer": "existing runtime",
+      "classification": "RESTRICTED",
+      "retention": "existing policy; review pending",
+      "privilegeReference": "REDIS_PASSWORD",
+      "status": "UNCHANGED"
+    },
+    {
+      "id": "lucene-index",
+      "scope": "KNOWLEDGE",
+      "owner": "future index operator",
+      "consumer": "future retrieval service",
+      "classification": "DERIVED_RESTRICTED",
+      "retention": "rebuildable",
+      "privilegeReference": "not configured",
+      "status": "DISABLED"
+    }
+  ],
+  "catalog": [
+    {
+      "object": "routine:ai_price_revision_immutable()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:ai_quote_cost(i bigint, o bigint, ir numeric, outr numeric)",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:ai_reconcile_budget(p_policy uuid, p_attempt uuid, p_input bigint, p_output bigint)",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:ai_reserve_budget(p_policy uuid, p_attempt uuid, p_model uuid, p_input bigint, p_output bigint)",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:ai_route_history_immutable()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:ai_route_revision_after()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:ai_route_revision_before()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_assembly_component_revision()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_assembly_definition(p_id uuid)",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_assembly_revision()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_assembly_revision_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_block_test_external_queue()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_builder_review_immutable()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_builder_workflow_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_contract_revision_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_core_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_core_scope_ok(p_scope character varying, p_workspace uuid)",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_cost_scope_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_cost_snapshot_seal()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_currency_id(code_text text)",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_estimate_definition()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_estimate_definition_seal()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_material_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_material_price_evidence_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_material_scope_ok(p_scope character varying, p_workspace uuid)",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_phase02_fixture_ledger_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_phase19b_calculation_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_phase19b_definition_write_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_phase19b_line_guard()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sakhtyar_sync_currency_fk()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "routine:sync_property_geography()",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "EXECUTE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "sequence:knowledge_dataset_package_event_id_seq",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "sequence:knowledge_pipeline_event_id_seq",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "sequence:knowledge_resumable_pipeline_event_id_seq",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "sequence:knowledge_usage_event_id_seq",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "sequence:platform_config_activation_id_seq",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "sequence:platform_config_audit_id_seq",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "sequence:platform_config_value_id_seq",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "sequence:simulation_audit_id_seq",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "USAGE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:agent_conversation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:agent_message",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:agent_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_agent_route",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_budget_policy",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_budget_reservation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_guardrail_policy",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_model",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_price_revision",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_prompt",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_prompt_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_provider",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_route_revision_history",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:ai_usage_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:analysis_snapshot",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:app_user",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:audit_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:auth_session",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:builder_account_binding",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:builder_invitation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:builder_profile",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:builder_proposal",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:builder_proposal_revision",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:builder_verification_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:case_document",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_case",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_case_access",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_catalog_candidate",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_catalog_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_concept",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_concept_alias",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_concept_relation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_scenario",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:construction_scenario_item",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:contract_record",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:contract_revision",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:cost_assembly",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:cost_assembly_component",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:cost_assembly_revision",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:cost_estimate",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:cost_estimate_line",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:crawl_job",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:crawl_source",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:crawl_url",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:crawled_document",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:data_lineage",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:feasibility_assessment",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:feasibility_reason",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:financial_analysis",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:financial_participation_allocation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:flyway_schema_history",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_administrative_division",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_city",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_country",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_country_currency",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_country_language",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_currency",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_fx_rate",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_language",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:global_master_data_import",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:intelligence_workflow_execution",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:intelligence_workflow_step",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_agent_snapshot",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_baseline",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_delete_backup",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_import_batch",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_import_document",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_import_issue",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_import_item",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_import_review_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_lifecycle_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_publication",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ai_text_revision",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_assertion_candidate",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_candidate",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_chunk",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_conflict",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_current_output",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_dataset",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_dataset_artifact",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_dataset_package",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_dataset_package_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_dedup_cluster",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_dedup_member",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_dirty_dependency",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_document",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_document_classification",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_document_classification_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_document_diff",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_document_node",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_document_relation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_document_source_location",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_embedding_model",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_evidence",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_execution_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_extraction_quality",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_fact",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_feedback",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_golden_question",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_graph_community",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_graph_community_member",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_graph_edge",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_graph_node",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_graph_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_graphrag_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_impact_analysis",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_intake_execution",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_intake_inventory",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_intake_selection_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_legal_segment",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_lineage_edge",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_llm_export",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_manual_override",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_node_classification",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_node_entity",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_node_reference",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_ocr_page_review",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_output_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_pinned_item",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_pipeline_checkpoint",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_pipeline_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_pipeline_profile",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_pipeline_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_pipeline_run_document",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_pipeline_step_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_preparation_candidate",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_processed_source",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_provenance_activity",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_provenance_link",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_quality_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_reference",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_relation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_release",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_release_component",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_resumable_pipeline_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_review_batch",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_review_item",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_rule",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_rule_candidate",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_rule_condition",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_rule_review",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_rule_review_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_search_regression_case",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_semantic_relation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_source",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_source_artifact",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_source_document",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_source_node",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_source_page",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_source_policy",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_term",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_term_alias",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_term_revision",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:knowledge_usage_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:learning_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:market_observation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:market_snapshot",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:material_item",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:material_price_aggregate",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:material_price_anomaly",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:material_price_observation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:material_variant",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:monitoring_event",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:monitoring_rule",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:notification_outbox",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:operations_incident",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:persian_glossary_entry",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:persian_input_request",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:platform_config_activation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:platform_config_audit",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:platform_config_value",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:platform_config_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:project_builder",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:property",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:property_owner",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:quality_package",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:quality_package_selection",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE",
+        "DELETE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:quality_test_result",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:quality_test_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:scenario_cost_snapshot",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:scenario_cost_snapshot_line",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:sensitivity_analysis",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:sensitivity_point",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_audit",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_core_fixture",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_e2e_result",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_e2e_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_e2e_step",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_fixture_contract_ledger",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_result",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_run_step",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:simulation_workspace",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:structured_knowledge_version",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:t10_e2e_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:t10_e2e_scenario_run",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:t10_e2e_step",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "DENY",
+      "privileges": [],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:urban_evaluation",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:urban_evaluation_result",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:urban_rule",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    },
+    {
+      "object": "table:user_preference",
+      "schema": "public (policy context; live owner unverified)",
+      "owner": "UNVERIFIED",
+      "consumer": "sakhtyar_runtime",
+      "classification": "RESTRICTED_UNTIL_REVIEW",
+      "retention": "UNVERIFIED",
+      "decision": "ALLOW",
+      "privileges": [
+        "SELECT",
+        "INSERT",
+        "UPDATE"
+      ],
+      "evidence": "scripts/database/runtime_privileges.reviewed.json"
+    }
+  ]
+}

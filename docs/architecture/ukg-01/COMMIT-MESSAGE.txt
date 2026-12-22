@@ -1,0 +1,15 @@
+feat(ukg-01): add gated database isolation candidate
+
+- Pin the source evidence to v2 commit 5b2e0feeb3e1e67ef4fd15207639c5a9836688be.
+- Inventory 240 declared PostgreSQL privilege objects and 30 source blobs.
+- Add fail-closed scope, operation and exact identity binding contracts.
+- Add standalone Neo4j knowledge and disposable test Compose candidates
+  with private networks, secret-file references, required TLS and limits.
+- Add owner-bound development artifact metadata and backup integrity checks.
+- Add opt-in typed metadata-only PostgreSQL administration observation,
+  with USER_MANAGE authorization, tester denial and redacted errors.
+- Preserve all published migrations, product Compose, frontend and dependencies.
+- Document isolation, image approval, physical validation and recovery gates.
+- Pass 19 synthetic offline Python tests and source inventory verification.
+- Java/Maven, Docker, physical database and Windows execution: not verified.
+- Keep graph, worker and mutation integrations disabled; phase PARTIAL/NO_GO.
