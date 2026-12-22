@@ -175,6 +175,11 @@ def quiet(c,u):
     n=query(c,u,"SELECT to_jsonb(count(*)) FROM pg_stat_activity WHERE datname=current_database() AND pid<>pg_backend_pid() AND backend_type='client backend';")
     require(n==0,'Other clients connected to sakhtyar; stop IDE/backend/workers and close DB consoles first')
 
+def should_use_direct_local_migration(mode, local_admin_mode):
+    """Allow direct migration only for local database-owner application startup."""
+    return mode == 'Startup' and bool(local_admin_mode)
+
+
 class Operator:
     def __init__(self,a):
         self.a=a; self.root=Path(a.root).resolve(); self.report={'mode':a.mode,'utc':datetime.now(timezone.utc).isoformat(),'status':'RUNNING','gates':{}}
@@ -429,7 +434,13 @@ class Operator:
         if mode in ('DryRun', 'ApplyDatabase', 'Startup'):
             if not self.local_admin_mode:
                 self.prepare_role_policy()
-        self.backup(); self.clone_preflight(mode != 'Clone')
+        direct_local = should_use_direct_local_migration(mode, self.local_admin_mode)
+        self.backup()
+        if direct_local:
+            self.gate('clone_migration', 'SKIPPED (pre-release local database-owner policy)')
+            self.gate('restore_drill', 'NOT VERIFIED (archive inspection only)')
+        else:
+            self.clone_preflight(mode != 'Clone')
         if mode in ('Clone', 'DryRun'): return
         require(mode in ('ApplyDatabase', 'Startup'), 'Unknown execution mode')
         require(git(self.root, 'rev-parse', 'HEAD') == self.head
@@ -442,6 +453,7 @@ class Operator:
                 and schema_hash(self.c, self.owner) == self.schema_before
                 and roles_hash(self.c, self.owner) == self.roles_before,
                 'Live schema/history/role drift since backup')
+        require(all(sha(p) == self.report['backup'][p.name]['sha256'] for p in (self.dump, self.roles)), 'Backup hash mismatch before live apply')
         quiet(self.c, self.owner)
         if not self.local_admin_mode:
             import role_lifecycle as r
@@ -451,16 +463,27 @@ class Operator:
         self.fly(self.c, self.password, 'migrate', self.entries[-1]['version'])
         self.fly(self.c, self.password, 'validate')
         require(not history_gate(history(self.c, self.owner), self.entries), 'Live migration history incomplete')
-        require(set(tables(self.c, self.owner)) - set(self.before_tables) == set(self.report['new_tables']),
-                'Live new table inventory differs from clone')
+        live_tables = set(tables(self.c, self.owner))
+        if direct_local:
+            self.report['new_tables'] = sorted(live_tables - set(self.before_tables))
+            self.report['removed_tables'] = sorted(set(self.before_tables) - live_tables)
+        else:
+            require(live_tables - set(self.before_tables) == set(self.report['new_tables']),
+                    'Live new table inventory differs from clone')
         if not self.local_admin_mode:
             import role_lifecycle as r
             r.apply_pending(self, self.c, self.owner, [e['version'] for e in self.pending], self.report['new_tables'])
         live_schema = schema_bytes(self.c, self.owner)
         post_dir = self.work / 'post-migration-schema'; post_dir.mkdir(exist_ok=True)
-        comparison = compare_schema(post_dir, (self.work / 'clone-migrated-schema.private.sql').read_bytes(), live_schema)
-        self.gate('post_migration_schema_comparison', comparison)
-        require(comparison['matches'], 'Live schema fingerprint differs from migrated clone; do not rerun automatically')
+        if direct_local:
+            (post_dir / 'live-schema.private.sql').write_bytes(live_schema)
+            self.report['live_schema_sha256'] = hashlib.sha256(live_schema).hexdigest()
+            self.gate('post_migration_schema_comparison', 'NOT VERIFIED against clone; live schema captured')
+            self.gate('schema_history', 'CURRENT')
+        else:
+            comparison = compare_schema(post_dir, (self.work / 'clone-migrated-schema.private.sql').read_bytes(), live_schema)
+            self.gate('post_migration_schema_comparison', comparison)
+            require(comparison['matches'], 'Live schema fingerprint differs from migrated clone; do not rerun automatically')
         if not self.local_admin_mode:
             self.check_runtime(self.c, self.owner, [e['version'] for e in self.pending], False, self.report['new_tables'])
         else:

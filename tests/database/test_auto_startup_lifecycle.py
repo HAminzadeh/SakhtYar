@@ -12,6 +12,7 @@ import migration_lifecycle as m
 class AutomaticStartupLifecycleTests(unittest.TestCase):
     def make_operator(self, pending):
         op = object.__new__(m.Operator)
+        op.local_admin_mode = False
         op.a = SimpleNamespace(mode='Startup', check_backend=False)
         op.pending = pending
         op.role = 'sakhtyar_runtime'
@@ -57,6 +58,15 @@ class AutomaticStartupLifecycleTests(unittest.TestCase):
         op.prepare_role_policy.assert_called_once_with()
         op.backup.assert_called_once_with()
         op.clone_preflight.assert_called_once_with(True)
+
+    def test_direct_local_migration_policy_is_strictly_scoped(self):
+        self.assertTrue(m.should_use_direct_local_migration('Startup', True))
+        self.assertFalse(m.should_use_direct_local_migration('Startup', False))
+        self.assertFalse(m.should_use_direct_local_migration('DryRun', True))
+        self.assertFalse(m.should_use_direct_local_migration('Clone', True))
+        self.assertFalse(m.should_use_direct_local_migration('ApplyDatabase', True))
+        self.assertFalse(m.should_use_direct_local_migration('Verify', True))
+        self.assertFalse(m.should_use_direct_local_migration('Backup', True))
 
     def test_startup_never_accepts_an_unrestricted_runtime_role(self):
         op = self.make_operator([{'version': 74, 'name': 'V74__next.sql'}])

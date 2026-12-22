@@ -2,8 +2,9 @@
 """Local-only Spring startup adapter for the guarded SakhtYar migration lifecycle.
 
 The default local-admin path uses the configured local database-owner credential and
-skips only the sakhtyar_runtime ACL review/provisioning gate. Backup, clone rehearsal,
-Flyway validation, local-target identity, and schema comparison remain mandatory.
+skips the sakhtyar_runtime ACL review and clone rehearsal for pre-release local use.
+Backup, Flyway validation and local-target identity remain mandatory.
+Live schema is captured; restore and clone equivalence are not verified.
 The restricted-runtime path remains available when local-admin mode is disabled.
 """
 from __future__ import annotations

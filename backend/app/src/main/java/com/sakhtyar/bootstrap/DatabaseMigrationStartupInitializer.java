@@ -130,7 +130,7 @@ public final class DatabaseMigrationStartupInitializer
         }
         System.out.println("[SakhtYar Migration] Source: " + root);
         System.out.println("[SakhtYar Migration] Runtime role: " + RUNTIME_ROLE);
-        System.out.println("[SakhtYar Migration] Backup and isolated clone are required before live apply.");
+        System.out.println("[SakhtYar Migration] Backup is required before live apply. Pre-release local database-owner mode skips clone rehearsal; restricted mode retains it.");
 
         // Do not promote a database if the actual application credential cannot log in.
         // Missing first-run policy must still reach the clone-only draft path.
