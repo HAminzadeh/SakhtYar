@@ -26,10 +26,10 @@ public final class SimulationCoreFixtureService {
     private final DataSource dataSource;
     private final boolean bootstrapAllowed;
 
-    public SimulationCoreFixtureService(T10FixtureAdminConnectionProvider adminConnections,
+    public SimulationCoreFixtureService(FixtureAdminConnectionProvider adminConnections,
             @org.springframework.beans.factory.annotation.Value("${APP_T10_FIXTURE_ENABLE_ROLE_BOOTSTRAP:false}")
             boolean explicitlyEnableRoleBootstrap) {
-        T10FixtureAdminConnectionProvider provider = Objects.requireNonNull(adminConnections);
+        FixtureAdminConnectionProvider provider = Objects.requireNonNull(adminConnections);
         this.dataSource = provider.dataSource();
         // REAL and TEST share PostgreSQL: never create/rotate a LOGIN role through
         // an implicit application-DataSource fallback. Operator opt-in is required.

@@ -32,8 +32,8 @@ class Phase02FixtureCatalogTest {
     }
     @Test void sandboxKeysRejectTraversalAndOtherRuns() {
         UUID w=UUID.randomUUID(),r=UUID.randomUUID();
-        Phase02SandboxNamespaces a=new Phase02SandboxNamespaces(w,r);
-        Phase02SandboxNamespaces b=new Phase02SandboxNamespaces(w,UUID.randomUUID());
+        SandboxNamespaces a=new SandboxNamespaces(w,r);
+        SandboxNamespaces b=new SandboxNamespaces(w,UUID.randomUUID());
         assertTrue(a.ownsMinioKey(a.minioKey("safe/report.json")));
         assertFalse(b.ownsMinioKey(a.minioKey("safe/report.json")));
         assertTrue(a.ownsRedisKey(a.redisKey("counts")));

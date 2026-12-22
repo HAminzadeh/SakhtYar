@@ -54,7 +54,7 @@ public class SecurityConfig {
         CorsConfiguration config = new CorsConfiguration();
         // Exact origins only: never enable wildcard, embedded credentials, or
         // non-loopback cleartext HTTP with browser credentials.
-        config.setAllowedOrigins(Phase03AllowedOrigins.parse(allowedOrigins));
+        config.setAllowedOrigins(AllowedOrigins.parse(allowedOrigins));
         config.setAllowedMethods(
                 List.of(
                         "GET",

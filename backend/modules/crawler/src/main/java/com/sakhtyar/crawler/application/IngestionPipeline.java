@@ -80,11 +80,11 @@ public class IngestionPipeline {
 
         if (maxPages <= 0) throw new SecurityException("Crawler page limit must be positive");
         // Respect the declared robots policy before creating a job or discovering pages.
-        Phase04RobotsPolicy robots = Phase04RobotsPolicy.allowAll();
+        RobotsPolicy robots = RobotsPolicy.allowAll();
         if (source.isRespectRobots()) {
             URI robotsUrl = URI.create(source.getSeedUrl()).resolve("/robots.txt");
             CrawlTargetPolicy.requireAllowedHost(robotsUrl, source.getAllowedHost());
-            robots = Phase04RobotsPolicy.fromResponse(
+            robots = RobotsPolicy.fromResponse(
                     pageFetcher.fetch(robotsUrl.toString(), source.getTimeoutMs(), source.getUserAgent()),
                     source.getUserAgent());
         }

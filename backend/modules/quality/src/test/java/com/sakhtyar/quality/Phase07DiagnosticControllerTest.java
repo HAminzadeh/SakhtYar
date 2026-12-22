@@ -15,7 +15,7 @@ import static org.mockito.Mockito.*;
 class Phase07DiagnosticControllerTest {
     private final SimulationScenarioChecks checks=mock(SimulationScenarioChecks.class);
     private final SimulationWorkspaceAuthorizationService owners=mock(SimulationWorkspaceAuthorizationService.class);
-    private final Phase07DiagnosticCenterController controller=new Phase07DiagnosticCenterController(
+    private final DiagnosticCenterController controller=new DiagnosticCenterController(
         checks,owners,List.of(new Phase07E2E01Executor(),new Phase07E2E02Executor(),new Phase07E2E03Executor(),
         new Phase07E2E04Executor(),new Phase07E2E05Executor(),new Phase07E2E06Executor(),
         new Phase07E2E07Executor(),new Phase07E2E08Executor(),new Phase07E2E09Executor(),
@@ -37,7 +37,7 @@ class Phase07DiagnosticControllerTest {
         when(checks.domainIntegrity(any()))
             .thenReturn(new SimulationScenarioChecks.Outcome("BLOCKED","restricted TEST login not proven",Map.of()));
         Map<String,Object> result=controller.run(
-            new Phase07DiagnosticCenterController.Request(workspace,List.of("E2E-01")),admin());
+            new DiagnosticCenterController.Request(workspace,List.of("E2E-01")),admin());
         assertEquals("COMPLETED",result.get("state"));
         assertEquals(24,result.get("diagnosticExecutorCount"));
         assertEquals(0,result.get("businessScenarioPassedCount"));
@@ -50,7 +50,7 @@ class Phase07DiagnosticControllerTest {
 
     @Test void missingAdminAndForeignWorkspaceFailBeforeProbes() {
         UUID workspace=UUID.randomUUID();
-        var req=new Phase07DiagnosticCenterController.Request(workspace,List.of("E2E-01"));
+        var req=new DiagnosticCenterController.Request(workspace,List.of("E2E-01"));
         assertThrows(ResponseStatusException.class,()->controller.run(req,null));
         doThrow(new ResponseStatusException(HttpStatus.NOT_FOUND,"Not found"))
             .when(owners).requireActiveOwner(eq(workspace),any());

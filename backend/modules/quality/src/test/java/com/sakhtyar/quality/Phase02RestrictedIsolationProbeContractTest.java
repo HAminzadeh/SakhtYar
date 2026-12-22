@@ -28,7 +28,7 @@ class Phase02RestrictedIsolationProbeContractTest {
                 when(r.getString(1)).thenReturn("off");
             return p;
         });
-        assertThrows(SecurityException.class,()->Phase02RestrictedIsolationProbe.inspect(c,own,other,true));
+        assertThrows(SecurityException.class,()->RestrictedIsolationProbe.inspect(c,own,other,true));
         verify(c).setReadOnly(true);
         verify(c).rollback();
         verify(c).setAutoCommit(true);

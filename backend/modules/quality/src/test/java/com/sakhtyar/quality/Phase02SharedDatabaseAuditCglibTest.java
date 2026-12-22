@@ -26,15 +26,15 @@ class Phase02SharedDatabaseAuditCglibTest {
     @Test
     void transactionalControllerCanBeSubclassProxied() {
         JdbcTemplate jdbc = mock(JdbcTemplate.class);
-        Phase02SharedDatabaseAuditController target = new Phase02SharedDatabaseAuditController(jdbc);
+        SharedDatabaseAuditController target = new SharedDatabaseAuditController(jdbc);
         ProxyFactory factory = new ProxyFactory(target);
         factory.setProxyTargetClass(true);
         factory.addAdvice((MethodBeforeAdvice) (method, args, bean) -> { });
 
         Object proxy = factory.getProxy();
         assertTrue(AopUtils.isCglibProxy(proxy));
-        Phase02SharedDatabaseAuditController controller =
-                assertInstanceOf(Phase02SharedDatabaseAuditController.class, proxy);
+        SharedDatabaseAuditController controller =
+                assertInstanceOf(SharedDatabaseAuditController.class, proxy);
         ResponseStatusException denied = assertThrows(ResponseStatusException.class,
                 () -> controller.inspect(null));
         assertEquals(HttpStatus.FORBIDDEN, denied.getStatusCode());
@@ -43,7 +43,7 @@ class Phase02SharedDatabaseAuditCglibTest {
 
     @Test
     void readOnlyContractAndEndpointArePreserved() throws NoSuchMethodException {
-        Class<Phase02SharedDatabaseAuditController> type = Phase02SharedDatabaseAuditController.class;
+        Class<SharedDatabaseAuditController> type = SharedDatabaseAuditController.class;
         assertFalse(Modifier.isFinal(type.getModifiers()));
         assertTrue(type.isAnnotationPresent(RestController.class));
         var inspect = type.getMethod("inspect", org.springframework.security.core.Authentication.class);

@@ -40,7 +40,7 @@ public class SimulationBusinessE2EController implements ApplicationListener<Appl
     @org.springframework.beans.factory.annotation.Value("${app.dev-seed.enabled:false}")
     private boolean phase08DevSeedEnabled;
     @org.springframework.beans.factory.annotation.Autowired(required=false)
-    private Phase09RuntimePolicy phase09RuntimePolicy;
+    private RuntimePolicy phase09RuntimePolicy;
     private String sourceCommit() {
         String embedded = buildProperties == null ? null : buildProperties.get("sourceCommit");
         return embedded != null && embedded.matches("(?i)[0-9a-f]{40}") ? embedded : "UNVERIFIED";
@@ -124,7 +124,7 @@ public class SimulationBusinessE2EController implements ApplicationListener<Appl
         Map<String,Object> fixtureReadiness;
         try { fixtureReadiness=fixtures.readiness(); }
         catch(RuntimeException ex) { fixtureReadiness=Map.of(); }
-        Phase08SafetyAdmission.Verdict safety=Phase08SafetyAdmission.assess(
+        SafetyAdmission.Verdict safety=SafetyAdmission.assess(
             req.workspaceId(),fixtureReadiness,observedDbIdentity,phase08DevSeedEnabled,sourceCommit());
         if(!safety.authorized())
             throw new ResponseStatusException(HttpStatus.CONFLICT,

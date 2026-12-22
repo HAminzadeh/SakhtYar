@@ -9,7 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 class SimulationCoreFixtureBootstrapGateTest {
     @Test void rejectsProvisioningWithoutExplicitOptInBeforeOpeningAnyConnection() {
-        var provider=mock(T10FixtureAdminConnectionProvider.class);
+        var provider=mock(FixtureAdminConnectionProvider.class);
         var source=mock(DataSource.class);
         when(provider.dataSource()).thenReturn(source);
         when(provider.isDedicated()).thenReturn(true);
@@ -18,7 +18,7 @@ class SimulationCoreFixtureBootstrapGateTest {
         verifyNoInteractions(source);
     }
     @Test void rejectsProvisioningWithSharedApplicationDatasourceEvenIfOptedIn() {
-        var provider=mock(T10FixtureAdminConnectionProvider.class);
+        var provider=mock(FixtureAdminConnectionProvider.class);
         var source=mock(DataSource.class);
         when(provider.dataSource()).thenReturn(source);
         when(provider.isDedicated()).thenReturn(false);

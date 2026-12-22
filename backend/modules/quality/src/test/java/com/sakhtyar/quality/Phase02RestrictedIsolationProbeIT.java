@@ -23,7 +23,7 @@ class Phase02RestrictedIsolationProbeIT {
         assertTrue(url.startsWith("jdbc:postgresql:"));
         Properties props=new Properties();props.put("user",username);props.put("password",password);
         try(Connection c=DriverManager.getConnection(url,props)) {
-            Phase02RestrictedIsolationProbe.Observation o=Phase02RestrictedIsolationProbe.inspect(
+            RestrictedIsolationProbe.Observation o=RestrictedIsolationProbe.inspect(
                 c,UUID.fromString(own),UUID.fromString(other),"1".equals(evidence));
             assertTrue(o.restrictedRole());
             assertTrue(o.workspacePolicyVerified());

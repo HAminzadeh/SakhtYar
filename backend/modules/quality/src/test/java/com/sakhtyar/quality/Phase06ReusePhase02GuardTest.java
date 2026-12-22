@@ -8,13 +8,13 @@ import static org.junit.jupiter.api.Assertions.*;
 /** Reuses the existing Phase02 TEST boundary. No database or network operation. */
 class Phase06ReusePhase02GuardTest {
     @Test void realProvidersRemainDeniedAndOnlyExplicitLoopbackMocksAllowed() {
-        assertThrows(SecurityException.class,()->Phase02OutboundGuard.denyActualOutbound(Phase02OutboundGuard.Effect.AI));
-        assertThrows(SecurityException.class,()->Phase02OutboundGuard.requireLocalMockEndpoint(
-                Phase02OutboundGuard.Effect.WEBHOOK,URI.create("http://127.0.0.1:18080"),false));
-        assertThrows(SecurityException.class,()->Phase02OutboundGuard.requireLocalMockEndpoint(
-                Phase02OutboundGuard.Effect.WEBHOOK,URI.create("http://localhost:18080"),true));
-        assertDoesNotThrow(()->Phase02OutboundGuard.requireLocalMockEndpoint(
-                Phase02OutboundGuard.Effect.WEBHOOK,URI.create("http://127.0.0.1:18080"),true));
+        assertThrows(SecurityException.class,()->OutboundEffectGuard.denyActualOutbound(OutboundEffectGuard.Effect.AI));
+        assertThrows(SecurityException.class,()->OutboundEffectGuard.requireLocalMockEndpoint(
+                OutboundEffectGuard.Effect.WEBHOOK,URI.create("http://127.0.0.1:18080"),false));
+        assertThrows(SecurityException.class,()->OutboundEffectGuard.requireLocalMockEndpoint(
+                OutboundEffectGuard.Effect.WEBHOOK,URI.create("http://localhost:18080"),true));
+        assertDoesNotThrow(()->OutboundEffectGuard.requireLocalMockEndpoint(
+                OutboundEffectGuard.Effect.WEBHOOK,URI.create("http://127.0.0.1:18080"),true));
     }
     @Test void runAndWorkspaceFixturesAreNamespacedWithoutWrites() {
         UUID workspace=UUID.randomUUID(), a=UUID.randomUUID(), b=UUID.randomUUID();

@@ -28,11 +28,11 @@
       "gitBlobSha1": "7b4e8b08b317cb0a47d6a0de69f9509ce389b1e2"
     },
     {
-      "path": "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase02SharedDatabaseAuditController.java",
+      "path": "backend/modules/quality/src/main/java/com/sakhtyar/quality/SharedDatabaseAuditController.java",
       "gitBlobSha1": "e808a600bfb2db79f6a996a6b1a2f6d75954c5bc"
     },
     {
-      "path": "backend/modules/quality/src/main/java/com/sakhtyar/quality/T10DatasourceIdentityProbe.java",
+      "path": "backend/modules/quality/src/main/java/com/sakhtyar/quality/DatasourceIdentityProbe.java",
       "gitBlobSha1": "eacfb9283bcb0a62c8ea257175e469f82979288b"
     },
     {

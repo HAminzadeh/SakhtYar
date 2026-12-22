@@ -35,15 +35,15 @@ class Phase11OfficeValidationTest {
                 "[Content_Types].xml", "types", "word/document.xml", "document")));
         var xlsx = new MockMultipartFile("file", "data.xlsx", XLSX, zip(Map.of(
                 "[Content_Types].xml", "types", "xl/workbook.xml", "workbook")));
-        assertDoesNotThrow(() -> Phase03DocumentSafety.validateUpload(docx));
-        assertDoesNotThrow(() -> Phase03DocumentSafety.validateUpload(xlsx));
+        assertDoesNotThrow(() -> DocumentSafetyPolicy.validateUpload(docx));
+        assertDoesNotThrow(() -> DocumentSafetyPolicy.validateUpload(xlsx));
     }
 
     @Test
     void arbitraryZipIsNotOfficeDocument() throws IOException {
         var fake = new MockMultipartFile("file", "fake.docx", DOCX,
                 zip(Map.of("payload.bin", "arbitrary zip")));
-        assertThrows(IllegalArgumentException.class, () -> Phase03DocumentSafety.validateUpload(fake));
+        assertThrows(IllegalArgumentException.class, () -> DocumentSafetyPolicy.validateUpload(fake));
     }
 
     @Test
@@ -53,7 +53,7 @@ class Phase11OfficeValidationTest {
         var macro = new MockMultipartFile("file", "macro.docx", DOCX, zip(Map.of(
                 "[Content_Types].xml", "types", "word/document.xml", "document",
                 "word/vbaProject.bin", "bad")));
-        assertThrows(IllegalArgumentException.class, () -> Phase03DocumentSafety.validateUpload(traversal));
-        assertThrows(IllegalArgumentException.class, () -> Phase03DocumentSafety.validateUpload(macro));
+        assertThrows(IllegalArgumentException.class, () -> DocumentSafetyPolicy.validateUpload(traversal));
+        assertThrows(IllegalArgumentException.class, () -> DocumentSafetyPolicy.validateUpload(macro));
     }
 }

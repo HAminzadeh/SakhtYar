@@ -88,12 +88,12 @@ public class DocumentService {
                 || !TransactionSynchronizationManager.isSynchronizationActive()) {
             throw new IllegalStateException("A managed transaction is required for document upload.");
         }
-        Phase03DocumentSafety.validateUpload(file);
+        DocumentSafetyPolicy.validateUpload(file);
 
         UUID documentId = UUID.randomUUID();
-        String filename = Phase03DocumentSafety.safeFilename(file.getOriginalFilename());
+        String filename = DocumentSafetyPolicy.safeFilename(file.getOriginalFilename());
         String key = "cases/" + caseId + "/" + documentId + "/" + filename;
-        Phase03DocumentSafety.requireOwnedObjectKey(caseId, documentId, key);
+        DocumentSafetyPolicy.requireOwnedObjectKey(caseId, documentId, key);
 
         boolean rollbackCleanupRegistered = false;
         try {
@@ -153,7 +153,7 @@ public class DocumentService {
         DocumentEntity entity = repository.findById(documentId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Document not found."));
         requireCase(entity.getCaseId(), false);
-        Phase03DocumentSafety.requireOwnedObjectKey(
+        DocumentSafetyPolicy.requireOwnedObjectKey(
                 entity.getCaseId(), entity.getId(), entity.getObjectKey());
 
         try {

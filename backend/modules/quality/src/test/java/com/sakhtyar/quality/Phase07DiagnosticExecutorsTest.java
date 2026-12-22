@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class Phase07DiagnosticExecutorsTest {
-    private final List<Phase07DiagnosticExecutor> executors=List.of(
+    private final List<DiagnosticExecutor> executors=List.of(
         new Phase07E2E01Executor(),
         new Phase07E2E02Executor(),
         new Phase07E2E03Executor(),
@@ -35,10 +35,10 @@ class Phase07DiagnosticExecutorsTest {
 
     @Test void all24UniqueExecutorsHaveRealPhase02OfflineChecks() {
         assertEquals(24,executors.size());
-        assertEquals(24,executors.stream().map(Phase07DiagnosticExecutor::scenarioId).distinct().count());
+        assertEquals(24,executors.stream().map(DiagnosticExecutor::scenarioId).distinct().count());
         UUID workspace=UUID.fromString("00000000-0000-4000-8000-000000000111");
         UUID run=UUID.fromString("00000000-0000-4000-8000-000000000222");
-        for(Phase07DiagnosticExecutor executor:executors) {
+        for(DiagnosticExecutor executor:executors) {
             var proof=executor.execute(workspace,run);
             assertEquals("PASSED",proof.get("offlineContractStatus"),executor.scenarioId());
             assertEquals(false,proof.get("businessWorkflowExecuted"));
@@ -50,7 +50,7 @@ class Phase07DiagnosticExecutorsTest {
     }
 
     @Test void missingTestScopeFailsClosed() {
-        for(Phase07DiagnosticExecutor executor:executors)
+        for(DiagnosticExecutor executor:executors)
             assertThrows(IllegalArgumentException.class,()->executor.execute(null,UUID.randomUUID()));
     }
 }

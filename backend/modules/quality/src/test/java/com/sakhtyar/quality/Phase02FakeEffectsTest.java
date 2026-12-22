@@ -14,36 +14,36 @@ class Phase02FakeEffectsTest {
     @Test void recordsOnlyExplicitSyntheticSideEffect() {
         var fixture=context();var sink=new Phase02FakeEffects();
         Phase02FakeEffects.withFixture(fixture,()->{
-            sink.authorizeLocalMock(fixture,Phase02OutboundGuard.Effect.WEBHOOK,
+            sink.authorizeLocalMock(fixture,OutboundEffectGuard.Effect.WEBHOOK,
                 URI.create("http://127.0.0.1:8089/mock"),true);
-            sink.capture(fixture,Phase02OutboundGuard.Effect.WEBHOOK);
+            sink.capture(fixture,OutboundEffectGuard.Effect.WEBHOOK);
         });
-        assertEquals(1,sink.count(Phase02OutboundGuard.Effect.WEBHOOK));
+        assertEquals(1,sink.count(OutboundEffectGuard.Effect.WEBHOOK));
     }
     @Test void missingAndForeignContextAlwaysRejected() {
         var owner=context();var other=context();var sink=new Phase02FakeEffects();
-        assertThrows(SecurityException.class,()->sink.capture(owner,Phase02OutboundGuard.Effect.EMAIL));
+        assertThrows(SecurityException.class,()->sink.capture(owner,OutboundEffectGuard.Effect.EMAIL));
         Phase02FakeEffects.withFixture(owner,()->{
-            assertThrows(SecurityException.class,()->sink.capture(other,Phase02OutboundGuard.Effect.EMAIL));
+            assertThrows(SecurityException.class,()->sink.capture(other,OutboundEffectGuard.Effect.EMAIL));
             assertThrows(SecurityException.class,()->Phase02FakeEffects.withFixture(other,()->{}));
             assertThrows(SecurityException.class,()->sink.authorizeLocalMock(owner,
-                Phase02OutboundGuard.Effect.CRAWLER, URI.create("http://example.com/"),true));
+                OutboundEffectGuard.Effect.CRAWLER, URI.create("http://example.com/"),true));
             assertThrows(SecurityException.class,()->sink.authorizeLocalMock(owner,
-                Phase02OutboundGuard.Effect.CRAWLER,
+                OutboundEffectGuard.Effect.CRAWLER,
                 URI.create("http://127.0.0.1:8089/mock?token=synthetic"),true));
         });
-        assertEquals(0,sink.count(Phase02OutboundGuard.Effect.EMAIL));
+        assertEquals(0,sink.count(OutboundEffectGuard.Effect.EMAIL));
     }
     @Test void workerRequiresExplicitPropagationAndClearsContext() throws Exception {
         var owner=context();var sink=new Phase02FakeEffects();
         var failure=new AtomicReference<Throwable>();
-        Thread missing=new Thread(()->{try{sink.capture(owner,Phase02OutboundGuard.Effect.AI);}catch(Throwable t){failure.set(t);}});
+        Thread missing=new Thread(()->{try{sink.capture(owner,OutboundEffectGuard.Effect.AI);}catch(Throwable t){failure.set(t);}});
         missing.start();missing.join();
         assertInstanceOf(SecurityException.class,failure.get());
         Thread authorized=new Thread(Phase02FakeEffects.wrap(owner,
-            ()->sink.capture(owner,Phase02OutboundGuard.Effect.AI)));
+            ()->sink.capture(owner,OutboundEffectGuard.Effect.AI)));
         authorized.start();authorized.join();
-        assertEquals(1,sink.count(Phase02OutboundGuard.Effect.AI));
-        assertThrows(SecurityException.class,()->sink.capture(owner,Phase02OutboundGuard.Effect.AI));
+        assertEquals(1,sink.count(OutboundEffectGuard.Effect.AI));
+        assertThrows(SecurityException.class,()->sink.capture(owner,OutboundEffectGuard.Effect.AI));
     }
 }

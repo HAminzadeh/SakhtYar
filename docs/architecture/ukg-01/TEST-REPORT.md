@@ -13,7 +13,7 @@ CI مبنا: https://github.com/HAminzadeh/SakhtYar/actions/runs/50766557189 : f
 | UKG-01-05 | Development | قرارداد artifact مالکیت/TTL/hash/link؛ persistence و Worker غیرفعال | ukg01.py | PARTIAL |
 | UKG-01-06 | TEST | compose disposable خصوصی؛ synthetic only؛ Flyway clone و cleanup واقعی مسدود | compose.test.yml، RUNBOOK.md | PARTIAL |
 | UKG-01-07 | Connectivity | policy هویت و خطای redacted؛ اتصال Graph/rotation/pool/retry هنوز در انتظار بررسی | ukg01.py، ARCHITECTURE.md | BLOCKED |
-| UKG-01-08 | Admin | API typed و opt-in برای aggregate catalog؛ دو تست JUnit نوشته‌شده | Ukg01DatabaseAdminController*.java | PARTIAL |
+| UKG-01-08 | Admin | API typed و opt-in برای aggregate catalog؛ دو تست JUnit نوشته‌شده | KnowledgeDatabaseAdminController*.java | PARTIAL |
 | UKG-01-09 | Backup | integrity contract و restore runbook؛ اجرا و رمزنگاری واقعی تأیید نشده | ukg01.py، RUNBOOK.md | PARTIAL |
 
 اجرا در محیط Linux Python 3.12.16: 19 تست unittest PASS با fixture ساختگی. بررسی inventory: 30 source blob PASS و تطبیق catalog با 240 تصمیم privilege PASS. هیچ سرویس یا DB اجرا نشد. آزمون Java JUnit جدید، Maven، Frontend، Docker Compose rendering، TLS/auth، physical ACL/RLS، restart persistence، credential rotation، backup/restore، Windows installer: NOT RUN (Maven/Docker/pwsh و clone کامل در محیط موجود نیستند). فایل‌های Java به‌صورت کاندید و غیرفعال پیش‌فرض هستند؛ قبل از فعال‌سازی باید Maven و RBAC آزموده شوند.

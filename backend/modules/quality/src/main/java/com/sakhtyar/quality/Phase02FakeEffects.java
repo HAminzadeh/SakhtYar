@@ -11,7 +11,7 @@ import java.util.concurrent.Callable;
  */
 public final class Phase02FakeEffects {
     private static final ThreadLocal<FixtureContext> CURRENT = new ThreadLocal<>();
-    private final Phase02OutboundGuard.FakeSink sink = new Phase02OutboundGuard.FakeSink();
+    private final OutboundEffectGuard.FakeSink sink = new OutboundEffectGuard.FakeSink();
 
     public static void withFixture(FixtureContext context, Runnable task) {
         Objects.requireNonNull(context, "TEST context required");
@@ -28,19 +28,19 @@ public final class Phase02FakeEffects {
         return () -> withFixture(context, task);
     }
 
-    public void capture(FixtureContext context, Phase02OutboundGuard.Effect effect) {
+    public void capture(FixtureContext context, OutboundEffectGuard.Effect effect) {
         requireExactContext(context);
         sink.capture(effect);
     }
 
-    public void authorizeLocalMock(FixtureContext context, Phase02OutboundGuard.Effect effect,
+    public void authorizeLocalMock(FixtureContext context, OutboundEffectGuard.Effect effect,
                                    URI endpoint, boolean explicitlyEnabled) {
         requireExactContext(context);
-        Phase02OutboundGuard.requireLocalMockEndpoint(effect, endpoint, explicitlyEnabled);
+        OutboundEffectGuard.requireLocalMockEndpoint(effect, endpoint, explicitlyEnabled);
         // Approval is metadata-only. No network client/redirect handler is invoked here.
     }
 
-    public int count(Phase02OutboundGuard.Effect effect) { return sink.count(effect); }
+    public int count(OutboundEffectGuard.Effect effect) { return sink.count(effect); }
 
     private static void requireExactContext(FixtureContext expected) {
         if (expected == null || CURRENT.get() == null || !expected.equals(CURRENT.get()))

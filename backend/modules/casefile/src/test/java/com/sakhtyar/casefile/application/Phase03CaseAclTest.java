@@ -51,7 +51,7 @@ class Phase03CaseAclTest {
     }
     @Test void nestedWritesAreAuthorizedBeforeController(){
         CaseAccessService access=mock(CaseAccessService.class);
-        Phase03CaseAuthorizationInterceptor interceptor=new Phase03CaseAuthorizationInterceptor(access);
+        CaseAuthorizationInterceptor interceptor=new CaseAuthorizationInterceptor(access);
         HttpServletRequest request=mock(HttpServletRequest.class);
         var id=UUID.randomUUID();
         when(request.getContextPath()).thenReturn("");

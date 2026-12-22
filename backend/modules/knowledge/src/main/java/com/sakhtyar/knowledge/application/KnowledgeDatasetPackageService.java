@@ -427,7 +427,7 @@ public class KnowledgeDatasetPackageService {
         Path zip = temp.resolve("package.zip");
         try (InputStream in = minio.getObject(GetObjectArgs.builder()
                 .bucket(storage.bucket()).object((String)row.get("key")).build())) {
-            Phase04ArchiveGuard.copyBounded(in, zip, MAX_ZIP_BYTES);
+            ArchiveGuard.copyBounded(in, zip, MAX_ZIP_BYTES);
         } catch(Exception e) {
             new Workspace(temp, temp).close();
             throw new IOException("Could not retrieve package from MinIO.",e);
@@ -435,7 +435,7 @@ public class KnowledgeDatasetPackageService {
         try {
             Path extracted = temp.resolve("extracted");
             Files.createDirectories(extracted);
-            Phase04ArchiveGuard.inspect(zip, MAX_ZIP_BYTES, MAX_ZIP_ENTRIES, MAX_EXTRACTED_BYTES);
+            ArchiveGuard.inspect(zip, MAX_ZIP_BYTES, MAX_ZIP_ENTRIES, MAX_EXTRACTED_BYTES);
             safeUnzip(zip,extracted);
             Path root = locateManifestRoot(extracted);
             return new Workspace(temp,root);
@@ -489,7 +489,7 @@ public class KnowledgeDatasetPackageService {
         for (JsonNode a : artifacts) {
             String rel = a.path("path").asText();
             String expected = a.path("sha256").asText();
-            Phase04ArchiveGuard.requireSafePath(rel);
+            ArchiveGuard.requireSafePath(rel);
             if (!seen.add(rel.toLowerCase(Locale.ROOT))) throw new SecurityException("Duplicate manifest path");
             if (!expected.matches("(?i)[a-f0-9]{64}")) throw new SecurityException("Malformed artifact SHA256");
             Path file = root.resolve(rel).normalize();

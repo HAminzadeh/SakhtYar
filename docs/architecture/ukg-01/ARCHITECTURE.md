@@ -8,7 +8,7 @@ UKG-00 is committed, not fully accepted: the latest CI frontend, Flyway staging 
 - application.yml: datasource and Flyway credentials have separate references with legacy fallback; production real grants and principal separation must be verified, not assumed.
 - V57 case ACL; V60 forced core scope guards; V61 egress guards; V46 workflow/queue; V74 budget reservation; V80 document review jobs; V81 latest known migration. No migration modification or new DB table in this package.
 - scripts/database/runtime_privileges.reviewed.json: 240 declared objects, source grants only. inventory.json includes exact Git blob IDs and conservative per-object classifications, not live grants or ownership.
-- Phase02SharedDatabaseAuditController already performs observation-only RLS inspection; T10DatasourceIdentityProbe is existing opt-in role evidence; neither proves physical separation.
+- SharedDatabaseAuditController already performs observation-only RLS inspection; DatasourceIdentityProbe is existing opt-in role evidence; neither proves physical separation.
 - Existing workflow and review-job tables are domain-owned; there is no justification yet for a new worker metadata table in transactional DB. Worker artifact contract is independent and rejects REAL scope.
 
 ## Boundary design

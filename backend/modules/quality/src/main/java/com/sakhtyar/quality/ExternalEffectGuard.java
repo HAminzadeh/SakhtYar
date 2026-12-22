@@ -5,7 +5,7 @@ import java.net.URI;
 /** Phase02 adapter boundary: an unconfigured provider denies all effects by default. */
 @FunctionalInterface
 public interface ExternalEffectGuard {
-    void requireAllowed(FixtureContext fixture, Phase02OutboundGuard.Effect effect, URI endpoint);
+    void requireAllowed(FixtureContext fixture, OutboundEffectGuard.Effect effect, URI endpoint);
 
     static ExternalEffectGuard denyAll() {
         return (fixture, effect, endpoint) -> {

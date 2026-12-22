@@ -74,7 +74,7 @@
       "candidateApis": [
         "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/AgentCatalogController.java",
         "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/AgentController.java",
-        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/Ai02RoutingPreviewController.java",
+        "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/ModelRoutingPreviewController.java",
         "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/AiAdminController.java",
         "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/AiPlaygroundController.java",
         "backend/modules/agents/src/main/java/com/sakhtyar/agents/api/ContractInspectorController.java",
@@ -266,7 +266,7 @@
         "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/api/AnalysisSnapshotController.java",
         "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/api/AnalysisSnapshotDtos.java",
         "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/application/AnalysisSnapshotService.java",
-        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/application/Phase05NumericSnapshot.java",
+        "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/application/NumericSnapshot.java",
         "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/application/SnapshotHasher.java",
         "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/domain/AnalysisSnapshotEntity.java",
         "backend/modules/analysis/src/main/java/com/sakhtyar/analysis/domain/AnalysisSnapshotRepository.java",
@@ -294,17 +294,17 @@
     },
     {
       "candidateApis": [
-        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14AutomationController.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/AutomationController.java",
         "backend/app/src/main/java/com/sakhtyar/health/api/HealthController.java",
         "backend/app/src/main/java/com/sakhtyar/operations/AiControlOverviewController.java",
         "backend/app/src/main/java/com/sakhtyar/operations/OperationsController.java"
       ],
       "candidateSymbols": [
         "backend/app/src/main/java/com/sakhtyar/SakhtYarApplication.java",
-        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14AutomationController.java",
-        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14AutomationPolicy.java",
-        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14AutomationService.java",
-        "backend/app/src/main/java/com/sakhtyar/bootstrap/Ai14MarketFreshnessComponent.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/AutomationController.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/AutomationPolicy.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/AutomationService.java",
+        "backend/app/src/main/java/com/sakhtyar/bootstrap/MarketFreshnessComponent.java",
         "backend/app/src/main/java/com/sakhtyar/bootstrap/DatabaseMigrationPreflightInitializer.java",
         "backend/app/src/main/java/com/sakhtyar/bootstrap/DatabaseMigrationStartupInitializer.java",
         "backend/app/src/main/java/com/sakhtyar/bootstrap/DevSeedRunner.java"
@@ -499,7 +499,7 @@
         "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigRegistry.java",
         "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigRuntimeStatusService.java",
         "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigStartupReporter.java",
-        "backend/modules/config/src/main/java/com/sakhtyar/config/Phase06ConfigSandbox.java",
+        "backend/modules/config/src/main/java/com/sakhtyar/config/ConfigSandbox.java",
         "backend/modules/config/src/main/java/com/sakhtyar/config/PlatformConfigAdminController.java",
         "backend/modules/config/src/main/java/com/sakhtyar/config/PlatformConfigService.java"
       ],
@@ -594,7 +594,7 @@
         "backend/modules/document/src/main/java/com/sakhtyar/document/api/DocumentController.java",
         "backend/modules/document/src/main/java/com/sakhtyar/document/api/DocumentDtos.java",
         "backend/modules/document/src/main/java/com/sakhtyar/document/application/DocumentService.java",
-        "backend/modules/document/src/main/java/com/sakhtyar/document/application/Phase03DocumentSafety.java",
+        "backend/modules/document/src/main/java/com/sakhtyar/document/application/DocumentSafetyPolicy.java",
         "backend/modules/document/src/main/java/com/sakhtyar/document/domain/DocumentEntity.java",
         "backend/modules/document/src/main/java/com/sakhtyar/document/domain/DocumentRepository.java",
         "backend/modules/document/src/main/java/com/sakhtyar/document/infrastructure/MinioConfig.java",
@@ -1066,11 +1066,11 @@
     {
       "candidateApis": [
         "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase02FixtureCatalogController.java",
-        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase02SharedDatabaseAuditController.java",
-        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase07DiagnosticCenterController.java",
-        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase08SafetyReadinessController.java",
-        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase09PreflightSessionController.java",
-        "backend/modules/quality/src/main/java/com/sakhtyar/quality/Phase09RuntimeModeController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/SharedDatabaseAuditController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/DiagnosticCenterController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/SafetyReadinessController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/PreflightSessionController.java",
+        "backend/modules/quality/src/main/java/com/sakhtyar/quality/RuntimeModeController.java",
         "backend/modules/quality/src/main/java/com/sakhtyar/quality/QualityController.java",
         "backend/modules/quality/src/main/java/com/sakhtyar/quality/SimulationBusinessE2EController.java",
         "backend/modules/quality/src/main/java/com/sakhtyar/quality/SimulationController.java"

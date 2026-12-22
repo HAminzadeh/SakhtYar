@@ -18,9 +18,9 @@ class Phase08SyntheticFixturePlanTest {
         assertNotEquals(a.testCaseId(),a.testPropertyId());
     }
     @Test void phaseOneProofCatalogCoversExactlySevenTargetsWithoutFakeAcceptance() {
-        var targets=Phase08SecurityProofCatalog.all();
+        var targets=SecurityProofCatalog.all();
         assertEquals(7,targets.size());
-        assertEquals(7,targets.stream().map(Phase08SecurityProofCatalog.Requirement::scenarioId).distinct().count());
+        assertEquals(7,targets.stream().map(SecurityProofCatalog.Requirement::scenarioId).distinct().count());
         assertTrue(targets.stream().allMatch(x->x.report().get("businessAcceptance").equals("BLOCKED_UNTIL_REAL_PROOF")));
         assertTrue(targets.stream().anyMatch(x->x.scenarioId().equals("E2E-05") &&
             x.requiredRealProof().stream().anyMatch(s->s.contains("BLOCKED"))));
