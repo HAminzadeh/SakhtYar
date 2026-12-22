@@ -66,7 +66,7 @@ public final class LocalInfrastructureInitializer
     /** Auxiliary test dependency: never replace the real database or weaken core startup gates. */
     private static void preparePostgresTestImage(ConfigurableEnvironment environment, Path projectRoot) {
         if (environment.matchesProfiles("production", "server", "development", "test")
-                || !environment.getProperty("app.local-infrastructure.postgres-test-image.enabled", Boolean.class, true)) {
+                || !environment.getProperty("app.local-infrastructure.postgres-test-image.enabled", Boolean.class, false)) {
             return;
         }
         try {

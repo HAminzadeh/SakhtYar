@@ -8,7 +8,7 @@
 
 ## ترتیب Startup
 
-1. `Phase09ProfileSafetyInitializer`
+1. `ProfileSafetyInitializer`
 2. `LocalInfrastructureInitializer`
 3. `DatabaseMigrationStartupInitializer`
 4. `DatabaseMigrationPreflightInitializer` (فقط خواندن و کنترل تاریخچه)
@@ -56,7 +56,7 @@
 - `app.database-migration.timeout-seconds=3600` (محدوده مجاز 60 تا 7200)
 - DataSource محلی از نقش `sakhtyar_runtime` استفاده می‌کند؛ رمز آن از Secrets محلی می‌آید.
 
-`development` و `production` مقدار `startup-enabled=false` دارند. تلاش برای فعال‌کردن این قابلیت در این پروفایل‌ها توسط `Phase09ProfileSafetyInitializer` رد می‌شود.
+`development` و `production` مقدار `startup-enabled=false` دارند. تلاش برای فعال‌کردن این قابلیت در این پروفایل‌ها توسط `ProfileSafetyInitializer` رد می‌شود.
 
 ## گزارش و عیب‌یابی
 

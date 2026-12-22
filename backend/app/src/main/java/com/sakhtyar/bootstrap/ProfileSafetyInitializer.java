@@ -6,7 +6,7 @@ import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.Environment;
 
 /** Fail early, before Flyway, repositories, startup runners or local infrastructure. */
-public final class Phase09ProfileSafetyInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
+public final class ProfileSafetyInitializer implements ApplicationContextInitializer<ConfigurableApplicationContext> {
     static void validate(Environment e) {
         boolean official=Arrays.stream(e.getActiveProfiles())
             .anyMatch(s->"development".equals(s)||"production".equals(s));
@@ -14,11 +14,11 @@ public final class Phase09ProfileSafetyInitializer implements ApplicationContext
             throw new IllegalStateException("Local legacy demo seed denied: set APP_DEV_SEED_ENABLED=false; use isolated TEST workspace fixtures.");
         if(!official) return;
         if(e.getProperty("app.dev-seed.enabled",Boolean.class,false))
-            throw new IllegalStateException("Phase09 startup denied: app.dev-seed.enabled must be false");
+            throw new IllegalStateException("Startup safety validation failed: app.dev-seed.enabled must be false");
         if(e.getProperty("spring.flyway.enabled",Boolean.class,false))
-            throw new IllegalStateException("Phase09 startup denied: automatic Flyway must be false");
+            throw new IllegalStateException("Startup safety validation failed: automatic Flyway must be false");
         if(e.getProperty("app.database-migration.startup-enabled",Boolean.class,false))
-            throw new IllegalStateException("Phase09 startup denied: automatic database migration is local-profile only");
+            throw new IllegalStateException("Startup safety validation failed: automatic database migration is local-profile only");
     }
     @Override public void initialize(ConfigurableApplicationContext context) {
         validate(context.getEnvironment());

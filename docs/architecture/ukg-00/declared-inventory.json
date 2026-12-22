@@ -318,7 +318,7 @@
         "backend/app/src/test/java/com/sakhtyar/bootstrap/DatabaseMigrationStartupInitializerTest.java",
         "backend/app/src/test/java/com/sakhtyar/bootstrap/LocalInfrastructurePolicyTest.java",
         "backend/app/src/test/java/com/sakhtyar/bootstrap/LocalStartupReporterTest.java",
-        "backend/app/src/test/java/com/sakhtyar/bootstrap/Phase09ProfileSafetyInitializerTest.java",
+        "backend/app/src/test/java/com/sakhtyar/bootstrap/ProfileSafetyInitializerTest.java",
         "backend/app/src/test/java/com/sakhtyar/bootstrap/PostgresTestImageCacheSelfTest.java",
         "backend/app/src/test/java/com/sakhtyar/bootstrap/PostgresTestImageCacheTest.java",
         "backend/app/src/test/java/com/sakhtyar/observability/CorrelationIdFilterTest.java",

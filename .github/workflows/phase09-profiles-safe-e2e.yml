@@ -38,6 +38,6 @@ jobs:
         working-directory: backend
         run: >-
           mvn -B -ntp -pl app -am
-          -Dtest=Phase09ProfileSafetyInitializerTest
+          -Dtest=ProfileSafetyInitializerTest
           -Dsurefire.failIfNoSpecifiedTests=false
           -Dsakhtyar.source-commit=${{ github.sha }} test
