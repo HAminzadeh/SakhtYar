@@ -35,3 +35,30 @@ class GraphBootstrapTests(unittest.TestCase):
                 run.return_value.stdout = b'TOC Entries: 5'
                 self.assertIn('RESTORE_UNVERIFIED', m.archive_check(p, 'sakhtyar-local-db-1'))
                 self.assertEqual(run.call_args.args[0][-2:], ['pg_restore', '--list'])
+
+    def test_generated_secret_is_stable(self):
+        with tempfile.TemporaryDirectory() as d:
+            directory = Path(d).resolve()
+            root = directory / 'repo'
+            root.mkdir()
+            private = directory / 'private'
+            private.mkdir(mode=0o700)
+            p = Path(m.provision_auth(private, root))
+            before = p.read_bytes()
+            self.assertEqual(p, Path(m.provision_auth(private, root)))
+            self.assertEqual(before, p.read_bytes())
+            self.assertGreater(len(before), 40)
+
+    def test_private_directory_inside_repo_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve()
+            with self.assertRaises(ValueError):
+                m.provision_auth(root, root)
+
+    def test_cache_hash(self):
+        from graph_image_cache import digest
+        import hashlib
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / 'archive'
+            p.write_bytes(b'example')
+            self.assertEqual(digest(p), hashlib.sha256(b'example').hexdigest())

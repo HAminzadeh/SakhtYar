@@ -6,6 +6,11 @@ from pathlib import Path
 import re
 import subprocess
 import time
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from graph_image_cache import ensure_image
+from graph_private_material import provision_auth
 
 PROJECT = 'sakhtyar-ukg01-knowledge'
 IMAGE = re.compile(r'(?:docker\.io/library/)?neo4j:[\w.-]+@sha256:[0-9a-f]{64}\Z')
@@ -32,7 +37,10 @@ def settings(root, env):
     image = env.get('UKG01_NEO4J_IMAGE', '')
     if not IMAGE.fullmatch(image):
         raise ValueError('approved Neo4j digest required')
-    auth = approved_path(env['UKG01_KNOWLEDGE_AUTH_FILE'], root)
+    auth_value = env.get('UKG01_KNOWLEDGE_AUTH_FILE')
+    if not auth_value:
+        auth_value = provision_auth(env['UKG01_PRIVATE_DIR'], root)
+    auth = approved_path(auth_value, root)
     tls = approved_path(env['UKG01_KNOWLEDGE_TLS_DIR'], root, True)
     for name in ('private.key', 'public.crt'):
         p = Path(tls) / name
@@ -55,16 +63,18 @@ def bootstrap(root, env):
     image = env['UKG01_NEO4J_IMAGE']
     compose = ['docker', 'compose', '-p', PROJECT, '-f', str(root / 'deploy/ukg01/compose.knowledge.yml')]
     run(compose + ['config', '--quiet'], env)
-    try:
-        run(['docker', 'image', 'inspect', image], env)
-    except subprocess.CalledProcessError:
-        run(['docker', 'pull', image], env, 300)
+    expected = ensure_image(run, image, env, root / '.local/docker-images/ukg-neo4j')
+    # Refuse existing mismatched containers before any compose convergence.
+    existing = run(compose + ['ps', '-a', '-q', 'knowledge-graph'], env).stdout.decode().split()
+    for cid in existing:
+        info = json.loads(run(['docker', 'inspect', cid], env).stdout)[0]
+        if info['Image'] != expected or info['HostConfig']['PortBindings'] or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
+            raise ValueError('existing graph container differs from approved configuration')
     run(compose + ['up', '-d', '--no-build', '--pull', 'never', '--no-recreate'], env, 180)
     ids = run(compose + ['ps', '-q', 'knowledge-graph'], env).stdout.decode().split()
     if len(ids) != 1:
         raise ValueError('graph container identity ambiguous')
     info = json.loads(run(['docker', 'inspect', ids[0]], env).stdout)[0]
-    expected = json.loads(run(['docker', 'image', 'inspect', image], env).stdout)[0]['Id']
     if info['Image'] != expected or info['HostConfig']['PortBindings'] or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
         raise ValueError('graph container differs from approved configuration')
     # No credentials in host argv. TLS server policy is required by compose;
