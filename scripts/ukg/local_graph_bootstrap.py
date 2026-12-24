@@ -52,14 +52,18 @@ def settings(root, env):
                 UKG01_KNOWLEDGE_TLS_DIR=tls)
 
 
-def bootstrap(root, env):
-    env = settings(root, env)
+def verify_local_context(env):
     context = run(['docker', 'context', 'show'], env).stdout.decode().strip()
     if context not in ('desktop-linux', 'default') or env.get('DOCKER_HOST') or env.get('DOCKER_CONTEXT'):
         raise ValueError('local Docker context required')
     endpoint = json.loads(run(['docker', 'context', 'inspect', context], env).stdout)[0]['Endpoints']['docker']['Host']
     if not endpoint.startswith(('npipe://', 'unix://')):
         raise ValueError('remote Docker endpoint refused')
+
+
+def bootstrap(root, env):
+    env = settings(root, env)
+    verify_local_context(env)
     image = env['UKG01_NEO4J_IMAGE']
     compose = ['docker', 'compose', '-p', PROJECT, '-f', str(root / 'deploy/ukg01/compose.knowledge.yml')]
     run(compose + ['config', '--quiet'], env)
@@ -77,17 +81,33 @@ def bootstrap(root, env):
     info = json.loads(run(['docker', 'inspect', ids[0]], env).stdout)[0]
     if info['Image'] != expected or info['HostConfig']['PortBindings'] or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
         raise ValueError('graph container differs from approved configuration')
+    return authenticated_probe(ids[0], env)
+
+def authenticated_probe(cid, env, attempts=12):
     # No credentials in host argv. TLS server policy is required by compose;
     # this probe does not establish independent CA/hostname trust.
-    probe = ['docker', 'exec', ids[0], 'sh', '-ec',
-             'auth=$(cat /run/secrets/knowledge_auth); export NEO4J_USERNAME=${auth%%/*}; export NEO4J_PASSWORD=${auth#*/}; exec cypher-shell --address bolt://localhost:7687 --encryption true "RETURN 1 AS ready"']
-    for _ in range(12):
+    probe = ['docker', 'exec', cid, 'sh', '-ec',
+             'auth=$(cat /run/secrets/knowledge_auth); export NEO4J_USERNAME=${auth%%/*}; export NEO4J_PASSWORD=${auth#*/}; exec cypher-shell --address bolt+ssc://localhost:7687 "RETURN 1 AS ready"']
+    reason = "UNKNOWN"
+    for attempt in range(attempts):
         try:
-            run(probe, env, 10)
+            result = run(probe, env, 10)
+            if result.stdout.decode(errors="replace").split() != ["ready", "1"]:
+                raise ValueError("authenticated graph probe returned unexpected result")
             return 'AUTHENTICATED_QUERY_PASS_CA_TRUST_UNVERIFIED'
-        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        except subprocess.TimeoutExpired:
+            reason = "TIMEOUT"
+        except subprocess.CalledProcessError as exc:
+            detail = (exc.stderr or b"").decode(errors="replace").lower()
+            if "secured connection" in detail or "certificate" in detail:
+                reason = "TLS_CONNECTION"
+            elif "unauthorized" in detail or "authentication" in detail:
+                reason = "AUTHENTICATION"
+            else:
+                reason = "CYPHER_SHELL_EXIT_" + str(exc.returncode)
+        if attempt < attempts - 1:
             time.sleep(3)
-    raise ValueError('authenticated graph probe failed')
+    raise ValueError('authenticated graph probe failed: ' + reason)
 
 
 def archive_check(path, container):

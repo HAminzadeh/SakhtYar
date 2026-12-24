@@ -1,0 +1,43 @@
+{
+  "phase": "UKG-01-AUTO",
+  "generatedAt": "2026-12-24T17:04:22.764327+00:00",
+  "mode": "READ_ONLY_NO_STARTUP_NO_RESTORE",
+  "checks": [
+    {
+      "id": "A",
+      "status": "PASS",
+      "detail": "Image exists; RepoDigest matches"
+    },
+    {
+      "id": "B",
+      "status": "REVIEW_REQUIRED",
+      "detail": "Private material and current-user ACL checked; Windows effective access of other principals not proven"
+    },
+    {
+      "id": "C",
+      "status": "PASS",
+      "detail": "Local Docker context and Compose syntax validated; no container started"
+    },
+    {
+      "id": "D",
+      "status": "PASS",
+      "detail": "Authenticated encrypted Bolt query succeeded; CA trust unverified"
+    },
+    {
+      "id": "E",
+      "status": "NOT_RUN",
+      "detail": "No PostgreSQL archive supplied"
+    },
+    {
+      "id": "F",
+      "status": "PASS",
+      "detail": "Persistent structured successful startup record exists"
+    },
+    {
+      "id": "G",
+      "status": "PASS",
+      "detail": "50 tests executed"
+    }
+  ],
+  "overall": "PARTIAL_NO_GO"
+}
