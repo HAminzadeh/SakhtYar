@@ -1,0 +1,16 @@
+feat(ukg-01): integrate graph connectivity and validate isolated recovery
+
+- Add optional fail-closed Neo4j connectivity and read-only admin observation.
+- Use project-scoped Maven Central settings without corporate Nexus.
+- Validate TLS-authenticated Java connectivity against a disposable graph.
+- Validate synthetic Neo4j dump, restart and restore and PostgreSQL recovery.
+- Restore the selected PostgreSQL archive atomically in isolation with one NOLOGIN placeholder; count 244 tables and record integrity hashes.
+- Record user-reported evidence: 8 Java tests and 50 Python regression tests passed.
+
+DEFERRED SCOPE — BY EXPLICIT PROJECT DECISION
+- Extended database security and REAL/TEST/DEV isolation (axis 1).
+- DEV/TEST infrastructure (axis 3).
+- Full build automation and CI/CD (axis 5).
+- Final acceptance, packaging and rollback (axis 6).
+
+Preserve existing implementations. Temporary graph validation does not establish primary graph connectivity. Archive restore does not establish source-data equality or original ACL recovery. UKG-01 remains PARTIAL_NO_GO; do not enable the feature or claim full acceptance.

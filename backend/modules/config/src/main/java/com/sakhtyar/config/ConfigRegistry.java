@@ -3,6 +3,10 @@ import org.springframework.stereotype.Component;import java.util.*;
 @Component public class ConfigRegistry {
  private static ConfigDefinition d(String k,String c,String fa,String en,String dfa,String den,String type,boolean secret,String mode,String def,String prop,String env,boolean boot,boolean req){return new ConfigDefinition(k,c,fa,en,dfa,den,type,secret,mode,def,prop,env,boot,req);}
  private final List<ConfigDefinition> defs=List.of(
+ d("graph.enabled","Database","گراف فعال","Graph enabled","اتصال گراف","Enable graph connection","BOOLEAN",false,"RESTART_REQUIRED","false","app.ukg.graph.enabled","APP_UKG_GRAPH_ENABLED",false,false),
+ d("graph.uri","Database","آدرس گراف","Graph URI","آدرس گراف","Trusted Bolt URI","STRING",false,"RESTART_REQUIRED",null,"app.ukg.graph.uri","APP_UKG_GRAPH_URI",false,false),
+ d("graph.username","Database","کاربر گراف","Graph user","کاربر گراف","Graph user","SECRET",true,"RESTART_REQUIRED",null,"app.ukg.graph.username","APP_UKG_GRAPH_USERNAME",false,false),
+ d("graph.password","Database","رمز گراف","Graph password","رمز گراف","Graph credential","SECRET",true,"RESTART_REQUIRED",null,"app.ukg.graph.password","APP_UKG_GRAPH_PASSWORD",false,false),
  d("database.url","Database","آدرس JDBC","JDBC URL","آدرس اتصال PostgreSQL","PostgreSQL JDBC URL","STRING",false,"RESTART_REQUIRED","jdbc:postgresql://localhost:5432/sakhtyar","spring.datasource.url","DB_URL",true,true),
  d("database.name","Database","نام دیتابیس","Database","نام پایگاه داده PostgreSQL","PostgreSQL database name","STRING",false,"RESTART_REQUIRED","sakhtyar",null,"POSTGRES_DB",true,true),
  d("database.username","Database","نام کاربری","Username","کاربر PostgreSQL","PostgreSQL user","STRING",false,"RESTART_REQUIRED","sakhtyar","spring.datasource.username","POSTGRES_USER",true,true),

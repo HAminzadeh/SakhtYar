@@ -1,0 +1,15 @@
+feat(ukg-01): add optional graph connectivity and isolated recovery validation
+
+Add opt-in trusted Bolt connectivity, bounded driver settings, ConfigRegistry and
+ConfigDoctor integration, and authorized read-only graph observation. Add local
+regression and isolated synthetic Neo4j dump/load and restart tests.
+Previous user-reported synthetic PostgreSQL recovery: PASS.
+New runtime and Maven results must be recorded after local execution.
+Real PostgreSQL archive recovery remains NOT_RUN.
+
+DEFERRED BY PROJECT DECISION:
+- Extended database security and REAL/TEST/DEV isolation validation.
+- Development and TEST infrastructure completion.
+- Full build automation and CI/CD integration.
+- Final acceptance, installation packaging and rollback validation.
+Full UKG-01 acceptance remains pending; no production activation authorized.

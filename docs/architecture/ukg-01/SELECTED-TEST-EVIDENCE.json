@@ -1,0 +1,46 @@
+{
+  "evidence_origin": "user-reported local execution, not independently rerun",
+  "overall": "PARTIAL_NO_GO",
+  "selected_tests": "PASS",
+  "backend_java": {
+    "passed": 8,
+    "note": "7 unit tests and 1 separately executed live test"
+  },
+  "regression_passed": 50,
+  "neo4j_recovery": {
+    "status": "PASS",
+    "scope": "SYNTHETIC_NEO4J_ONLY",
+    "restart": "PASS",
+    "restore": "PASS",
+    "archive_sha256": "ef5f37456538c4d1d87711f67798ca95ef0fe54cd5b49d5030164cc499a04fcf"
+  },
+  "backend_live_graph": {
+    "status": "PASS",
+    "scope": "TEMPORARY_TLS_GRAPH_ONLY"
+  },
+  "postgres_synthetic": {
+    "status": "PASS",
+    "scope": "SYNTHETIC_POSTGRES_ONLY"
+  },
+  "postgres_real_archive": {
+    "status": "PASS",
+    "scope": "REAL_ARCHIVE_ISOLATED_RESTORE_NO_SOURCE_BASELINE",
+    "archive_sha256": "81aef428f979fcf9d013f2fea568526d06386eb1ff1ff1b3a7eae630df06785d",
+    "placeholder_roles": 1,
+    "tables_counted": 244,
+    "count_vector_sha256": "11aba999d038f477d82f8d6de4064675cbb7a1227f512641f1eb471d1cd0074a",
+    "image_id": "sha256:ba244b0326340ecd43447141cd7e4ed8ddacce48f3675b3be5cb3f5ca3acf98a"
+  },
+  "deferred_axes": [
+    1,
+    3,
+    5,
+    6
+  ],
+  "limitations": [
+    "No live primary graph integration proof",
+    "No source baseline or original ACL/role restoration proof",
+    "Windows effective private-key access not verified",
+    "No full CI or acceptance gate proof"
+  ]
+}
