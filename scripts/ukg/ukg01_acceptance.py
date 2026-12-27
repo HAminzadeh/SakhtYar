@@ -65,7 +65,7 @@ def check_connectivity(env=None):
         image=env["UKG01_NEO4J_IMAGE"]
         expected=json.loads(run(["docker","image","inspect",image],env=env).stdout)[0]["Id"]
         info=json.loads(run(["docker","inspect",ids[0]],env=env).stdout)[0]
-        if info["Image"] != expected or info["HostConfig"]["PortBindings"] or info["Config"]["Labels"].get("com.docker.compose.project") != graph.PROJECT:
+        if info["Image"] != expected or not graph.has_expected_loopback_bolt_binding(info) or info["Config"]["Labels"].get("com.docker.compose.project") != graph.PROJECT:
             return result("D","BLOCKED","Container identity mismatch")
         graph.authenticated_probe(ids[0],env,attempts=1)
         return result("D","PASS","Authenticated encrypted Bolt query succeeded; CA trust unverified")

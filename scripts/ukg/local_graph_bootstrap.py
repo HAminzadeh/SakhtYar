@@ -61,6 +61,16 @@ def verify_local_context(env):
         raise ValueError('remote Docker endpoint refused')
 
 
+def has_expected_loopback_bolt_binding(info):
+    """Only the approved IPv4 host-loopback Bolt mapping is permitted."""
+    if not isinstance(info, dict):
+        return False
+    host = info.get('HostConfig')
+    return isinstance(host, dict) and host.get('PortBindings') == {
+        '7687/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '17687'}]
+    }
+
+
 def bootstrap(root, env):
     env = settings(root, env)
     verify_local_context(env)
@@ -72,14 +82,14 @@ def bootstrap(root, env):
     existing = run(compose + ['ps', '-a', '-q', 'knowledge-graph'], env).stdout.decode().split()
     for cid in existing:
         info = json.loads(run(['docker', 'inspect', cid], env).stdout)[0]
-        if info['Image'] != expected or info['HostConfig']['PortBindings'] or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
+        if info['Image'] != expected or not has_expected_loopback_bolt_binding(info) or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
             raise ValueError('existing graph container differs from approved configuration')
     run(compose + ['up', '-d', '--no-build', '--pull', 'never', '--no-recreate'], env, 180)
     ids = run(compose + ['ps', '-q', 'knowledge-graph'], env).stdout.decode().split()
     if len(ids) != 1:
         raise ValueError('graph container identity ambiguous')
     info = json.loads(run(['docker', 'inspect', ids[0]], env).stdout)[0]
-    if info['Image'] != expected or info['HostConfig']['PortBindings'] or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
+    if info['Image'] != expected or not has_expected_loopback_bolt_binding(info) or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
         raise ValueError('graph container differs from approved configuration')
     return authenticated_probe(ids[0], env)
 

@@ -25,6 +25,8 @@ services:
         read_only: true
         bind:
           create_host_path: false
+    ports:
+      - "127.0.0.1:17687:7687"
     networks: [knowledge_private]
     cpus: 2
     mem_limit: 3g

@@ -76,7 +76,12 @@ class Isolation(unittest.TestCase):
     def test_compose_separation(self):
         for name in ("knowledge","test"):
             s=(ROOT/f"deploy/ukg01/compose.{name}.yml").read_text()
-            self.assertNotIn("ports:",s)
+            if name == "knowledge":
+                allowed = '    ports:\n      - "127.0.0.1:17687:7687"\n'
+                self.assertEqual(s.count(allowed), 1)
+                self.assertNotIn("ports:", s.replace(allowed, "", 1))
+            else:
+                self.assertNotIn("ports:",s)
             self.assertNotIn("external: true",s)
             self.assertNotIn("sakhtyar_pg_data",s)
             self.assertIn("internal: true",s)

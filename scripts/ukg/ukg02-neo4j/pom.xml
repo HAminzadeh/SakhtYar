@@ -1,0 +1,1 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"><modelVersion>4.0.0</modelVersion><groupId>com.sakhtyar.test</groupId><artifactId>ukg02-disposable</artifactId><version>1</version><dependencies><dependency><groupId>org.neo4j.driver</groupId><artifactId>neo4j-java-driver</artifactId><version>5.26.0</version></dependency></dependencies></project>

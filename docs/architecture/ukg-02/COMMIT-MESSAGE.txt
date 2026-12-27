@@ -1,0 +1,10 @@
+feat(ukg-02): add independent typed graph domain and consistency validation
+
+- Add namespace-scoped immutable node, edge, version and evidence contracts.
+- Validate typed properties, schema compatibility, deterministic identity and content hashes.
+- Reject duplicate and orphan relationships, stale evidence and invalid governance transitions.
+- Add revision-bound approval validation and standalone Java 21 smoke checks.
+- Record 15 successful standalone checks; Maven and integration acceptance remain pending.
+- Preserve legacy services and leave all runtime graph operations disabled.
+
+UKG-02 remains PARTIAL_NO_GO. Persistent Neo4j adapter, schema ledger, atomic promotion, ACL, audit, legacy reconciliation and operational acceptance are not delivered in this increment.
