@@ -1,0 +1,58 @@
+# UKG-01 completion increment
+
+Reference: v2 / 463b598f6158ec966c4359082a29d2f046110a7c.
+Preserves successful local Runtime NetworkFix, canonical databases, active volumes,
+and feature flags. This increment is not a production deployment.
+
+## Implemented
+- Source policy alignment for the 240 reviewed objects; report historical inventory
+  blob drift and objects still classified RESTRICTED_UNTIL_REVIEW. No grant changes.
+- Isolated PostgreSQL 17 synthetic fixture on Docker network none, no host ports,
+  fresh random credential, dedicated tmpfs, fixed fixture table and a restricted
+  role. Check positive and negative RLS access, CRUD and privilege denial,
+  logical archive round trip including RLS. Only verified disposable container
+  resources are cleaned up. Operator supplies a previously approved local image ID.
+- Local DEVELOPMENT task/artifact store using SQLite, owner/worker/correlation
+  binding, immutable IDs, transactional writes, SHA-256, TTL and total size limits.
+  Local trusted adapter only, no product API, no REAL input. Not a multi-user
+  authorization service; caller authentication and actual content classification
+  remain integration requirements. Application expiry is not secure disk erasure.
+- Existing isolated synthetic Neo4j restart and dump/load test reused.
+- Optional SHA-256 and safe raw graph tar inspection, optional explicit restore into
+  a newly labeled offline graph volume and Neo4j offline consistency check.
+  No original graph data volume mount, no live database startup, no password
+  printing. Consistency check is not source equivalence, RPO or business recovery.
+- Single report and separate SOURCE_GATE and SYNTHETIC_GATE; source tests run
+  automatically in the new GitHub workflow. Existing release gates unchanged.
+
+## Usage (Windows, repository root)
+    python -B scripts/ukg/ukg01_completion.py
+
+The following command requires operator approval for locally cached image ID and
+temporary containers. The existing PostgreSQL product container is never queried.
+    python -B scripts/ukg/ukg01_completion.py --apply --postgres-image sha256:<approved-local-image-id>
+
+Optional graph archive check/clone: only use a verified private archive and trusted
+hash from its original backup journal. Add arguments to the preceding command:
+    --graph-archive <absolute-private-graph-data.tar> --archive-sha256 <trusted-sha256> --restore-graph-archive
+
+The synthetic fixtures and clone can require several minutes and disk space.
+A blocked cleanup preserves unknown resources for manual review.
+On failure retain the report; do not run broad Docker cleanup or alter existing
+volume/ACL settings to force acceptance.
+
+## Remaining operational acceptance
+- Actual effective REAL PostgreSQL owners, grants, RLS policy, role membership and
+  approval of classification. Inventory alignment is not authorization.
+- Worker integration with authenticated principal, physical network restrictions,
+  trusted classification and retention/encryption controls.
+- Full real source backup/restore equivalence with original ACLs/roles,
+  independently managed encryption and measured RPO/RTO.
+- Product-wide Maven/frontend/physical E2E and release CI results.
+- All existing feature and approval gates remain disabled/fail closed.
+
+CI on reference HEAD: CI, Phase3 offline, Phase2–13 offline passed; Phase08,
+Phase09, Phase06 and E2E source readiness failed. Missing legacy Java source
+paths were reported by Phase08/09/06; these prior-phase contracts are not
+disabled or rewritten by this increment. Their restoration requires a separate
+source review, rather than inventing replacement security implementations.

@@ -1,0 +1,29 @@
+name: UKG-01 offline contracts (not physical acceptance)
+on:
+  push:
+    branches: [v2]
+    paths:
+      - 'scripts/ukg/**'
+      - 'tests/ukg/**'
+      - 'scripts/database/runtime_privileges.reviewed.json'
+      - 'docs/architecture/ukg-01/**'
+      - 'deploy/ukg01/**'
+      - 'config/ukg01/**'
+      - '.github/workflows/ukg01-offline-contracts.yml'
+  pull_request:
+    branches: [v2]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -B scripts/ukg/ukg01_completion.py
