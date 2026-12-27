@@ -98,3 +98,63 @@ class Boundary(unittest.TestCase):
                 else:
                     self.assertEqual(final.archive_integrity(p,h)["files"],1)
                     with self.assertRaises(RuntimeError): final.archive_integrity(p,"0"*64)
+
+class PostgresProbe(unittest.TestCase):
+    def test_exact_server_denial_markers(self):
+        import re
+        def server(query):
+            self.assertIn("WHEN SQLSTATE '42501' THEN denied := true",query)
+            self.assertIn("IF NOT denied THEN",query)
+            self.assertIn("SET ROLE ukg_test_runtime;",query)
+            self.assertIn("current_user <> 'ukg_test_runtime'",query)
+            self.assertNotIn("WHEN OTHERS",query)
+            return re.search(r"SELECT '(UKG01_DENIED_42501_[a-z_]+)'",query).group(1)
+        self.assertEqual(iso.negative_probes(server),{name:"42501" for name,_ in iso.NEGATIVE_CASES})
+
+    def test_empty_or_wrong_marker_blocks(self):
+        for result in ("","42501","UKG01_DENIED_42501_schema_create"):
+            with self.subTest(result=result),self.assertRaisesRegex(RuntimeError,"cross_tenant_insert.*missing exact"):
+                iso.negative_probes(lambda query:result)
+
+    def test_unexpected_error_is_named_and_sanitized(self):
+        import subprocess
+        def server(query):
+            raise subprocess.CalledProcessError(3,["docker"],stderr=b"ERROR:  23505: secret-marker")
+        with self.assertRaisesRegex(RuntimeError,"cross_tenant_insert.*SQLSTATE=23505") as err:
+            iso.negative_probes(server)
+        self.assertNotIn("secret-marker",str(err.exception))
+
+    def test_forbidden_success_blocks(self):
+        import subprocess
+        def server(query):
+            raise subprocess.CalledProcessError(3,["docker"],stderr=b"ERROR:  P0001: UKG01_FORBIDDEN_OPERATION_SUCCEEDED")
+        with self.assertRaisesRegex(RuntimeError,"cross_tenant_insert.*FORBIDDEN_OPERATION_SUCCEEDED"):
+            iso.negative_probes(server)
+
+    def test_client_or_transport_denial_is_not_server_proof(self):
+        import subprocess
+        def server(query):
+            raise subprocess.CalledProcessError(3,["docker"],stderr=b"ERROR:  42501: permission denied before probe")
+        with self.assertRaisesRegex(RuntimeError,"cross_tenant_insert.*SQLSTATE=42501"):
+            iso.negative_probes(server)
+
+    def test_role_verification_refuses_privilege(self):
+        from unittest.mock import Mock
+        sql=Mock(side_effect=["ukg_test_runtime","t","f"])
+        with self.assertRaisesRegex(RuntimeError,"Overprivileged schema"):
+            iso.verify_effective_role(sql)
+
+    def test_postgres_only_does_not_claim_neo4j(self):
+        import contextlib
+        from unittest.mock import patch
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        neo=SimpleNamespace(smoke=Mock())
+        argv=["ukg01_completion.py","--apply","--postgres-only","--postgres-image","sha256:"+"a"*64]
+        for status,expected in [("PASS",0),("BLOCKED",2)]:
+            out=io.StringIO()
+            with patch.object(sys,"argv",argv),patch.object(final,"offline",return_value={"status":"PASS","count":86}),patch.object(final,"catalog",return_value={"status":"PASS"}),patch.object(iso,"smoke",return_value={"status":status}),patch.dict(sys.modules,{"ukg01_graph_recovery":neo}),contextlib.redirect_stdout(out):
+                self.assertEqual(final.main(),expected)
+                neo.smoke.assert_not_called()
+            self.assertIn('"synthetic_neo4j": {\n      "status": "NOT_RUN"',out.getvalue())
+            self.assertIn('"synthetic_gate": "'+("PARTIAL" if status=="PASS" else "NO_GO")+'"',out.getvalue())

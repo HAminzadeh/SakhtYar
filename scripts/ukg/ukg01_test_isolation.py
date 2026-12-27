@@ -51,6 +51,68 @@ CREATE POLICY isolated ON public.ukg_fixture TO ukg_test_runtime USING (tenant='
 GRANT SELECT,INSERT,UPDATE,DELETE ON public.ukg_fixture TO ukg_test_runtime;
 """
 
+# Only fixed synthetic statements; never interpolate caller-supplied SQL.
+NEGATIVE_CASES = (
+    ("cross_tenant_insert", "INSERT INTO public.ukg_fixture VALUES(4,'beta')"),
+    ("schema_create", "CREATE TABLE public.bad(id integer)"),
+    ("disable_rls", "ALTER TABLE public.ukg_fixture DISABLE ROW LEVEL SECURITY"),
+    ("truncate", "TRUNCATE public.ukg_fixture"),
+)
+
+def sqlstate_from_error(exc):
+    """Fixed diagnostic codes only; never output raw Docker/SQL stderr."""
+    stderr=exc.stderr or b""
+    if isinstance(stderr,str):
+        stderr=stderr.encode("utf-8",errors="replace")
+    state=re.search(rb"(?m)^[ \t]*(?:psql:[^\r\n]*?:[ \t]*)?ERROR:[ \t]+([0-9A-Z]{5}):",stderr)
+    return state.group(1).decode("ascii") if state else "UNAVAILABLE"
+
+def negative_probes(sql):
+    results={}
+    for name,statement in NEGATIVE_CASES:
+        # Catch the exact SQLSTATE inside PostgreSQL, independently of client
+        # verbosity or Docker stderr forwarding. A successful forbidden action
+        # triggers an exception outside the handler and rolls back the DO block.
+        marker="UKG01_DENIED_42501_"+name
+        command=f"""SET ROLE ukg_test_runtime;
+DO LANGUAGE plpgsql $ukg01$
+DECLARE denied boolean := false;
+BEGIN
+    IF current_user <> 'ukg_test_runtime' THEN
+        RAISE EXCEPTION 'UKG01_WRONG_ROLE';
+    END IF;
+    BEGIN
+        EXECUTE $ukg01_statement${statement}$ukg01_statement$;
+    EXCEPTION
+        WHEN SQLSTATE '42501' THEN denied := true;
+    END;
+    IF NOT denied THEN
+        RAISE EXCEPTION 'UKG01_FORBIDDEN_OPERATION_SUCCEEDED';
+    END IF;
+END;
+$ukg01$;
+SELECT '{marker}';
+"""
+        try:
+            result=sql(command)
+        except subprocess.CalledProcessError as e:
+            stderr=e.stderr or b""
+            if isinstance(stderr,str): stderr=stderr.encode("utf-8",errors="replace")
+            code=sqlstate_from_error(e)
+            reason=("FORBIDDEN_OPERATION_SUCCEEDED" if b"UKG01_FORBIDDEN_OPERATION_SUCCEEDED" in stderr
+                    else "WRONG_ROLE" if b"UKG01_WRONG_ROLE" in stderr else "SQL_OR_DOCKER_ERROR")
+            raise RuntimeError(f"Restricted probe {name}: {reason}; SQLSTATE={code}; exit={e.returncode}") from None
+        need(result==marker,f"Restricted probe {name}: missing exact server denial marker")
+        results[name]="42501"
+        print(f"[synthetic PostgreSQL] {name}: DENIED 42501",flush=True)
+    return results
+
+def verify_effective_role(sql):
+    need(sql("SET ROLE ukg_test_runtime; SELECT current_user;")=="ukg_test_runtime","Wrong effective test role")
+    need(sql("SELECT NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls) FROM pg_roles WHERE rolname='ukg_test_runtime';")=="t","Overprivileged role")
+    need(sql("SELECT NOT has_schema_privilege('ukg_test_runtime','public','CREATE') AND NOT has_table_privilege('ukg_test_runtime','public.ukg_fixture','TRUNCATE') AND NOT pg_has_role('ukg_test_runtime','postgres','MEMBER');")=="t","Overprivileged schema, table or owner membership")
+
+
 def smoke(image):
     need(re.fullmatch(r"sha256:[a-f0-9]{64}",image or ""),"Explicit approved local PostgreSQL image ID required")
     graph.verify_local_context(os.environ)
@@ -61,6 +123,7 @@ def smoke(image):
     token=uuid.uuid4().hex; cid=None
     env=dict(os.environ,POSTGRES_PASSWORD=secrets.token_hex(32))
     started=time.monotonic()
+    stage="create_fixture"
     try:
         cid=docker("create","--name","ukg01-isolated-"+token,"--label","ukg01.isolated="+token,
                    "--network","none","--memory","2g","--cpus","2",
@@ -68,10 +131,12 @@ def smoke(image):
                    "-e","POSTGRES_DB=ukg01_disposable","-e","POSTGRES_USER=postgres",image,env=env).decode().strip()
         need(re.fullmatch("[a-f0-9]{64}",cid),"Invalid fixture identity")
         def identity(): validate(obj("inspect",cid),cid,token,image,pgdata)
+        stage="start_fixture"
         identity(); docker("start",cid)
         def sql(query, db="ukg01_disposable"):
             identity()
             return docker("exec","-i",cid,"psql","-X","-qAt","-v","ON_ERROR_STOP=1","-v","VERBOSITY=verbose","-U","postgres","-d",db,data=query.encode()).decode().strip()
+        stage="readiness"
         end=time.monotonic()+120
         while True:
             try:
@@ -81,27 +146,44 @@ def smoke(image):
             need(time.monotonic()<end,"PostgreSQL readiness timeout")
             time.sleep(2)
         need(sql("SHOW server_version_num;").startswith("17"),"Expected PostgreSQL 17")
+        stage="fixture_setup"
         sql(SETUP)
-        need(sql("SELECT NOT (rolsuper OR rolcreaterole OR rolcreatedb OR rolreplication OR rolbypassrls) FROM pg_roles WHERE rolname='ukg_test_runtime';")=="t","Overprivileged role")
-        need(sql("SET ROLE ukg_test_runtime; SELECT count(*) FROM ukg_fixture;")=="1","RLS read failure")
-        for q in ("INSERT INTO ukg_fixture VALUES(3,'beta')","CREATE TABLE public.bad(id integer)","ALTER TABLE ukg_fixture DISABLE ROW LEVEL SECURITY","TRUNCATE ukg_fixture"):
-            try: sql("SET ROLE ukg_test_runtime; "+q+";")
-            except subprocess.CalledProcessError as e:
-                need(b"42501" in e.stderr,"Restricted operation failed for unexpected reason")
-            else: raise RuntimeError("Unexpected restricted operation success")
-        need(sql("SET ROLE ukg_test_runtime; UPDATE ukg_fixture SET tenant='alpha' WHERE id=2 RETURNING id;")== "", "Cross-tenant update")
-        need(sql("SET ROLE ukg_test_runtime; INSERT INTO ukg_fixture VALUES(3,'alpha'); SELECT count(*) FROM ukg_fixture;")=="2","Positive write failure")
+        stage="source_role_and_rls"
+        verify_effective_role(sql)
+        need(sql("SET ROLE ukg_test_runtime; SELECT count(*) FROM public.ukg_fixture;")=="1","RLS read failure")
+        stage="source_negative_probes"
+        denied=negative_probes(sql)
+        stage="source_crud"
+        need(sql("SET ROLE ukg_test_runtime; UPDATE public.ukg_fixture SET tenant='alpha' WHERE id=2 RETURNING id;")== "", "Cross-tenant update")
+        need(sql("SET ROLE ukg_test_runtime; DELETE FROM public.ukg_fixture WHERE id=2 RETURNING id;")== "", "Cross-tenant delete")
+        need(sql("SET ROLE ukg_test_runtime; INSERT INTO public.ukg_fixture VALUES(3,'alpha'); SELECT count(*) FROM public.ukg_fixture;")=="2","Positive write failure")
+        need(sql("SET ROLE ukg_test_runtime; UPDATE public.ukg_fixture SET tenant='alpha' WHERE id=3 RETURNING id;")=="3","Positive update failure")
+        need(sql("SET ROLE ukg_test_runtime; DELETE FROM public.ukg_fixture WHERE id=3 RETURNING id;")=="3","Positive delete failure")
+        need(sql("SET ROLE ukg_test_runtime; INSERT INTO public.ukg_fixture VALUES(3,'alpha'); SELECT count(*) FROM public.ukg_fixture;")=="2","Positive reinsert failure")
+        need(sql("SELECT id||':'||tenant FROM public.ukg_fixture ORDER BY id;")=="1:alpha\n2:beta\n3:alpha","Source fixture changed unexpectedly")
+        stage="logical_backup"
         identity()
         archive=docker("exec",cid,"pg_dump","-Fc","-U","postgres","-d","ukg01_disposable")
         need(archive.startswith(b"PGDMP") and len(archive)>100,"Invalid fixture archive")
+        stage="logical_restore"
         sql("CREATE DATABASE ukg01_recovered TEMPLATE template0;","postgres")
         identity()
         docker("exec","-i",cid,"pg_restore","--exit-on-error","--single-transaction","-U","postgres","-d","ukg01_recovered",data=archive)
         need(sql("SELECT id||':'||tenant FROM ukg_fixture ORDER BY id;","ukg01_recovered")=="1:alpha\n2:beta\n3:alpha","Restored records differ")
-        need(sql("SET ROLE ukg_test_runtime; SELECT count(*) FROM ukg_fixture;","ukg01_recovered")=="2","Restored RLS differs")
+        stage="restored_role_and_rls"
+        restored_sql=lambda q: sql(q,"ukg01_recovered")
+        verify_effective_role(restored_sql)
+        need(restored_sql("SET ROLE ukg_test_runtime; SELECT count(*) FROM public.ukg_fixture;")=="2","Restored RLS differs")
+        stage="restored_negative_probes"
+        restored_denied=negative_probes(restored_sql)
+        need(restored_denied==denied,"Restored negative probes differ")
         import hashlib
         return {"status":"PASS","scope":"SYNTHETIC_POSTGRES_ONLY","archive_sha256":hashlib.sha256(archive).hexdigest(),
-                "role":"PASS","rls":"PASS","negative":"PASS","restore":"PASS","elapsed_seconds":round(time.monotonic()-started,2),"image_id":image}
+                "role":"PASS","rls":"PASS","negative":"PASS","negative_sqlstates":denied,"restored_negative_sqlstates":restored_denied,"restore":"PASS","elapsed_seconds":round(time.monotonic()-started,2),"image_id":image}
+    except subprocess.CalledProcessError as e:
+        raise RuntimeError(f"PostgreSQL fixture {stage}: SQLSTATE={sqlstate_from_error(e)}; exit={e.returncode}") from None
+    except subprocess.TimeoutExpired:
+        raise RuntimeError(f"PostgreSQL fixture {stage}: timeout") from None
     finally:
         if cid and re.fullmatch("[a-f0-9]{64}",cid):
             validate(obj("inspect",cid),cid,token,image,pgdata)

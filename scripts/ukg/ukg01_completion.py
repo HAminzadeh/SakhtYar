@@ -79,12 +79,13 @@ def offline(root):
     out=p.stdout+p.stderr
     print(out,end="")
     m=re.search(r"Ran (\d+) tests?",out)
-    check(p.returncode==0 and m and int(m.group(1))>=75 and re.search(r"(?m)^OK\s*$",out),"Regression failed or skipped")
+    check(p.returncode==0 and m and int(m.group(1))>=86 and re.search(r"(?m)^OK\s*$",out),"Regression failed or skipped")
     return {"status":"PASS","count":int(m.group(1))}
 
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument("--apply",action="store_true",help="Run synthetic PostgreSQL and Neo4j recovery fixtures")
+    a.add_argument("--postgres-only",action="store_true",help="Run only PostgreSQL synthetic fixture; do not rerun Neo4j")
     a.add_argument("--postgres-image",help="Explicit approved local sha256 image ID")
     a.add_argument("--graph-archive",type=Path)
     a.add_argument("--archive-sha256")
@@ -92,13 +93,15 @@ def main():
     args=a.parse_args()
     if args.apply and not re.fullmatch(r"sha256:[a-f0-9]{64}",args.postgres_image or ""):
         a.error("--apply requires --postgres-image sha256:<64 hex>")
+    if args.postgres_only and (not args.apply or args.graph_archive or args.archive_sha256 or args.restore_graph_archive):
+        a.error("--postgres-only requires --apply and excludes graph archive arguments")
     if bool(args.graph_archive)!=bool(args.archive_sha256):
         a.error("Archive path and trusted SHA256 must be supplied together")
     if args.restore_graph_archive and not (args.apply and args.graph_archive):
         a.error("--restore-graph-archive requires --apply and verified archive arguments")
     checks={}
     report={"scope":"UKG-01-COMPLETION","started":datetime.now(timezone.utc).isoformat(),
-            "checks":checks,"overall":"PARTIAL_NO_GO","source_gate":"NO_GO","synthetic_gate":"NOT_RUN",
+            "checks":checks,"overall":"PARTIAL_NO_GO","source_gate":"NO_GO","synthetic_gate":"NOT_RUN","postgres_gate":"NOT_RUN",
             "mandatory_unverified":["REAL effective ownership and ACL / RLS","product worker integration and physical egress",
             "real archive source baseline, original roles and restore equivalence","approved encrypted retention and RPO/RTO",
             "complete current CI/release and DBA acceptance"]}
@@ -118,10 +121,14 @@ def main():
         report["source_gate"]="GO"
         if args.apply:
             from ukg01_test_isolation import smoke
-            from ukg01_graph_recovery import smoke as graph_smoke
             run("synthetic_postgres",lambda:smoke(args.postgres_image))
-            run("synthetic_neo4j",lambda:graph_smoke(ROOT))
-            report["synthetic_gate"]="GO" if all(checks[k]["status"]=="PASS" for k in ("synthetic_postgres","synthetic_neo4j")) else "NO_GO"
+            report["postgres_gate"]="GO" if checks["synthetic_postgres"]["status"]=="PASS" else "NO_GO"
+            if args.postgres_only:
+                report["synthetic_gate"]="PARTIAL" if report["postgres_gate"]=="GO" else "NO_GO"
+            else:
+                from ukg01_graph_recovery import smoke as graph_smoke
+                run("synthetic_neo4j",lambda:graph_smoke(ROOT))
+                report["synthetic_gate"]="GO" if all(checks[k]["status"]=="PASS" for k in ("synthetic_postgres","synthetic_neo4j")) else "NO_GO"
     if args.restore_graph_archive and report["source_gate"]=="GO" and checks["graph_archive"]["status"]=="PASS":
         from ukg01_archive_clone import restore
         run("graph_archive_clone",lambda:restore(ROOT,args.graph_archive,args.archive_sha256))
@@ -129,8 +136,9 @@ def main():
     for k in ("synthetic_postgres","synthetic_neo4j"): checks.setdefault(k,{"status":"NOT_RUN"})
     report["finished"]=datetime.now(timezone.utc).isoformat()
     print(json.dumps(report,indent=2))
-    print("SOURCE_GATE="+report["source_gate"]+"; SYNTHETIC_GATE="+report["synthetic_gate"]+"; UKG-01=PARTIAL_NO_GO")
-    return 0 if report["source_gate"]=="GO" and (not args.apply or report["synthetic_gate"]=="GO") and checks["graph_archive"]["status"]!="BLOCKED" and (not args.restore_graph_archive or checks["graph_archive_clone"]["status"]=="PASS") else 2
+    print("SOURCE_GATE="+report["source_gate"]+"; POSTGRES_GATE="+report["postgres_gate"]+"; SYNTHETIC_GATE="+report["synthetic_gate"]+"; UKG-01=PARTIAL_NO_GO")
+    requested_gate=report["postgres_gate"] if args.postgres_only else report["synthetic_gate"]
+    return 0 if report["source_gate"]=="GO" and (not args.apply or requested_gate=="GO") and checks["graph_archive"]["status"]!="BLOCKED" and (not args.restore_graph_archive or checks["graph_archive_clone"]["status"]=="PASS") else 2
 
 if __name__=="__main__":
     sys.exit(main())

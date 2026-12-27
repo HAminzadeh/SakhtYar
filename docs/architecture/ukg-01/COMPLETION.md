@@ -56,3 +56,29 @@ Phase09, Phase06 and E2E source readiness failed. Missing legacy Java source
 paths were reported by Phase08/09/06; these prior-phase contracts are not
 disabled or rewritten by this increment. Their restoration requires a separate
 source review, rather than inventing replacement security implementations.
+
+## PostgreSQL restricted-operation follow-up
+
+Reference: v2 / da5c20a680c79be2e3495bfc0545bfeb0502125b.
+The operator's prior execution confirmed 79 offline tests, source alignment,
+synthetic Neo4j restart/restore and offline consistency of the 82-file graph
+archive clone. The PostgreSQL fixture blocked on an unexpected restricted-operation
+error; the original report did not identify the statement or actual SQLSTATE.
+
+Negative probes now enforce SQLSTATE 42501 inside a PL/pgSQL subtransaction under
+the restricted effective role, with a distinct marker for each operation. Any
+unexpected success rolls back the prohibited change; other errors are not accepted
+as proof. Diagnostics contain the case name, SQLSTATE if available and exit code,
+not raw SQL or secrets. Positive CRUD, cross-tenant read/update/delete, effective
+role and negative operations are checked; the restored database repeats the role
+and negative checks. These are synthetic SET ROLE tests, not actual REAL login,
+database ACL restoration, or a full production policy audit.
+
+To rerun only the previously blocked synthetic PostgreSQL fixture (no graph
+startup or restore), use the same explicitly approved local PostgreSQL image ID:
+
+    python -B scripts/ukg/ukg01_completion.py --apply --postgres-only --postgres-image sha256:<approved-local-image-id>
+
+A successful targeted run reports POSTGRES_GATE=GO and SYNTHETIC_GATE=PARTIAL;
+the previously successful graph evidence is not asserted as a newly executed test.
+Overall phase remains PARTIAL_NO_GO until mandatory operational approvals.
