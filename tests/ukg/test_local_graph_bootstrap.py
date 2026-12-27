@@ -28,11 +28,14 @@ class GraphBootstrapTests(unittest.TestCase):
         self.assertFalse(m.has_expected_loopback_bolt_binding({}))
 
     def test_bootstrap_checks_both_container_inspections(self):
+        net = m.PROJECT + "_knowledge_private"
         good = {'Image': 'approved-id', 'Config': {'Labels': {
             'com.docker.compose.project': m.PROJECT}},
-            'HostConfig': {'PortBindings': {
-                '7687/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '17687'}]}}}
-        bad = {**good, 'HostConfig': {'PortBindings': {}}}
+            'HostConfig': {'NetworkMode': net, 'PortBindings': {
+                '7687/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '17687'}]}},
+            'NetworkSettings': {'Networks': {net: {}}, 'Ports': {'7687/tcp': []}}}
+        bad = {**good, 'NetworkSettings': {'Networks': {net: {}}, 'Ports': {
+            '7687/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '17687'}]}}}
         for before, after, expect_up, expect_probe in (
                 (good, good, True, True), (bad, good, False, False),
                 (good, bad, True, False)):

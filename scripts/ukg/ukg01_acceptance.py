@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from ukg01_auto import private_root, load_config, verify_private_acl
+from ukg01_runtime_acl import verify_private
 import local_graph_bootstrap as graph
 
 def run(args, timeout=30, env=None):
@@ -40,8 +41,8 @@ def check_private(env, repo):
                 return result("B","BLOCKED",f"Missing/invalid TLS file: {name}")
         graph.settings(repo.resolve(), env)
         for item in (p.parent, p, tls, tls/"private.key", tls/"public.crt"):
-            verify_private_acl(item)
-        return result("B","REVIEW_REQUIRED" if os.name == "nt" else "PASS","Private material and current-user ACL checked; Windows effective access of other principals not proven")
+            verify_private(item)
+        return result("B","PASS","Private material owner and explicit access rules verified; privileged OS administrators may still take ownership")
     except Exception as e:
         return result("B","BLOCKED",f"Private material check failed: {type(e).__name__}")
 
@@ -65,10 +66,10 @@ def check_connectivity(env=None):
         image=env["UKG01_NEO4J_IMAGE"]
         expected=json.loads(run(["docker","image","inspect",image],env=env).stdout)[0]["Id"]
         info=json.loads(run(["docker","inspect",ids[0]],env=env).stdout)[0]
-        if info["Image"] != expected or not graph.has_expected_loopback_bolt_binding(info) or info["Config"]["Labels"].get("com.docker.compose.project") != graph.PROJECT:
+        if info["Image"] != expected or not graph.private_graph_binding(info) or info["Config"]["Labels"].get("com.docker.compose.project") != graph.PROJECT:
             return result("D","BLOCKED","Container identity mismatch")
         graph.authenticated_probe(ids[0],env,attempts=1)
-        return result("D","PASS","Authenticated encrypted Bolt query succeeded; CA trust unverified")
+        return result("D","PASS","Internal authenticated encrypted Bolt query succeeded; host proxy and CA trust unverified")
     except Exception as e:
         return result("D","BLOCKED",f"Authenticated graph probe failed: {type(e).__name__}")
 

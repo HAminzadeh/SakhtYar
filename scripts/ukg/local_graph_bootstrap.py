@@ -71,6 +71,20 @@ def has_expected_loopback_bolt_binding(info):
     }
 
 
+def private_graph_binding(info):
+    """Graph remains internal-only; tolerate the prior inert loopback request only."""
+    host = info.get("HostConfig") or {}
+    network = info.get("NetworkSettings") or {}
+    approved = PROJECT + "_knowledge_private"
+    return (host.get("NetworkMode") == approved
+            and set(network.get("Networks") or {}) == {approved}
+            and not host.get("PublishAllPorts")
+            and "Ports" in network
+            and not any((network.get("Ports") or {}).values())
+            and (host.get("PortBindings") in (None, {}) or has_expected_loopback_bolt_binding(info)))
+
+
+
 def bootstrap(root, env):
     env = settings(root, env)
     verify_local_context(env)
@@ -82,14 +96,14 @@ def bootstrap(root, env):
     existing = run(compose + ['ps', '-a', '-q', 'knowledge-graph'], env).stdout.decode().split()
     for cid in existing:
         info = json.loads(run(['docker', 'inspect', cid], env).stdout)[0]
-        if info['Image'] != expected or not has_expected_loopback_bolt_binding(info) or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
+        if info['Image'] != expected or not private_graph_binding(info) or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
             raise ValueError('existing graph container differs from approved configuration')
-    run(compose + ['up', '-d', '--no-build', '--pull', 'never', '--no-recreate'], env, 180)
+    run(compose + ['up', '-d', '--no-build', '--pull', 'never', '--no-recreate', 'knowledge-graph'], env, 180)
     ids = run(compose + ['ps', '-q', 'knowledge-graph'], env).stdout.decode().split()
     if len(ids) != 1:
         raise ValueError('graph container identity ambiguous')
     info = json.loads(run(['docker', 'inspect', ids[0]], env).stdout)[0]
-    if info['Image'] != expected or not has_expected_loopback_bolt_binding(info) or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
+    if info['Image'] != expected or not private_graph_binding(info) or info['Config']['Labels'].get('com.docker.compose.project') != PROJECT:
         raise ValueError('graph container differs from approved configuration')
     return authenticated_probe(ids[0], env)
 

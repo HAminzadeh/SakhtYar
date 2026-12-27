@@ -1,0 +1,37 @@
+# Dedicated host access only. The graph remains on its original internal network.
+name: sakhtyar-ukg01-bolt-proxy
+services:
+  bolt-proxy:
+    image: ${UKG01_NEO4J_IMAGE:?Approved Neo4j digest required}
+    entrypoint: ["java", "-Xmx64m", "-cp", "/opt/ukg-proxy", "BoltRelay"]
+    command: []
+    user: "65534:65534"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: "no"
+    pids_limit: 96
+    mem_limit: 256m
+    cpus: 0.5
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+      - /data:rw,noexec,nosuid,nodev,size=16m
+      - /logs:rw,noexec,nosuid,nodev,size=16m
+    volumes:
+      - type: bind
+        source: ${UKG01_RELAY_CLASS:?Compiled BoltRelay.class required}
+        target: /opt/ukg-proxy/BoltRelay.class
+        read_only: true
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:17687:7687"
+    networks: [proxy_access, knowledge_private]
+networks:
+  proxy_access:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.host_binding_ipv4: "127.0.0.1"
+  knowledge_private:
+    external: true
+    name: sakhtyar-ukg01-knowledge_knowledge_private

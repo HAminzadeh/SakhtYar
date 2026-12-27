@@ -14,9 +14,11 @@ class SharedRuntimeTests(unittest.TestCase):
             with self.assertRaises(ValueError): graph.authenticated_probe("cid",{},1)
     def test_acceptance_checks_exact_loopback_binding(self):
         good = {'7687/tcp': [{'HostIp': '127.0.0.1', 'HostPort': '17687'}]}
-        for bindings, expected in ((good, 'PASS'), ({}, 'BLOCKED'),
+        for bindings, expected in ((good, 'PASS'), ({}, 'PASS'),
                 ({'7687/tcp': [{'HostIp': '0.0.0.0', 'HostPort': '17687'}]}, 'BLOCKED')):
-            info = {'Image': 'approved-id', 'HostConfig': {'PortBindings': bindings},
+            net = graph.PROJECT + "_knowledge_private"
+            info = {'Image': 'approved-id', 'HostConfig': {'PortBindings': bindings, 'NetworkMode': net},
+                    'NetworkSettings': {'Networks': {net: {}}, 'Ports': {}},
                     'Config': {'Labels': {'com.docker.compose.project': graph.PROJECT}}}
             replies = [subprocess.CompletedProcess([], 0, s, '') for s in
                        ('cid', json.dumps([{'Id': 'approved-id'}]), json.dumps([info]))]
