@@ -58,17 +58,20 @@ public final class LocalInfrastructureInitializer
         if (!environment.matchesProfiles("production", "server", "development", "test")
                 && environment.getProperty("app.ukg.local-bootstrap.enabled", Boolean.class, false)) {
             try {
-                var result = docker.run(Duration.ofMinutes(12),
-                        environment.getProperty("app.database-migration.python-executable", "python"),
-                        "-B", projectRoot.resolve("scripts/ukg/local_graph_bootstrap.py").toString(),
+                var result = docker.run(Duration.ofMinutes(15),
+                        environment.getProperty("app.ukg.local-bootstrap.python-executable",
+                                environment.getProperty("app.database-migration.python-executable", "python")),
+                        "-B", projectRoot.resolve("scripts/ukg/ukg01_auto.py").toString(),
                         "--root", projectRoot.toString());
                 if (result.exitCode() == 0) {
-                    LocalInfrastructureLog.info("Neo4j: authenticated query passed; CA trust unverified.");
+                    result.lines().forEach(LocalInfrastructureLog::info);
+                    LocalInfrastructureLog.ok("Neo4j: automatic local bootstrap completed; graph remains isolated.");
                 } else {
-                    LocalInfrastructureLog.warn("Neo4j: BLOCKED; graph integration remains disabled.");
+                    LocalInfrastructureLog.warn("Neo4j: automatic bootstrap BLOCKED; core startup continues without graph.");
+                    result.lines().forEach(LocalInfrastructureLog::warn);
                 }
             } catch (IllegalStateException ex) {
-                LocalInfrastructureLog.warn("Neo4j: DEGRADED; core startup continues.");
+                LocalInfrastructureLog.warn("Neo4j: automatic bootstrap DEGRADED; core startup continues without graph.");
             }
         }
 
