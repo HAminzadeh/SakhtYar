@@ -158,3 +158,53 @@ class PostgresProbe(unittest.TestCase):
                 neo.smoke.assert_not_called()
             self.assertIn('"synthetic_neo4j": {\n      "status": "NOT_RUN"',out.getvalue())
             self.assertIn('"synthetic_gate": "'+("PARTIAL" if status=="PASS" else "NO_GO")+'"',out.getvalue())
+
+class PostgresReadiness(unittest.TestCase):
+    @staticmethod
+    def ready(stamp="start-a",version="170005"):
+        return "ukg01_disposable|"+version+"|127.0.0.1|5432|postgres|false|"+stamp
+
+    def test_clients_use_only_explicit_loopback_tcp(self):
+        for command in ("psql","pg_dump","pg_restore"):
+            args=iso.client_args("fixture",command,"-d","ukg01_disposable",interactive=True)
+            self.assertEqual(args[:3],("exec","-i","fixture"))
+            self.assertIn('PGPASSWORD="$POSTGRES_PASSWORD"',args[5])
+            # Password expansion occurs inside the fixture, not in command arguments.
+            self.assertIn(("-h","127.0.0.1","-p","5432","-U","postgres","-w"),
+                          tuple(tuple(args[i:i+7]) for i in range(len(args))))
+            self.assertNotIn("-p 5432",args)
+
+    def test_wait_requires_three_consecutive_successes_after_failure(self):
+        import subprocess
+        from unittest.mock import Mock,patch
+        err=subprocess.CalledProcessError(2,["psql"],stderr=b"connection refused")
+        sql=Mock(side_effect=[self.ready(),err,self.ready(),self.ready(),self.ready()])
+        with patch.object(iso.time,"sleep"):
+            self.assertEqual(iso.wait_ready(sql),"170005")
+        self.assertEqual(sql.call_count,5)
+
+    def test_postmaster_restart_resets_readiness(self):
+        from unittest.mock import Mock,patch
+        sql=Mock(side_effect=[self.ready(),self.ready("start-b"),self.ready("start-b"),self.ready("start-b")])
+        with patch.object(iso.time,"sleep"):
+            iso.wait_ready(sql)
+        self.assertEqual(sql.call_count,4)
+
+    def test_wrong_version_and_socket_endpoint_fail_closed(self):
+        for value in (self.ready(version="160004"),self.ready().replace("127.0.0.1",""),self.ready().replace("|postgres|","|other|")):
+            with self.subTest(value=value),self.assertRaises(RuntimeError):
+                iso.parse_ready(value)
+
+    def test_connection_error_classification_does_not_disclose_raw_output(self):
+        import subprocess
+        err=subprocess.CalledProcessError(2,["psql"],stderr=b"password authentication failed: private-marker")
+        self.assertEqual(iso.connection_reason(err),"AUTHENTICATION_FAILED")
+        self.assertEqual(iso.connection_reason(subprocess.TimeoutExpired(["psql"],5)),"CLIENT_TIMEOUT")
+
+    def test_timeout_remains_blocked(self):
+        import subprocess
+        from unittest.mock import Mock,patch
+        err=subprocess.CalledProcessError(2,["psql"],stderr=b"connection refused")
+        with patch.object(iso.time,"monotonic",side_effect=[0,0,1,2]),patch.object(iso.time,"sleep"):
+            with self.assertRaisesRegex(RuntimeError,"readiness timeout; last=LISTENER_NOT_READY"):
+                iso.wait_ready(Mock(side_effect=err),timeout=2)

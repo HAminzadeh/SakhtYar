@@ -79,7 +79,7 @@ def offline(root):
     out=p.stdout+p.stderr
     print(out,end="")
     m=re.search(r"Ran (\d+) tests?",out)
-    check(p.returncode==0 and m and int(m.group(1))>=86 and re.search(r"(?m)^OK\s*$",out),"Regression failed or skipped")
+    check(p.returncode==0 and m and int(m.group(1))>=92 and re.search(r"(?m)^OK\s*$",out),"Regression failed or skipped")
     return {"status":"PASS","count":int(m.group(1))}
 
 def main():

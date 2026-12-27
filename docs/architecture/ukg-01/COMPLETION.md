@@ -82,3 +82,17 @@ startup or restore), use the same explicitly approved local PostgreSQL image ID:
 A successful targeted run reports POSTGRES_GATE=GO and SYNTHETIC_GATE=PARTIAL;
 the previously successful graph evidence is not asserted as a newly executed test.
 Overall phase remains PARTIAL_NO_GO until mandatory operational approvals.
+
+### PostgreSQL readiness follow-up
+
+Reference: v2 / 9784c84d6dfffc64e7bd20faa9ffa1f089099527.
+Operator execution blocked at readiness with psql exit 2 and unavailable SQLSTATE.
+The previous probe could connect to the temporary Unix-socket initialization
+server before final startup. This is a plausible race, not a confirmed root cause.
+The test harness now uses explicit TCP loopback inside the network-none container
+for psql, pg_dump and pg_restore, passes the generated fixture password only
+through the container environment, validates PostgreSQL 17 and connection
+identity, and waits for three consecutive checks of the same postmaster.
+Transient connection failures reset readiness; unexpected identity or persistent
+failure blocks the gate with a fixed diagnostic category. No host port, production
+database or runtime graph changes. Physical readiness remains operator-verified.
