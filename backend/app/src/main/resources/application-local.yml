@@ -49,6 +49,7 @@ app:
     local-bootstrap:
       enabled: ${APP_UKG_LOCAL_BOOTSTRAP_ENABLED:true}
       python-executable: ${SAKHTYAR_UKG_PYTHON:python}
+      recovery-interval-seconds: ${APP_UKG_LOCAL_RECOVERY_INTERVAL_SECONDS:60}
   local-startup:
     frontend-url: ${SAKHTYAR_FRONTEND_URL:http://localhost:5175}
     minio-console-url: ${SAKHTYAR_MINIO_CONSOLE_URL:http://localhost:19001}

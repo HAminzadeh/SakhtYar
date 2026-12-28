@@ -3,6 +3,8 @@ package com.sakhtyar.bootstrap;
 import org.springframework.context.ApplicationContextInitializer;
 import org.springframework.context.ConfigurableApplicationContext;
 import org.springframework.core.env.ConfigurableEnvironment;
+import org.springframework.core.env.MapPropertySource;
+import com.sakhtyar.config.GraphConnectivity;
 
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -15,6 +17,8 @@ import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 public final class LocalInfrastructureInitializer
         implements ApplicationContextInitializer<ConfigurableApplicationContext> {
@@ -61,11 +65,12 @@ public final class LocalInfrastructureInitializer
                 var result = docker.run(Duration.ofMinutes(15),
                         environment.getProperty("app.ukg.local-bootstrap.python-executable",
                                 environment.getProperty("app.database-migration.python-executable", "python")),
-                        "-B", projectRoot.resolve("scripts/ukg/ukg01_auto.py").toString(),
+                        "-B", projectRoot.resolve("scripts/ukg/ukg02_local_reconcile.py").toString(),
                         "--root", projectRoot.toString());
                 if (result.exitCode() == 0) {
                     result.lines().forEach(LocalInfrastructureLog::info);
-                    LocalInfrastructureLog.ok("Neo4j: automatic local bootstrap completed; graph remains isolated.");
+                    enableLocalGraphConnection(environment, projectRoot);
+                    LocalInfrastructureLog.ok("Neo4j: local self-healing and authenticated Spring Driver connection are READY.");
                 } else {
                     LocalInfrastructureLog.warn("Neo4j: automatic bootstrap BLOCKED; core startup continues without graph.");
                     result.lines().forEach(LocalInfrastructureLog::warn);
@@ -391,6 +396,61 @@ public final class LocalInfrastructureInitializer
         }
     }
 
+    static void enableLocalGraphConnection(
+            ConfigurableEnvironment environment,
+            Path projectRoot
+    ) {
+        try {
+            Path privateDirectory = localGraphPrivateDirectory();
+            Path authFile = privateDirectory.resolve("knowledge.auth").toAbsolutePath().normalize();
+            Path certificate = privateDirectory.resolve("tls").resolve("public.crt").toAbsolutePath().normalize();
+            Path repository = projectRoot.toRealPath();
+
+            if (privateDirectory.toAbsolutePath().normalize().startsWith(repository)
+                    || Files.isSymbolicLink(authFile)
+                    || Files.isSymbolicLink(certificate)
+                    || !Files.isRegularFile(authFile, java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                    || !Files.isRegularFile(certificate, java.nio.file.LinkOption.NOFOLLOW_LINKS)
+                    || Files.size(authFile) < 20
+                    || Files.size(certificate) == 0) {
+                throw new IllegalStateException("Private Neo4j auth/TLS material is missing or unsafe.");
+            }
+
+            Map<String, Object> graphProperties = new LinkedHashMap<>();
+            graphProperties.put("app.ukg.graph.enabled", true);
+            graphProperties.put("app.ukg.graph.uri", "bolt+s://127.0.0.1:17687");
+            graphProperties.put("app.ukg.graph.auth-file", authFile.toString());
+            graphProperties.put("app.ukg.graph.trust-certificate", certificate.toString());
+
+            String sourceName = "sakhtyarLocalGraphRuntime";
+            environment.getPropertySources().remove(sourceName);
+            environment.getPropertySources().addFirst(new MapPropertySource(sourceName, graphProperties));
+
+            String status = new GraphConnectivity(environment).status();
+            if (!"OK".equals(status)) {
+                environment.getPropertySources().remove(sourceName);
+                throw new IllegalStateException("Neo4j Java Driver verification failed: " + status);
+            }
+        } catch (java.io.IOException | RuntimeException ex) {
+            throw new IllegalStateException("Could not validate private Neo4j runtime material.", ex);
+        }
+    }
+
+    private static Path localGraphPrivateDirectory() {
+        String override = System.getenv("UKG01_PRIVATE_DIR");
+        if (override != null && !override.isBlank()) {
+            return Paths.get(override).toAbsolutePath().normalize();
+        }
+        if (System.getProperty("os.name", "").toLowerCase().contains("win")) {
+            String programData = System.getenv().getOrDefault("ProgramData", "C:\\\\ProgramData");
+            return Paths.get(programData, "SakhtYar", "UKG-01", "private").toAbsolutePath().normalize();
+        }
+        String stateHome = System.getenv("XDG_STATE_HOME");
+        Path base = stateHome == null || stateHome.isBlank()
+                ? Paths.get(System.getProperty("user.home"), ".local", "state")
+                : Paths.get(stateHome);
+        return base.resolve("SakhtYar").resolve("UKG-01").resolve("private").toAbsolutePath().normalize();
+    }
     private static boolean isLocal(ConfigurableEnvironment environment) {
         if (environment.matchesProfiles("local")) {
             return true;
@@ -405,7 +465,7 @@ public final class LocalInfrastructureInitializer
         return false;
     }
 
-    private static Path findProjectRoot() {
+    static Path findProjectRoot() {
         Path current = Paths.get(System.getProperty("user.dir"))
                 .toAbsolutePath()
                 .normalize();
