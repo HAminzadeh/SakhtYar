@@ -62,6 +62,15 @@ class GraphConnectivityTest {
         assertThrows(IllegalArgumentException.class, () -> GraphConnectivity.readCredentials(auth));
     }
 
+
+    @Test
+    void liveRejectsUntrustedCertificateWhenExplicitlyConfigured() {
+        org.junit.jupiter.api.Assumptions.assumeTrue(
+                "true".equals(System.getenv("UKG_GRAPH_NEGATIVE_TLS_TEST")));
+        assertEquals("UNAVAILABLE",
+                new GraphConnectivity(new org.springframework.core.env.StandardEnvironment()).status());
+    }
+
     private static void restrictPermissions(Path file) throws IOException {
         try {
             Files.setPosixFilePermissions(file, Set.of(

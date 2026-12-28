@@ -113,7 +113,7 @@ def wait_healthy(env: dict, cid: str, timeout: int = 240, restart_unhealthy: boo
 def reconcile(root: Path, private: Path) -> dict:
     runtime.check_root(root)
     graph.verify_local_context(os.environ)
-    runtime.ensure_private(root, private)
+    verify_material(private, root)
     env = runtime.build_env(root, private)
 
     compose = runtime.compose(root)
@@ -144,6 +144,18 @@ def reconcile(root: Path, private: Path) -> dict:
         cid = ids[0]
         # Validate image, network, mounts, TLS settings and volume BEFORE recovery.
         info = runtime.validate_runtime(root, env, image_id)
+        require(info["HostConfig"].get("PortBindings") in (None, {}), "Graph port binding drift")
+        runtime.assert_exclusive_volume(env, cid)
+        existing = proxy.ids(runtime, root, env)
+        if existing:
+            require(len(existing) == 1, "Ambiguous proxy")
+            pi = runtime.obj(env, "inspect", existing[0])
+            proxy.validate(runtime, pi, image_id)
+            proxy.peers(runtime, env, cid if info["State"]["Running"] else None,
+                        existing[0] if pi["State"]["Running"] else None)
+        else:
+            proxy.peers(runtime, env, cid if info["State"]["Running"] else None)
+            runtime.port_free()
         action = recovery_action(info)
         if action == "start":
             runtime.docker(env, "start", cid, timeout=120)
@@ -162,18 +174,11 @@ def reconcile(root: Path, private: Path) -> dict:
         else:
             raise RuntimeError("Neo4j state is not eligible for safe automatic recovery")
 
+    info = runtime.validate_runtime(root, env, image_id)
+    require(info["HostConfig"].get("PortBindings") in (None, {}), "Graph port binding drift")
+    runtime.assert_exclusive_volume(env, cid)
     info = wait_healthy(env, cid, restart_unhealthy=not restarted_during_recovery)
-    try:
-        graph.authenticated_probe(cid, env)
-    except ValueError as exc:
-        # Never restart on an authentication mismatch; that is a credential/configuration
-        # fault, not a transient service fault. Retry once for transport/readiness faults.
-        if "AUTHENTICATION" in str(exc):
-            raise
-        runtime.docker(env, "restart", cid, timeout=120)
-        actions.append("restarted-graph-after-bolt-readiness-failure")
-        info = wait_healthy(env, cid, restart_unhealthy=False)
-        graph.authenticated_probe(cid, env)
+    graph.authenticated_probe(cid, env)
     require(info.get("Config", {}).get("Image") == env["UKG01_NEO4J_IMAGE"],
             "Running Neo4j image reference changed")
     info = runtime.validate_runtime(root, env, image_id)
@@ -181,14 +186,7 @@ def reconcile(root: Path, private: Path) -> dict:
     runtime.assert_exclusive_volume(env, cid)
 
     proxy_result = proxy.ensure(runtime, root, env, image_id, cid)
-    try:
-        tls_result = runtime.trusted_tls(private / "tls" / "public.crt")
-    except Exception:
-        # The proxy identity/configuration was validated by ensure(); restart only
-        # that approved proxy once, never the graph container or its volume.
-        runtime.docker(env, "restart", proxy_result["id"], timeout=120)
-        actions.append("restarted-approved-bolt-proxy")
-        tls_result = runtime.trusted_tls(private / "tls" / "public.crt")
+    tls_result = runtime.trusted_tls(private / "tls" / "public.crt")
     verify_material(private, root)
 
     # Final postconditions are checked again after proxy startup.
@@ -231,14 +229,8 @@ def main() -> int:
     private = Path(os.environ.get("UKG01_PRIVATE_DIR", str(runtime.auto.private_root()))).absolute()
     report_path = private / "ukg02-local-runtime.json"
     try:
-        # First-run only: reuse OpenSSL if present, otherwise use the existing
-        # approved Windows winget path before creating private TLS material.
-        if not private.exists():
-            openssl = runtime.auto.ensure_openssl("openssl")
-            os.environ["PATH"] = str(Path(openssl).parent) + os.pathsep + os.environ.get("PATH", "")
-        # Provision the private directory before creating the lock.
-        runtime.ensure_private(root, private)
-        with process_lock(private / "ukg02-reconcile.lock"):
+        from ukg02_guard import guarded
+        with guarded(root, private):
             result = reconcile(root, private)
             runtime.write_report(report_path, result)
         print("[UKG-02] CONFIGURATION=PASS")
@@ -252,22 +244,8 @@ def main() -> int:
         return 0
     except Exception as exc:
         # Do not expose subprocess output, credentials, or private file contents.
-        safe = str(exc) if type(exc) is RuntimeError else type(exc).__name__
-        failure = {
-            "schema": 1,
-            "status": "DEGRADED",
-            "timestamp": datetime.now(timezone.utc).isoformat(),
-            "error": safe[:240],
-        }
-        try:
-            if private.exists():
-                runtime.write_report(report_path, failure)
-        except Exception:
-            pass
         print("[UKG-02] SELF_HEAL=DEGRADED", file=sys.stderr)
-        print("[UKG-02] REASON=" + safe[:240], file=sys.stderr)
-        if private.exists():
-            print("REPORT=" + str(report_path), file=sys.stderr)
+        print("[UKG-02] REASON=" + type(exc).__name__, file=sys.stderr)
         return 2
 
 

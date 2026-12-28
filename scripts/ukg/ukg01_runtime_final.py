@@ -335,7 +335,7 @@ def check_root(root):
             == APPROVED_PROXY_SHA256, "Bolt proxy Compose changed; review required")
 
 
-def execute(root, private, apply=False, transition=False):
+def _execute_locked(root, private, apply=False, transition=False):
     require(not transition, "Legacy recreation disabled by network fix; use --apply")
     import ukg01_bolt_proxy as proxy
     require(".." not in private.parts and private.resolve() == private, "Noncanonical private path refused")
@@ -459,6 +459,14 @@ def execute(root, private, apply=False, transition=False):
             lock.unlink()
         else:
             print("Lock identity changed; not removed", file=sys.stderr)
+
+
+def execute(root, private, apply=False, transition=False):
+    if not apply:
+        return _execute_locked(root, private, apply, transition)
+    from ukg02_guard import guarded
+    with guarded(root, private):
+        return _execute_locked(root, private, apply, transition)
 
 
 def main():

@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
  * and never touches PostgreSQL or graph data.
  */
 @Component
-@Profile("local")
+@Profile("local & !production & !prod & !server & !development & !test")
 public final class LocalGraphRecoveryMonitor
         implements ApplicationListener<ApplicationReadyEvent>, AutoCloseable {
 
@@ -29,6 +29,8 @@ public final class LocalGraphRecoveryMonitor
     private final GraphConnectivity graphConnectivity;
     private final AtomicBoolean reconciling = new AtomicBoolean(false);
     private volatile ScheduledExecutorService executor;
+    private long retryAfter;
+    private int failures;
 
     public LocalGraphRecoveryMonitor(
             ConfigurableEnvironment environment,
@@ -44,7 +46,8 @@ public final class LocalGraphRecoveryMonitor
                 "app.ukg.local-bootstrap.enabled", Boolean.class, true)) {
             return;
         }
-        if (executor != null) {
+        if (!environment.getProperty("app.local-infrastructure.enabled", Boolean.class, true)
+                || explicitlyDisabled() || executor != null) {
             return;
         }
 
@@ -71,15 +74,29 @@ public final class LocalGraphRecoveryMonitor
         );
     }
 
+    private boolean explicitlyDisabled() {
+        for (var source : environment.getPropertySources()) {
+            if ("sakhtyarLocalGraphRuntime".equals(source.getName())) continue;
+            Object value = source.getProperty("app.ukg.graph.enabled");
+            if (value != null) return "false".equalsIgnoreCase(value.toString());
+        }
+        return false;
+    }
+
     private void reconcileIfDegraded() {
+        if (explicitlyDisabled() || !environment.getProperty("app.local-infrastructure.enabled", Boolean.class, true)
+                || !environment.getProperty("app.ukg.local-bootstrap.enabled", Boolean.class, true)
+                || System.nanoTime() - retryAfter < 0 && failures > 0) return;
         if (!reconciling.compareAndSet(false, true)) {
             return;
         }
         Process process = null;
         try {
-            if ("OK".equals(graphConnectivity.status())) {
-                return;
-            }
+            String status = graphConnectivity.status();
+            if ("OK".equals(status)) { failures = 0; return; }
+            failures = Math.min(failures + 1, 6);
+            retryAfter = System.nanoTime() + TimeUnit.SECONDS.toNanos(60L << failures);
+            if ("INVALID_CONFIGURATION".equals(status)) return;
 
             Path root = LocalInfrastructureInitializer.findProjectRoot();
             String python = environment.getProperty(
@@ -107,6 +124,7 @@ public final class LocalGraphRecoveryMonitor
 
             LocalInfrastructureInitializer.enableLocalGraphConnection(environment, root);
             if ("OK".equals(graphConnectivity.status())) {
+                failures = 0;
                 LocalInfrastructureLog.ok("Neo4j self-healing completed; authenticated Java Driver connection restored.");
             } else {
                 LocalInfrastructureLog.warn("Neo4j runtime reconciled but Java Driver verification is still unavailable.");
