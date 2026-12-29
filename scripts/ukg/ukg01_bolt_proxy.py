@@ -143,7 +143,7 @@ def ensure(r, root, env, image, graph_id):
         require(not existing or current == existing, "Existing proxy recreated")
         peers(r, env, graph_id, current[0])
         require(r.sha(path) == digest, "Relay bytecode changed")
-        return {"id": current[0], "class_sha256": digest, "port": "127.0.0.1:17687"}
+        return {"id": current[0], "class_sha256": digest, "port": f"127.0.0.1:{r.PORT}"}
     except Exception:
         if not existing:
             # Stop only a new, uniquely labelled proxy of this image; never touch graph.

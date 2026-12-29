@@ -66,39 +66,43 @@ public class GraphConnectivity {
                 trust = Config.TrustStrategy.trustSystemCertificates();
             }
 
-            var builder = Config.builder()
-                    .withConnectionTimeout(3, TimeUnit.SECONDS)
-                    .withConnectionAcquisitionTimeout(4, TimeUnit.SECONDS)
-                    .withMaxConnectionPoolSize(2)
-                    .withMaxTransactionRetryTime(0, TimeUnit.SECONDS);
-
             String driverEndpoint = endpoint;
-
             if (!authFile.isEmpty()) {
                 // Explicit TLS with private CA and hostname verification.
                 driverEndpoint = "bolt://127.0.0.1:17687";
-                builder.withEncryption()
-                        .withTrustStrategy(trust.withHostnameVerification());
             }
+            Config config = connectionConfig(trust, !authFile.isEmpty());
 
-            Config config = builder.build();
-
-            try (Driver driver = GraphDatabase.driver(
-                    driverEndpoint, AuthTokens.basic(credentials.username(), credentials.password()), config);
-                 Session session = driver.session(
-                         SessionConfig.builder().withDefaultAccessMode(AccessMode.READ).build())) {
-                int ready = session.run(
-                        "RETURN 1 AS ready",
-                        TransactionConfig.builder().withTimeout(Duration.ofSeconds(3)).build())
-                        .single().get("ready").asInt();
-                return ready == 1 ? "OK" : "UNAVAILABLE";
-            }
+            return readOnlyReady(driverEndpoint, credentials, config) == 1 ? "OK" : "UNAVAILABLE";
         } catch (IllegalArgumentException ex) {
             logFailure(ex);
             return "INVALID_CONFIGURATION";
         } catch (Exception ex) {
             logFailure(ex);
             return "UNAVAILABLE";
+        }
+    }
+
+    static Config connectionConfig(Config.TrustStrategy trust, boolean explicitTls) {
+        var builder = Config.builder()
+                .withConnectionTimeout(3, TimeUnit.SECONDS)
+                .withConnectionAcquisitionTimeout(4, TimeUnit.SECONDS)
+                .withMaxConnectionPoolSize(2)
+                .withMaxTransactionRetryTime(0, TimeUnit.SECONDS);
+        if (explicitTls) {
+            builder.withEncryption().withTrustStrategy(trust.withHostnameVerification());
+        }
+        return builder.build();
+    }
+
+    static int readOnlyReady(String endpoint, Credentials credentials, Config config) {
+        try (Driver driver = GraphDatabase.driver(
+                endpoint, AuthTokens.basic(credentials.username(), credentials.password()), config);
+             Session session = driver.session(
+                     SessionConfig.builder().withDefaultAccessMode(AccessMode.READ).build())) {
+            return session.run("RETURN 1 AS ready",
+                    TransactionConfig.builder().withTimeout(Duration.ofSeconds(3)).build())
+                    .single().get("ready").asInt();
         }
     }
 

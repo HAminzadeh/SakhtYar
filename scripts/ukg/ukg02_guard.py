@@ -32,6 +32,10 @@ def check_fresh(env):
     runtime.port_free()
 
 
+class LockBusy(RuntimeError):
+    """Another process owns the project slot (or a stale lock needs review)."""
+
+
 @contextmanager
 def guarded(root, private):
     root = Path(root).resolve(strict=True)
@@ -59,7 +63,10 @@ def guarded(root, private):
         verify_private(lock_root)
 
     # O_EXCL is atomic across processes. A stale lock intentionally fails closed.
-    fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError:
+        raise LockBusy("UKG project lock is already owned") from None
     identity = os.fstat(fd)
     try:
         os.write(fd, (str(os.getpid()) + "\n").encode("ascii"))
