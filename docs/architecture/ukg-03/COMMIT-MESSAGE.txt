@@ -1,0 +1,25 @@
+feat(ukg-03): add commit-pinned offline engineering graph candidate
+
+- Introduce a deterministic DEV/DRAFT extraction interchange with pinned Git
+  revision, verified blob hashes, SHA-256 evidence, source ranges, confidence,
+  parser versions and canonical content hash.
+- Add Java 21 parse-only syntax extraction for types, members, overloads,
+  annotations, imports, unresolved invocations, lambdas and method references.
+- Inventory declared Maven coordinates, scoped/optional dependencies and
+  managed/profile/plugin entries with bounded reverse impact and SCC analysis.
+- Add candidate Spring bean, injection, transaction, entity, test and HTTP
+  annotation facts; detect static route collision candidates without claiming
+  runtime wiring or authorization.
+- Add conservative PostgreSQL table/column/reference/index/rename extraction,
+  optional YAML job/service/network and environment-name inventory,
+  Python AST declarations and optional TypeScript compiler syntax adapter.
+- Add fixture tests for revision isolation, overload identity, malformed source,
+  route collisions, Maven cycles, SQL subset, YAML anchors and value masking.
+- Keep existing application, database, migrations, runtime graph publication,
+  authentication boundaries and production settings unchanged.
+
+Gate: PARTIAL_NO_GO.
+Semantic Spoon/JGraphT processing, effective Maven resolution, TypeScript
+integration acceptance, coverage provenance, full-stack linkage, ACL/audit
+and physical Neo4j publication remain outstanding. Not a complete UKG-03
+release. No database or production deployment performed.
