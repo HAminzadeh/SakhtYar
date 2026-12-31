@@ -1,0 +1,263 @@
+openapi: 3.0.3
+info:
+  title: SakhtYar engineering draft API
+  version: 1.0.0
+  description: Local/development only. All graph IDs are hashes. All views are incomplete draft evidence.
+servers:
+  - url: /api/v1/admin/operations/engineering
+security:
+  - accessCookie: []
+  - bearerAuth: []
+paths:
+  /status:
+    get:
+      operationId: engineeringStatus
+      responses:
+        '200':
+          description: Real lifecycle status, snapshot metadata and freshness
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Dashboard'}
+        '403': {$ref: '#/components/responses/Error'}
+  /snapshots:
+    get:
+      operationId: engineeringSnapshots
+      responses:
+        '200':
+          description: Current and previous process-local snapshot metadata
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/State'}
+        '403': {$ref: '#/components/responses/Error'}
+  /facts:
+    get:
+      operationId: engineeringFacts
+      parameters:
+        - {$ref: '#/components/parameters/Snapshot'}
+        - name: category
+          in: query
+          schema: {type: string, enum: [ALL, SYMBOL, MODULE, DEPENDENCY, SCHEMA], default: ALL}
+        - name: hash
+          in: query
+          schema: {$ref: '#/components/schemas/Hash'}
+        - {$ref: '#/components/parameters/Offset'}
+        - {$ref: '#/components/parameters/Size'}
+      responses:
+        '200':
+          description: Paged fact DTOs with version, evidence, stale, incomplete and nextOffset
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Page'}
+        default: {$ref: '#/components/responses/Error'}
+  /evidence:
+    get:
+      operationId: engineeringEvidence
+      parameters:
+        - {$ref: '#/components/parameters/Snapshot'}
+        - {$ref: '#/components/parameters/Id'}
+      responses:
+        '200':
+          description: Single fact in a page; evidence can be null
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Page'}
+        default: {$ref: '#/components/responses/Error'}
+  /diff:
+    get:
+      operationId: engineeringDiff
+      parameters:
+        - {name: before, in: query, required: true, schema: {$ref: '#/components/schemas/Hash'}}
+        - {name: after, in: query, required: true, schema: {$ref: '#/components/schemas/Hash'}}
+        - {$ref: '#/components/parameters/Offset'}
+        - {$ref: '#/components/parameters/Size'}
+      responses:
+        '200':
+          description: Bounded fact/edge change page with total and nextOffset
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ChangePage'}
+        default: {$ref: '#/components/responses/Error'}
+  /impact:
+    get:
+      operationId: engineeringImpact
+      parameters:
+        - {$ref: '#/components/parameters/Snapshot'}
+        - {$ref: '#/components/parameters/Id'}
+        - {$ref: '#/components/parameters/Depth'}
+        - {$ref: '#/components/parameters/Limit'}
+      responses:
+        '200':
+          description: Inbound paths, confidence, witness hashes and test candidates
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Impact'}
+        default: {$ref: '#/components/responses/Error'}
+  /agent/context:
+    get:
+      operationId: engineeringDeveloperContext
+      description: Requires OPERATIONS_READ and AGENT_USE. No mutation or publication.
+      parameters:
+        - {name: scope, in: query, required: true, schema: {type: string, enum: [local]}}
+        - {$ref: '#/components/parameters/Snapshot'}
+        - {$ref: '#/components/parameters/Id'}
+        - {$ref: '#/components/parameters/Depth'}
+        - {$ref: '#/components/parameters/Limit'}
+      responses:
+        '200':
+          description: Typed engineering draft task context
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Context'}
+        default: {$ref: '#/components/responses/Error'}
+  /retry:
+    post:
+      operationId: engineeringRetry
+      description: OPERATIONS_READ plus USER_MANAGE and existing CSRF validation. Single-flight; cooldown 30s.
+      responses:
+        '202': {description: Queued, not completed}
+        '409': {description: Busy, disabled or cooldown}
+        default: {$ref: '#/components/responses/Error'}
+components:
+  securitySchemes:
+    accessCookie:
+      type: apiKey
+      in: cookie
+      name: sakhtyar_access
+      description: Existing stateless JWT cookie authentication.
+    bearerAuth: {type: http, scheme: bearer, bearerFormat: JWT}
+  parameters:
+    Snapshot: {name: snapshot, in: query, required: true, schema: {$ref: '#/components/schemas/Hash'}}
+    Id: {name: id, in: query, required: true, schema: {$ref: '#/components/schemas/Hash'}}
+    Offset: {name: offset, in: query, schema: {type: integer, minimum: 0, maximum: 400000, default: 0}}
+    Size: {name: size, in: query, schema: {type: integer, minimum: 1, maximum: 100, default: 50}}
+    Depth: {name: depth, in: query, schema: {type: integer, minimum: 0, maximum: 4, default: 2}}
+    Limit: {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 200, default: 100}}
+  schemas:
+    Hash: {type: string, pattern: '^[0-9a-f]{64}$'}
+    Version:
+      type: object
+      properties:
+        snapshot: {$ref: '#/components/schemas/Hash'}
+        revision: {type: string}
+        contentHash: {$ref: '#/components/schemas/Hash'}
+        schemaHash: {$ref: '#/components/schemas/Hash'}
+        nodes: {type: integer}
+        edges: {type: integer}
+        observedAt: {type: string, format: date-time}
+    State:
+      type: object
+      properties:
+        current: {allOf: [{$ref: '#/components/schemas/Version'}], nullable: true}
+        previous: {allOf: [{$ref: '#/components/schemas/Version'}], nullable: true}
+        stale: {type: boolean}
+    EvidenceRef:
+      type: object
+      properties:
+        pathHash: {$ref: '#/components/schemas/Hash'}
+        blobHash: {$ref: '#/components/schemas/Hash'}
+        firstLine: {type: integer}
+        lastLine: {type: integer}
+        extractorVersion: {type: string}
+    Node:
+      type: object
+      properties:
+        id: {$ref: '#/components/schemas/Hash'}
+        kind: {type: string}
+        confidence: {type: string}
+        hash: {$ref: '#/components/schemas/Hash'}
+        evidence: {allOf: [{$ref: '#/components/schemas/EvidenceRef'}], nullable: true}
+    Link:
+      type: object
+      properties:
+        from: {$ref: '#/components/schemas/Hash'}
+        to: {$ref: '#/components/schemas/Hash'}
+        kind: {type: string}
+        confidence: {type: string}
+        witnessHashes: {type: array, items: {$ref: '#/components/schemas/Hash'}}
+    Page:
+      type: object
+      properties:
+        version: {$ref: '#/components/schemas/Version'}
+        items: {type: array, maxItems: 100, items: {$ref: '#/components/schemas/Node'}}
+        nextOffset: {type: integer, minimum: -1}
+        stale: {type: boolean}
+        incomplete: {type: boolean, enum: [true]}
+    Impact:
+      type: object
+      properties:
+        version: {$ref: '#/components/schemas/Version'}
+        paths:
+          type: array
+          maxItems: 200
+          items:
+            type: object
+            properties:
+              node: {$ref: '#/components/schemas/Node'}
+              path: {type: array, maxItems: 4, items: {$ref: '#/components/schemas/Link'}}
+              candidate: {type: boolean}
+        testCandidates: {type: array, maxItems: 20, items: {$ref: '#/components/schemas/Node'}}
+        truncated: {type: boolean}
+        stale: {type: boolean}
+        incomplete: {type: boolean, enum: [true]}
+        testQualification: {type: string}
+    ChangePage:
+      type: object
+      properties:
+        before: {$ref: '#/components/schemas/Version'}
+        after: {$ref: '#/components/schemas/Version'}
+        changes:
+          type: array
+          maxItems: 100
+          items:
+            type: object
+            properties:
+              kind: {type: string}
+              id: {$ref: '#/components/schemas/Hash'}
+        nextOffset: {type: integer, minimum: -1}
+        total: {type: integer}
+        stale: {type: boolean}
+        incomplete: {type: boolean, enum: [true]}
+    Context:
+      type: object
+      properties:
+        tool: {type: string}
+        knowledgeClass: {type: string, enum: [ENGINEERING_DRAFT]}
+        impact: {$ref: '#/components/schemas/Impact'}
+        mutationAllowed: {type: boolean, enum: [false]}
+        publicationAllowed: {type: boolean, enum: [false]}
+    Dashboard:
+      type: object
+      properties:
+        startup: {type: string}
+        sync:
+          type: object
+          properties:
+            state: {type: string}
+            job: {type: string}
+            reason: {type: string}
+            added: {type: integer}
+            modified: {type: integer}
+            removed: {type: integer}
+            noOp: {type: boolean}
+        snapshots: {$ref: '#/components/schemas/State'}
+        stale: {type: boolean}
+        sourceChanged: {type: boolean}
+        persistenceEnabled: {type: boolean}
+        retryAvailable: {type: boolean}
+        lastSuccessEpoch: {type: integer, format: int64}
+        catalogObservedEpoch: {type: integer, format: int64}
+        catalogFacts: {type: integer, nullable: true}
+        catalogEdges: {type: integer, nullable: true}
+        publicationAllowed: {type: boolean, enum: [false]}
+    Fault:
+      type: object
+      required: [code, schema]
+      properties:
+        code: {type: string}
+        schema: {type: string, enum: [ukg03-engineering-api/1]}
+  responses:
+    Error:
+      description: Invalid input 400, denied 403, unavailable object 404, busy 429, timeout 503; existing security errors may use the platform format.
+      content:
+        application/json:
+          schema: {$ref: '#/components/schemas/Fault'}

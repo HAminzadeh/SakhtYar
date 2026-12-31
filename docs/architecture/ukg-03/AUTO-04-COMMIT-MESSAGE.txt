@@ -1,0 +1,11 @@
+feat(ukg03): expose bounded engineering draft API and agent operations panel
+
+- Introduce version-bound, hashed engineering fact/evidence, diff and impact views.
+- Preserve durable draft CAS and retain current/previous successful snapshots in a bounded runtime read model.
+- Add developer AgentTool context with explicit local scope, evidence, uncertainty and no mutation/publication capability.
+- Enforce existing OPERATIONS_READ, USER_MANAGE and AGENT_USE permissions, fixed endpoints, request admission and pseudonymous audit.
+- Integrate real scheduler/catalog/snapshot status into Operations center with restricted manual retry and bounded polling.
+- Record sync outcome, duration, freshness, delta, retry and lease contention metrics without changing readiness.
+- Add offline fixtures, MVC contract tests and OpenAPI/acceptance documentation.
+
+Keep publicationAllowed=false and PARTIAL_NO_GO until operational and expert acceptance.

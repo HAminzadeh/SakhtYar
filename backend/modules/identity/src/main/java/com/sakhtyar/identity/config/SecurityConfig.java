@@ -246,6 +246,10 @@ http
                         .hasAuthority("AUDIT_READ")
                         .requestMatchers("/api/v1/admin/audit/**").denyAll()
 
+                        .requestMatchers(HttpMethod.GET, "/api/v1/admin/operations/engineering/**").hasAuthority("OPERATIONS_READ")
+                        .requestMatchers(HttpMethod.POST, "/api/v1/admin/operations/engineering/retry").hasAuthority("USER_MANAGE")
+                        .requestMatchers("/api/v1/admin/operations/engineering/**").denyAll()
+
                         .requestMatchers(
                                 "/api/v1/admin/operations/**"
                         ).hasAuthority("OPERATIONS_READ")

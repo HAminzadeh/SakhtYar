@@ -3,6 +3,7 @@ import { Alert,Button,Card,Col,Descriptions,Empty,Input,Row,Segmented,Space,Stat
 import { useQuery } from '@tanstack/react-query'
 import { useMemo,useState } from 'react'
 import { api } from '../api/client'
+import { EngineeringGraphPanel } from './EngineeringGraphPanel'
 import { ContextHelpButton,type HelpTab } from '../ui/ContextHelpButton'
 import { MetricLineChart } from '../ui/MetricLineChart'
 import { CopilotPanel } from '../features/copilot/CopilotPanel'
@@ -46,6 +47,7 @@ export function OperationsPage(){
  const perf=summary.data?.performance??{},services=summary.data?.services??[]
  const counts=useMemo(()=>({critical:(incidents.data??[]).filter(x=>x.severity==='CRITICAL').length,warning:(incidents.data??[]).filter(x=>x.severity==='WARNING').length,info:(incidents.data??[]).filter(x=>x.severity==='INFO').length}),[incidents.data])
  const tabs=[
+  {key:"engineering-graph",label:"گراف مهندسی",children:<EngineeringGraphPanel/>},
   {key:'overview',label:'نمای مدیریتی',children:<div className="sakhtyar-dashboard-grid">
    <Row gutter={[12,12]}>
     <Col xs={24} md={12} xl={6}><Card className="sakhtyar-kpi-card sakhtyar-kpi-primary"><Statistic title="وضعیت کل سامانه" value={summary.data?.status==='HEALTHY'?'سالم':summary.data?.status==='DEGRADED'?'کاهش کیفیت':'ناسالم'} prefix={<DashboardOutlined/>}/><div className="sakhtyar-kpi-foot">هسته و AI مبنای وضعیت کل هستند</div></Card></Col>

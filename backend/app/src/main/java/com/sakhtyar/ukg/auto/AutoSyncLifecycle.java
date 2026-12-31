@@ -27,23 +27,34 @@ public final class AutoSyncLifecycle implements AutoCloseable {
     private final ObjectProvider<BuildProperties> build;
     private final ObjectProvider<StringRedisTemplate> redis;
     private final com.sakhtyar.config.GraphConnectivity graph;
-    private Neo4jDraftStore durable;
+    private volatile Neo4jDraftStore durable;
+    private final org.springframework.beans.factory.ObjectProvider<io.micrometer.core.instrument.MeterRegistry> meters;
+    private volatile EngineeringReadModel readModel=new EngineeringReadModel(java.time.Clock.systemUTC(),Duration.ofMinutes(15));
+    private final java.util.concurrent.atomic.AtomicLong lastSuccessEpoch=new java.util.concurrent.atomic.AtomicLong();
+    private final java.util.concurrent.atomic.AtomicLong retryCount=new java.util.concurrent.atomic.AtomicLong();
+    private volatile boolean sourceChanged;
+    private volatile long observedAt;
+    private volatile int catalogFacts,catalogEdges;
+    private volatile String startup="NOT_STARTED";
+    private long lastManualRetryNanos;
     private volatile SyncCoordinator coordinator;
     private ScheduledExecutorService scheduler;
     private int failures;
     private PostgresCatalog.Result lastCatalogObservation;
     private DevSourceWatcher watcher;
-    public AutoSyncLifecycle(DataSource dataSource,Environment env,ObjectProvider<BuildProperties> build,ObjectProvider<StringRedisTemplate> redis,com.sakhtyar.config.GraphConnectivity graph){
-        this.dataSource=dataSource;this.env=env;this.build=build;this.redis=redis;this.graph=graph;
+    public AutoSyncLifecycle(DataSource dataSource,Environment env,ObjectProvider<BuildProperties> build,ObjectProvider<StringRedisTemplate> redis,com.sakhtyar.config.GraphConnectivity graph,org.springframework.beans.factory.ObjectProvider<io.micrometer.core.instrument.MeterRegistry> meters){
+        this.dataSource=dataSource;this.env=env;this.build=build;this.redis=redis;this.graph=graph;this.meters=meters;
     }
     @EventListener(ApplicationReadyEvent.class)
     public synchronized void start(){
-        if(coordinator!=null||!env.getProperty("app.ukg.auto02.enabled",Boolean.class,true))return;
+        if(coordinator!=null)return;
+        if(!env.getProperty("app.ukg.auto02.enabled",Boolean.class,true)){startup="DISABLED";return;}
         try{
             int interval=env.getProperty("app.ukg.auto02.interval-seconds",Integer.class,300);
             int timeout=env.getProperty("app.ukg.auto02.timeout-seconds",Integer.class,180);
             int rows=env.getProperty("app.ukg.auto02.max-catalog-rows",Integer.class,50000);
             if(interval<30||interval>86400||timeout<10||timeout>600)throw new IllegalArgumentException();
+            readModel=new EngineeringReadModel(java.time.Clock.systemUTC(),Duration.ofSeconds(Math.max(90L,3L*interval)));
             var collector=new PostgresCatalog(dataSource,env.getProperty("app.ukg.auto02.schema","public"),15,rows);
             String devRoot=env.getProperty("app.ukg.auto02.dev-root","");
             if(!devRoot.isBlank())watcher=new DevSourceWatcher(java.nio.file.Path.of(devRoot));
@@ -71,8 +82,16 @@ public final class AutoSyncLifecycle implements AutoCloseable {
             }
             coordinator=new SyncCoordinator(store,ttl->acquire(redis.getIfAvailable(),ttl),()->load(collector),Duration.ofSeconds(timeout),this::logStatus);
             scheduler=Executors.newSingleThreadScheduledExecutor(r->{var t=new Thread(r,"ukg-auto02-scheduler");t.setDaemon(true);return t;});
+            startup="SCHEDULED";
+            var registry=meters.getIfAvailable();
+            if(registry!=null){
+                registry.gauge("ukg.engineering.sync.backlog",this,x->x.coordinator!=null&&x.coordinator.busy()?1:0);
+                registry.gauge("ukg.engineering.sync.last.success.epoch",lastSuccessEpoch);
+                registry.gauge("ukg.engineering.sync.retries",retryCount);
+                registry.gauge("ukg.engineering.sync.freshness.seconds",this,x->x.lastSuccessEpoch.get()==0?Double.NaN:Math.max(0,System.currentTimeMillis()/1000-x.lastSuccessEpoch.get()));
+            }
             schedule(1,interval);
-        }catch(RuntimeException e){LOG.warn("UKG03_AUTO02 state=DEGRADED reason=CONFIGURATION");}
+        }catch(RuntimeException e){startup="CONFIGURATION_BLOCKED";LOG.warn("UKG03_AUTO02 state=DEGRADED reason=CONFIGURATION");}
     }
     private Snapshot load(PostgresCatalog collector)throws Exception{
         var catalog=collector.collect();
@@ -86,7 +105,7 @@ public final class AutoSyncLifecycle implements AutoCloseable {
             if(old==null)added++;else if(!old.equals(e.getValue()))modified++;
         }
         if(previous!=null)for(String id:previous.facts().keySet())if(!catalog.facts().containsKey(id))removed++;
-        lastCatalogObservation=catalog;
+        lastCatalogObservation=catalog;catalogFacts=catalog.facts().size();catalogEdges=catalog.edges().size();observedAt=System.currentTimeMillis()/1000;
         LOG.info("UKG03_AUTO02 catalog=READ_ONLY_OBSERVED facts={} edges={} added={} modified={} removed={} persistence=MEMORY_ONLY",catalog.facts().size(),catalog.edges().size(),added,modified,removed);
         BuildProperties b=build.getIfAvailable();
         if(b==null)throw new IOException("BUILD_INFO_MISSING");
@@ -118,6 +137,20 @@ public final class AutoSyncLifecycle implements AutoCloseable {
         }
     }
     private void logStatus(SyncCoordinator.Status s){
+        var c=coordinator;
+        if(s.state()==SyncCoordinator.State.SUCCEEDED&&durable!=null&&c!=null&&c.lastSuccessful()!=null){
+            readModel.accept(c.lastSuccessful());if(sourceChanged)readModel.invalidate();lastSuccessEpoch.set(System.currentTimeMillis()/1000);
+        }
+        if(s.state()!=SyncCoordinator.State.SUCCEEDED)readModel.invalidate();
+        var registry=meters.getIfAvailable();
+        if(registry!=null&&c!=null){
+            registry.timer("ukg.engineering.sync.duration","result",s.state().name()).record(Duration.ofNanos(c.lastDurationNanos()));
+            registry.counter("ukg.engineering.sync.outcome","result",s.state().name()).increment();
+            if(s.reason().equals("LEASE_UNAVAILABLE"))registry.counter("ukg.engineering.sync.lock.contention").increment();
+            registry.counter("ukg.engineering.sync.changes","kind","added").increment(s.added());
+            registry.counter("ukg.engineering.sync.changes","kind","modified").increment(s.modified());
+            registry.counter("ukg.engineering.sync.changes","kind","removed").increment(s.removed());
+        }
         LOG.info("UKG03_AUTO02 state={} job={} reason={} added={} modified={} removed={} noOp={} persistence={} publicationAllowed=false",s.state(),s.job(),s.reason(),s.added(),s.modified(),s.removed(),s.noOp(),durable==null?"DISABLED":"NEO4J_DRAFT");
     }
     private synchronized void schedule(long delay,int interval){
@@ -128,9 +161,9 @@ public final class AutoSyncLifecycle implements AutoCloseable {
             if(s.state()==SyncCoordinator.State.DEGRADED||s.state()==SyncCoordinator.State.FAILED)failures=Math.min(failures+1,4);
             else if(s.state()==SyncCoordinator.State.SUCCEEDED)failures=0;
             if(watcher!=null)try{
-                if(watcher.poll())LOG.info("UKG03_AUTO02 source=DEV_DRAFT_CHANGED runtimeSnapshotUnchanged=true");
+                if(watcher.poll()){sourceChanged=true;readModel.invalidate();LOG.info("UKG03_AUTO02 source=DEV_DRAFT_CHANGED runtimeSnapshotUnchanged=true");}
             }catch(IOException|RuntimeException e){LOG.warn("UKG03_AUTO02 source=DEV_WATCH_BLOCKED");}
-            c.submit();
+            if(c.submit()){if(failures>0)retryCount.incrementAndGet();}
             long backoff=Math.min(3600L,(long)interval*(1L<<failures));
             schedule(backoff+ThreadLocalRandom.current().nextLong(1,Math.max(2,interval/10)),interval);
         },delay,TimeUnit.SECONDS);
@@ -154,6 +187,21 @@ public final class AutoSyncLifecycle implements AutoCloseable {
         };
     }
     public synchronized SyncCoordinator.Status status(){return coordinator==null?new SyncCoordinator.Status(SyncCoordinator.State.DEGRADED,"","DISABLED_OR_UNAVAILABLE",0,0,0,false):coordinator.status();}
+    EngineeringReadModel readModel(){return readModel;}
+    public record Dashboard(String startup,SyncCoordinator.Status sync,EngineeringReadModel.State snapshots,boolean stale,
+                     boolean sourceChanged,boolean persistenceEnabled,boolean retryAvailable,long lastSuccessEpoch,long catalogObservedEpoch,
+                     Integer catalogFacts,Integer catalogEdges,boolean publicationAllowed){}
+    Dashboard dashboard(){
+        var c=coordinator;var state=readModel.state();var st=status();boolean stale=state.stale()||sourceChanged||st.state()==SyncCoordinator.State.FAILED||st.state()==SyncCoordinator.State.DEGRADED;
+        return new Dashboard(startup,st,state,stale,sourceChanged,durable!=null,c!=null&&!c.busy(),lastSuccessEpoch.get(),observedAt,observedAt==0?null:catalogFacts,observedAt==0?null:catalogEdges,false);
+    }
+    synchronized boolean retry(){
+        var c=coordinator;long now=System.nanoTime();
+        if(c==null||c.busy()||(lastManualRetryNanos!=0&&now-lastManualRetryNanos<TimeUnit.SECONDS.toNanos(30)))return false;
+        if(!c.submit())return false;
+        lastManualRetryNanos=now;retryCount.incrementAndGet();
+        LOG.info("UKG03_AUTO04 retry=QUEUED job={}",c.status().job());return true;
+    }
     @jakarta.annotation.PreDestroy
     @Override public synchronized void close(){if(scheduler!=null)scheduler.shutdownNow();if(coordinator!=null)coordinator.close();if(durable!=null)durable.close();}
 }

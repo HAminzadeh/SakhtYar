@@ -21,6 +21,11 @@ public final class SyncCoordinator implements AutoCloseable {
     private final AtomicReference<Status> status=new AtomicReference<>(new Status(State.IDLE,"","NOT_STARTED",0,0,0,false));
     private final AtomicReference<Thread> active=new AtomicReference<>();
     private final Object commitGuard=new Object();
+    private volatile Snapshot lastSuccessful;
+    private volatile long lastDurationNanos;
+    public Snapshot lastSuccessful(){return lastSuccessful;}
+    public long lastDurationNanos(){return lastDurationNanos;}
+    public boolean busy(){return busy.get();}
     public SyncCoordinator(Store store,LeasePort leases,Loader loader,Duration timeout){
         this(store,leases,loader,timeout,s->{});
     }
@@ -31,6 +36,7 @@ public final class SyncCoordinator implements AutoCloseable {
     }
     public Status status(){return status.get();}
     public boolean submit(){
+        if(closed.get()||busy.get())return false;
         synchronized(commitGuard){
             if(closed.get()||!busy.compareAndSet(false,true))return false;
             String job=UUID.randomUUID().toString();status.set(new Status(State.RUNNING,job,"STARTED",0,0,0,false));
@@ -58,6 +64,7 @@ public final class SyncCoordinator implements AutoCloseable {
                         if(!lease.valid()||!lease.authorize(updated.fingerprint()))throw new IllegalStateException("LEASE_LOST");
                         boolean noOp=old!=null&&delta.empty()&&old.revision().equals(next.revision());
                         if(!store.compareAndSet(old,noOp?old:updated))throw new IllegalStateException("STORE_CONFLICT");
+                        lastSuccessful=noOp?old:updated;
                         status.set(new Status(State.SUCCEEDED,job,"DRAFT_ONLY",delta.added().size(),delta.modified().size(),delta.removed().size(),noOp));
                     }
                 } finally {store.end();}
@@ -67,6 +74,7 @@ public final class SyncCoordinator implements AutoCloseable {
                 if(!cancelled.get())status.set(new Status(e instanceof IllegalArgumentException?State.FAILED:State.DEGRADED,job,closed.get()?"CANCELLED":e instanceof java.io.IOException?"MANIFEST_REJECTED":e instanceof java.sql.SQLException?"CATALOG_BLOCKED":"SYNC_BLOCKED",0,0,0,false));
             }
         }finally{
+            lastDurationNanos=System.nanoTime()-start;
             if(watchdog!=null)watchdog.cancel(false);active.set(null);Thread.interrupted();try{observer.accept(status.get());}catch(RuntimeException ignored){}finally{busy.set(false);}
         }
     }
