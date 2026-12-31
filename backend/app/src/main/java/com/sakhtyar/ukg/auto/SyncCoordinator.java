@@ -10,7 +10,7 @@ import static com.sakhtyar.ukg.auto.DraftGraph.*;
 public final class SyncCoordinator implements AutoCloseable {
     public enum State{IDLE,RUNNING,SUCCEEDED,FAILED,DEGRADED}
     public record Status(State state,String job,String reason,int added,int modified,int removed,boolean noOp){}
-    public interface Lease extends AutoCloseable{boolean valid(); boolean authorize(String hash); void close();}
+    public interface Lease extends AutoCloseable{boolean valid(); boolean authorize(String hash); default long fence(){return 0;} void close();}
     public interface LeasePort{Lease acquire(Duration ttl);}
     @FunctionalInterface public interface Loader{Snapshot load() throws Exception;}
     private final Store store;private final LeasePort leases;private final Loader loader;
@@ -38,22 +38,29 @@ public final class SyncCoordinator implements AutoCloseable {
         }
     }
     private void run(String job){
-        var cancelled=new AtomicBoolean();active.set(Thread.currentThread());
+        var cancelled=new AtomicBoolean();active.set(Thread.currentThread());long start=System.nanoTime();
         ScheduledFuture<?> watchdog=null;
         try{
             watchdog=timer.schedule(()->{synchronized(commitGuard){if(status.get().state==State.RUNNING&&status.get().job.equals(job)){cancelled.set(true);Thread t=active.get();if(t!=null)t.interrupt();status.set(new Status(State.DEGRADED,job,"TIMEOUT",0,0,0,false));}}},timeout.toMillis(),TimeUnit.MILLISECONDS);
             try(Lease lease=leases.acquire(timeout.plusSeconds(30))){
                 if(lease==null||!lease.valid()){status.set(new Status(State.DEGRADED,job,"LEASE_UNAVAILABLE",0,0,0,false));return;}
-                Snapshot old=store.current(),next=loader.load();
-                Delta delta=diff(old,next);
-                Snapshot updated=apply(old,next,delta);
-                synchronized(commitGuard){
-                    if(cancelled.get()||closed.get()||Thread.currentThread().isInterrupted())throw new InterruptedException();
-                    if(!lease.valid()||!lease.authorize(updated.fingerprint()))throw new IllegalStateException("LEASE_LOST");
-                    boolean noOp=old!=null&&delta.empty()&&old.revision().equals(next.revision());
-                    if(!noOp&&!store.compareAndSet(old,updated))throw new IllegalStateException("STORE_CONFLICT");
-                    status.set(new Status(State.SUCCEEDED,job,"DRAFT_ONLY",delta.added().size(),delta.modified().size(),delta.removed().size(),noOp));
-                }
+                Snapshot next=loader.load();
+                if(!lease.valid()||Thread.currentThread().isInterrupted())throw new IllegalStateException("LEASE_LOST");
+                long remaining=timeout.toNanos()-(System.nanoTime()-start);
+                if(remaining<=0)throw new InterruptedException();
+                store.begin(lease.fence(),Duration.ofNanos(remaining));
+                try {
+                    Snapshot old=store.current();
+                    Delta delta=diff(old,next);
+                    Snapshot updated=apply(old,next,delta);
+                    synchronized(commitGuard){
+                        if(cancelled.get()||closed.get()||Thread.currentThread().isInterrupted())throw new InterruptedException();
+                        if(!lease.valid()||!lease.authorize(updated.fingerprint()))throw new IllegalStateException("LEASE_LOST");
+                        boolean noOp=old!=null&&delta.empty()&&old.revision().equals(next.revision());
+                        if(!store.compareAndSet(old,noOp?old:updated))throw new IllegalStateException("STORE_CONFLICT");
+                        status.set(new Status(State.SUCCEEDED,job,"DRAFT_ONLY",delta.added().size(),delta.modified().size(),delta.removed().size(),noOp));
+                    }
+                } finally {store.end();}
             }
         }catch(Exception e){
             synchronized(commitGuard){

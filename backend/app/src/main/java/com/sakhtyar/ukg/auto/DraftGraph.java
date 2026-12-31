@@ -10,12 +10,31 @@ public final class DraftGraph {
     private DraftGraph() {}
     public static final String VERSION = "ukg03-auto02/1";
     public static final int LIMIT = 400_000;
-    public record Fact(String id, String kind, String hash, String provenance, String confidence) {
-        public Fact { token(id); token(hash); label(kind); label(provenance); label(confidence); }
+    public record Evidence(String pathHash,String blobHash,int firstLine,int lastLine,String extractorVersion) {
+        public Evidence {
+            token(pathHash);token(blobHash);label(extractorVersion);
+            if(firstLine<0||lastLine<firstLine)throw new IllegalArgumentException("EVIDENCE_LINES");
+        }
     }
-    public record Edge(String from, String to, String kind, String confidence) {
-        public Edge { token(from); token(to); label(kind); label(confidence); }
+    public record Fact(String id, String kind, String hash, String provenance, String confidence, Evidence evidence) {
+        public Fact(String id,String kind,String hash,String provenance,String confidence){this(id,kind,hash,provenance,confidence,null);}
+        public Fact { token(id); token(hash); label(kind); label(provenance); label(confidence); }
+        String fingerprint(){
+            if(evidence==null)return digest(id,kind,hash,provenance,confidence);
+            return digest(id,kind,hash,provenance,confidence,evidence.pathHash(),evidence.blobHash(),
+                    Integer.toString(evidence.firstLine()),Integer.toString(evidence.lastLine()),evidence.extractorVersion());
+        }
+    }
+    public record Edge(String from, String to, String kind, String confidence,List<String> evidence) {
+        public Edge(String from,String to,String kind,String confidence){this(from,to,kind,confidence,List.of());}
+        public Edge {
+            token(from); token(to); label(kind); label(confidence);
+            evidence=List.copyOf(evidence);
+            if(evidence.size()>16||!evidence.equals(new ArrayList<>(new TreeSet<>(evidence))))throw new IllegalArgumentException("EDGE_EVIDENCE");
+            evidence.forEach(DraftGraph::token);
+        }
         public String id() { return digest("edge", from, to, kind, confidence); }
+        String fingerprint(){return evidence.isEmpty()?id():digest(id(),String.join(",",evidence));}
     }
     public record Snapshot(String revision, Map<String, Fact> facts, Map<String, Edge> edges, String fingerprint) {
         public Snapshot {
@@ -51,8 +70,8 @@ public final class DraftGraph {
         try {
             var md=MessageDigest.getInstance("SHA-256");
             md.update(VERSION.getBytes(StandardCharsets.UTF_8));
-            new TreeMap<>(fs).forEach((k,v)->md.update(digest(k,v.kind(),v.hash(),v.provenance(),v.confidence()).getBytes(StandardCharsets.US_ASCII)));
-            new TreeMap<>(es).forEach((k,v)->md.update(k.getBytes(StandardCharsets.US_ASCII)));
+            new TreeMap<>(fs).forEach((k,v)->md.update(v.fingerprint().getBytes(StandardCharsets.US_ASCII)));
+            new TreeMap<>(es).forEach((k,v)->md.update(v.fingerprint().getBytes(StandardCharsets.US_ASCII)));
             return HexFormat.of().formatHex(md.digest());
         }catch(java.security.NoSuchAlgorithmException e){throw new IllegalStateException(e);}
     }
@@ -61,7 +80,9 @@ public final class DraftGraph {
         if(old==null)return new Delta(Set.copyOf(next.facts.keySet()),Set.of(),Set.of(),Set.copyOf(next.edges.keySet()),Set.of());
         var changed=new TreeSet<String>();
         next.facts.forEach((id,f)->{if(old.facts.containsKey(id)&&!old.facts.get(id).equals(f))changed.add(id);});
-        return new Delta(minus(next.facts.keySet(),old.facts.keySet()),Set.copyOf(changed),minus(old.facts.keySet(),next.facts.keySet()),minus(next.edges.keySet(),old.edges.keySet()),minus(old.edges.keySet(),next.edges.keySet()));
+        var ea=new TreeSet<>(minus(next.edges.keySet(),old.edges.keySet()));var er=new TreeSet<>(minus(old.edges.keySet(),next.edges.keySet()));
+        next.edges.forEach((id,e)->{if(old.edges.containsKey(id)&&!old.edges.get(id).equals(e)){ea.add(id);er.add(id);}});
+        return new Delta(minus(next.facts.keySet(),old.facts.keySet()),Set.copyOf(changed),minus(old.facts.keySet(),next.facts.keySet()),Set.copyOf(ea),Set.copyOf(er));
     }
     /** Apply only explicit validated changes. New graph must reproduce the full fingerprint. */
     public static Snapshot apply(Snapshot old,Snapshot next,Delta d){
@@ -92,7 +113,13 @@ public final class DraftGraph {
         }
         return List.copyOf(out);
     }
-    public interface Store { Snapshot current(); boolean compareAndSet(Snapshot expected,Snapshot next); }
+    public interface Store {
+        default void begin(long fence) {}
+        default void begin(long fence,java.time.Duration budget){begin(fence);}
+        Snapshot current();
+        boolean compareAndSet(Snapshot expected,Snapshot next);
+        default void end() {}
+    }
     /** Phase-03 placeholder, process memory only. */
     public static final class MemoryStore implements Store{
         private final AtomicReference<Snapshot> value=new AtomicReference<>();

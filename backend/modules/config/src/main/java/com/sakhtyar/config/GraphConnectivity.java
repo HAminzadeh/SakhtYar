@@ -83,6 +83,34 @@ public class GraphConnectivity {
         }
     }
 
+    /**
+     * Dedicated local engineering-draft connection. Reuses the existing TLS and secret
+     * boundary; does not enable writes on general, production, or remote graph endpoints.
+     * Caller owns the driver. No connection or schema mutation is performed here.
+     */
+    public Driver openLocalEngineeringDraftDriver() throws IOException {
+        if (!env.acceptsProfiles(org.springframework.core.env.Profiles.of(
+                "(local | development | dev) & !production & !prod & !server & !test"))
+                || !env.getProperty("app.ukg.graph.enabled", Boolean.class, false)
+                || !env.getProperty("app.ukg.auto03.enabled", Boolean.class, false)) {
+            throw new IllegalStateException("ENGINEERING_DRAFT_DISABLED");
+        }
+        URI uri = URI.create(env.getRequiredProperty("app.ukg.graph.uri"));
+        if (!"bolt+s".equals(uri.getScheme()) || !"127.0.0.1".equals(uri.getHost())
+                || uri.getPort() != 17687 || uri.getUserInfo() != null
+                || uri.getQuery() != null || uri.getFragment() != null
+                || (uri.getPath() != null && !uri.getPath().isEmpty() && !"/".equals(uri.getPath()))) {
+            throw new IllegalArgumentException("ENGINEERING_DRAFT_ENDPOINT");
+        }
+        Credentials credentials = readCredentials(Path.of(env.getRequiredProperty("app.ukg.graph.auth-file")));
+        Path cert = Path.of(env.getRequiredProperty("app.ukg.graph.trust-certificate")).toAbsolutePath().normalize();
+        if (Files.isSymbolicLink(cert) || !Files.isRegularFile(cert, LinkOption.NOFOLLOW_LINKS)
+                || Files.size(cert) == 0) throw new IllegalArgumentException("ENGINEERING_DRAFT_CERT");
+        Config config = connectionConfig(Config.TrustStrategy.trustCustomCertificateSignedBy(cert.toFile()), true);
+        return GraphDatabase.driver("bolt://127.0.0.1:17687",
+                AuthTokens.basic(credentials.username(), credentials.password()), config);
+    }
+
     static Config connectionConfig(Config.TrustStrategy trust, boolean explicitTls) {
         var builder = Config.builder()
                 .withConnectionTimeout(3, TimeUnit.SECONDS)

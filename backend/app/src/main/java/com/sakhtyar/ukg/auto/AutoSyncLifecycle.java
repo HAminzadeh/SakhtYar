@@ -26,13 +26,15 @@ public final class AutoSyncLifecycle implements AutoCloseable {
     private final DataSource dataSource;private final Environment env;
     private final ObjectProvider<BuildProperties> build;
     private final ObjectProvider<StringRedisTemplate> redis;
+    private final com.sakhtyar.config.GraphConnectivity graph;
+    private Neo4jDraftStore durable;
     private volatile SyncCoordinator coordinator;
     private ScheduledExecutorService scheduler;
     private int failures;
     private PostgresCatalog.Result lastCatalogObservation;
     private DevSourceWatcher watcher;
-    public AutoSyncLifecycle(DataSource dataSource,Environment env,ObjectProvider<BuildProperties> build,ObjectProvider<StringRedisTemplate> redis){
-        this.dataSource=dataSource;this.env=env;this.build=build;this.redis=redis;
+    public AutoSyncLifecycle(DataSource dataSource,Environment env,ObjectProvider<BuildProperties> build,ObjectProvider<StringRedisTemplate> redis,com.sakhtyar.config.GraphConnectivity graph){
+        this.dataSource=dataSource;this.env=env;this.build=build;this.redis=redis;this.graph=graph;
     }
     @EventListener(ApplicationReadyEvent.class)
     public synchronized void start(){
@@ -51,7 +53,23 @@ public final class AutoSyncLifecycle implements AutoCloseable {
                     try{watcher=new DevSourceWatcher(cwd);}catch(IllegalArgumentException ignored){LOG.warn("UKG03_AUTO02 source=DEV_WATCH_UNAVAILABLE");}
                 }
             }
-            coordinator=new SyncCoordinator(new MemoryStore(),ttl->acquire(redis.getIfAvailable(),ttl),()->load(collector),Duration.ofSeconds(timeout),AutoSyncLifecycle::logStatus);
+            // Do not substitute an in-memory integrated store if durable storage is unavailable.
+            Store store=new Store(){
+                public void begin(long fence){throw new IllegalStateException("DURABLE_STORE_DISABLED");}
+                public Snapshot current(){return null;}
+                public boolean compareAndSet(Snapshot a,Snapshot b){return false;}
+            };
+            if(env.getProperty("app.ukg.auto03.enabled",Boolean.class,false)){
+                try{
+                    int retention=env.getProperty("app.ukg.auto03.max-snapshots",Integer.class,20);
+                    durable=new Neo4jDraftStore(()->{
+                        try{return graph.openLocalEngineeringDraftDriver();}
+                        catch(IOException e){throw new IllegalStateException("GRAPH_CONNECTION",e);}
+                    },"local",retention,env.getProperty("app.ukg.auto03.allow-schema",Boolean.class,false));
+                    store=durable;
+                }catch(RuntimeException e){LOG.warn("UKG03_AUTO03 persistence=BLOCKED");}
+            }
+            coordinator=new SyncCoordinator(store,ttl->acquire(redis.getIfAvailable(),ttl),()->load(collector),Duration.ofSeconds(timeout),this::logStatus);
             scheduler=Executors.newSingleThreadScheduledExecutor(r->{var t=new Thread(r,"ukg-auto02-scheduler");t.setDaemon(true);return t;});
             schedule(1,interval);
         }catch(RuntimeException e){LOG.warn("UKG03_AUTO02 state=DEGRADED reason=CONFIGURATION");}
@@ -76,8 +94,15 @@ public final class AutoSyncLifecycle implements AutoCloseable {
             if(in==null)throw new IOException("MANIFEST_MISSING");
             String rev=b.get("sourceCommit"),bid=b.get("ukgBuildId"),sha=b.get("ukgManifestSha256");
             if(rev==null||bid==null||sha==null||!bid.matches("[0-9a-f]{64}")||!sha.matches("[0-9a-f]{64}"))throw new IOException("BUILD_INFO_UNVERIFIED");
-            Snapshot source=BuildManifest.read(in,rev,bid,sha).snapshot();
+            var artifact=BuildManifest.read(in,rev,bid,sha);
+            if(durable!=null&&!artifact.evidenceSchema())throw new IOException("MANIFEST_EVIDENCE_REQUIRED");
+            Snapshot source=artifact.snapshot();
+            if(durable!=null&&source.facts().values().stream().anyMatch(f->f.evidence()==null&&!f.kind().startsWith("EXPECTED_")))
+                throw new IOException("MANIFEST_EVIDENCE_INCOMPLETE");
             var facts=new HashMap<>(source.facts());var edges=new HashMap<>(source.edges());
+            String artifactId=digest("SOURCE_ARTIFACT",rev,bid);
+            if(facts.putIfAbsent(artifactId,new Fact(artifactId,"SOURCE_ARTIFACT",artifact.sourceHash(),VERSION,"SOURCE_EVIDENCE"))!=null)
+                throw new IOException("ARTIFACT_ID_COLLISION");
             for(var e:catalog.facts().entrySet())if(facts.putIfAbsent(e.getKey(),e.getValue())!=null)throw new IOException("FACT_COLLISION");
             for(var e:catalog.edges().entrySet())if(edges.putIfAbsent(e.getKey(),e.getValue())!=null)throw new IOException("EDGE_COLLISION");
             // Historical SQL name/version matching is a candidate, not schema equivalence.
@@ -92,8 +117,8 @@ public final class AutoSyncLifecycle implements AutoCloseable {
             return Snapshot.of(rev,facts,edges);
         }
     }
-    private static void logStatus(SyncCoordinator.Status s){
-        LOG.info("UKG03_AUTO02 state={} job={} reason={} added={} modified={} removed={} noOp={} persistence=MEMORY_ONLY publicationAllowed=false",s.state(),s.job(),s.reason(),s.added(),s.modified(),s.removed(),s.noOp());
+    private void logStatus(SyncCoordinator.Status s){
+        LOG.info("UKG03_AUTO02 state={} job={} reason={} added={} modified={} removed={} noOp={} persistence={} publicationAllowed=false",s.state(),s.job(),s.reason(),s.added(),s.modified(),s.removed(),s.noOp(),durable==null?"DISABLED":"NEO4J_DRAFT");
     }
     private synchronized void schedule(long delay,int interval){
         if(scheduler==null||scheduler.isShutdown())return;
@@ -123,11 +148,12 @@ public final class AutoSyncLifecycle implements AutoCloseable {
         var release=new DefaultRedisScript<Long>("if redis.call('get',KEYS[1])==ARGV[1] then return redis.call('del',KEYS[1]) else return 0 end",Long.class);
         return new SyncCoordinator.Lease(){
             public boolean valid(){return Long.valueOf(1).equals(redis.execute(verify,List.of(key,fence),token,n.toString()));}
-            public boolean authorize(String hash){return valid();} // no persistent graph store until phase 03
+            public boolean authorize(String hash){return valid();}
+            public long fence(){return n;}
             public void close(){try{redis.execute(release,List.of(key),token);}catch(RuntimeException ignored){/* expiry releases the lease */}}
         };
     }
     public synchronized SyncCoordinator.Status status(){return coordinator==null?new SyncCoordinator.Status(SyncCoordinator.State.DEGRADED,"","DISABLED_OR_UNAVAILABLE",0,0,0,false):coordinator.status();}
     @jakarta.annotation.PreDestroy
-    @Override public synchronized void close(){if(scheduler!=null)scheduler.shutdownNow();if(coordinator!=null)coordinator.close();}
+    @Override public synchronized void close(){if(scheduler!=null)scheduler.shutdownNow();if(coordinator!=null)coordinator.close();if(durable!=null)durable.close();}
 }
