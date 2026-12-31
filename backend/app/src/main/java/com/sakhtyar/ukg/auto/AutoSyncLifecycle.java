@@ -1,0 +1,133 @@
+package com.sakhtyar.ukg.auto;
+
+import java.io.*;
+import java.time.Duration;
+import java.util.*;
+import java.util.concurrent.*;
+import javax.sql.DataSource;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.boot.info.BuildProperties;
+import org.springframework.context.annotation.Profile;
+import org.springframework.context.event.EventListener;
+import org.springframework.core.env.Environment;
+import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
+import org.springframework.stereotype.Component;
+import static com.sakhtyar.ukg.auto.DraftGraph.*;
+
+/** Local/dev only, after migrations and application-ready; no runtime build tools. */
+@Component
+@Profile("(local | development | dev) & !production & !prod & !server & !test")
+public final class AutoSyncLifecycle implements AutoCloseable {
+    private static final Logger LOG=LoggerFactory.getLogger(AutoSyncLifecycle.class);
+    private final DataSource dataSource;private final Environment env;
+    private final ObjectProvider<BuildProperties> build;
+    private final ObjectProvider<StringRedisTemplate> redis;
+    private volatile SyncCoordinator coordinator;
+    private ScheduledExecutorService scheduler;
+    private int failures;
+    private PostgresCatalog.Result lastCatalogObservation;
+    private DevSourceWatcher watcher;
+    public AutoSyncLifecycle(DataSource dataSource,Environment env,ObjectProvider<BuildProperties> build,ObjectProvider<StringRedisTemplate> redis){
+        this.dataSource=dataSource;this.env=env;this.build=build;this.redis=redis;
+    }
+    @EventListener(ApplicationReadyEvent.class)
+    public synchronized void start(){
+        if(coordinator!=null||!env.getProperty("app.ukg.auto02.enabled",Boolean.class,true))return;
+        try{
+            int interval=env.getProperty("app.ukg.auto02.interval-seconds",Integer.class,300);
+            int timeout=env.getProperty("app.ukg.auto02.timeout-seconds",Integer.class,180);
+            int rows=env.getProperty("app.ukg.auto02.max-catalog-rows",Integer.class,50000);
+            if(interval<30||interval>86400||timeout<10||timeout>600)throw new IllegalArgumentException();
+            var collector=new PostgresCatalog(dataSource,env.getProperty("app.ukg.auto02.schema","public"),15,rows);
+            String devRoot=env.getProperty("app.ukg.auto02.dev-root","");
+            if(!devRoot.isBlank())watcher=new DevSourceWatcher(java.nio.file.Path.of(devRoot));
+            else {
+                var cwd=java.nio.file.Path.of(System.getProperty("user.dir","."));
+                if(java.nio.file.Files.isRegularFile(cwd.resolve("backend/pom.xml"))&&java.nio.file.Files.isRegularFile(cwd.resolve("frontend/package.json"))) {
+                    try{watcher=new DevSourceWatcher(cwd);}catch(IllegalArgumentException ignored){LOG.warn("UKG03_AUTO02 source=DEV_WATCH_UNAVAILABLE");}
+                }
+            }
+            coordinator=new SyncCoordinator(new MemoryStore(),ttl->acquire(redis.getIfAvailable(),ttl),()->load(collector),Duration.ofSeconds(timeout),AutoSyncLifecycle::logStatus);
+            scheduler=Executors.newSingleThreadScheduledExecutor(r->{var t=new Thread(r,"ukg-auto02-scheduler");t.setDaemon(true);return t;});
+            schedule(1,interval);
+        }catch(RuntimeException e){LOG.warn("UKG03_AUTO02 state=DEGRADED reason=CONFIGURATION");}
+    }
+    private Snapshot load(PostgresCatalog collector)throws Exception{
+        var catalog=collector.collect();
+        // Catalog-only observations remain separate from the integrated runtime snapshot.
+        // This permits local startup schema monitoring even before a complete manifest is packaged.
+        if(Thread.currentThread().isInterrupted())throw new InterruptedException();
+        var previous=lastCatalogObservation;
+        int added=0,modified=0,removed=0;
+        for(var e:catalog.facts().entrySet()){
+            Fact old=previous==null?null:previous.facts().get(e.getKey());
+            if(old==null)added++;else if(!old.equals(e.getValue()))modified++;
+        }
+        if(previous!=null)for(String id:previous.facts().keySet())if(!catalog.facts().containsKey(id))removed++;
+        lastCatalogObservation=catalog;
+        LOG.info("UKG03_AUTO02 catalog=READ_ONLY_OBSERVED facts={} edges={} added={} modified={} removed={} persistence=MEMORY_ONLY",catalog.facts().size(),catalog.edges().size(),added,modified,removed);
+        BuildProperties b=build.getIfAvailable();
+        if(b==null)throw new IOException("BUILD_INFO_MISSING");
+        try(InputStream in=AutoSyncLifecycle.class.getResourceAsStream("/META-INF/ukg/auto02.manifest")){
+            if(in==null)throw new IOException("MANIFEST_MISSING");
+            String rev=b.get("sourceCommit"),bid=b.get("ukgBuildId"),sha=b.get("ukgManifestSha256");
+            if(rev==null||bid==null||sha==null||!bid.matches("[0-9a-f]{64}")||!sha.matches("[0-9a-f]{64}"))throw new IOException("BUILD_INFO_UNVERIFIED");
+            Snapshot source=BuildManifest.read(in,rev,bid,sha).snapshot();
+            var facts=new HashMap<>(source.facts());var edges=new HashMap<>(source.edges());
+            for(var e:catalog.facts().entrySet())if(facts.putIfAbsent(e.getKey(),e.getValue())!=null)throw new IOException("FACT_COLLISION");
+            for(var e:catalog.edges().entrySet())if(edges.putIfAbsent(e.getKey(),e.getValue())!=null)throw new IOException("EDGE_COLLISION");
+            // Historical SQL name/version matching is a candidate, not schema equivalence.
+            for(var f:source.facts().values())if(f.kind().startsWith("EXPECTED_")){
+                String target=catalog.nameAliases().get(f.id());
+                String id=digest("DRIFT_STATUS",f.id());
+                String kind=target==null?"EXPECTED_NAME_UNMATCHED":"EXPECTED_NAME_MATCH";
+                facts.put(id,new Fact(id,kind,digest(kind,f.id()),VERSION,"CANDIDATE"));
+                var statusEdge=new Edge(f.id(),id,"CATALOG_NAME_COMPARISON","CANDIDATE");edges.put(statusEdge.id(),statusEdge);
+                if(target!=null){var match=new Edge(f.id(),target,"CATALOG_NAME_CANDIDATE","CANDIDATE");edges.put(match.id(),match);}
+            }
+            return Snapshot.of(rev,facts,edges);
+        }
+    }
+    private static void logStatus(SyncCoordinator.Status s){
+        LOG.info("UKG03_AUTO02 state={} job={} reason={} added={} modified={} removed={} noOp={} persistence=MEMORY_ONLY publicationAllowed=false",s.state(),s.job(),s.reason(),s.added(),s.modified(),s.removed(),s.noOp());
+    }
+    private synchronized void schedule(long delay,int interval){
+        if(scheduler==null||scheduler.isShutdown())return;
+        scheduler.schedule(()->{
+            var c=coordinator;if(c==null)return;
+            var s=c.status();
+            if(s.state()==SyncCoordinator.State.DEGRADED||s.state()==SyncCoordinator.State.FAILED)failures=Math.min(failures+1,4);
+            else if(s.state()==SyncCoordinator.State.SUCCEEDED)failures=0;
+            if(watcher!=null)try{
+                if(watcher.poll())LOG.info("UKG03_AUTO02 source=DEV_DRAFT_CHANGED runtimeSnapshotUnchanged=true");
+            }catch(IOException|RuntimeException e){LOG.warn("UKG03_AUTO02 source=DEV_WATCH_BLOCKED");}
+            c.submit();
+            long backoff=Math.min(3600L,(long)interval*(1L<<failures));
+            schedule(backoff+ThreadLocalRandom.current().nextLong(1,Math.max(2,interval/10)),interval);
+        },delay,TimeUnit.SECONDS);
+    }
+    /** Dedicated Redis local lease namespace. Only draft eligibility is authorized, never graph publication. */
+    private static SyncCoordinator.Lease acquire(StringRedisTemplate redis,Duration ttl){
+        if(redis==null)return null;
+        final String key="sakhtyar:ukg03:auto02:local:lease", fence="sakhtyar:ukg03:auto02:local:fence";
+        var acquire=new DefaultRedisScript<Long>("if redis.call('exists',KEYS[1])==1 then return 0 end; local n=redis.call('incr',KEYS[2]); redis.call('psetex',KEYS[1],ARGV[2],ARGV[1]..':'..n); return n",Long.class);
+        String owner=UUID.randomUUID().toString();
+        Long n=redis.execute(acquire,List.of(key,fence),owner,Long.toString(ttl.toMillis()));
+        if(n==null||n<=0)return null;
+        String token=owner+":"+n;
+        var verify=new DefaultRedisScript<Long>("if redis.call('get',KEYS[1])==ARGV[1] and redis.call('get',KEYS[2])==ARGV[2] then return 1 else return 0 end",Long.class);
+        var release=new DefaultRedisScript<Long>("if redis.call('get',KEYS[1])==ARGV[1] then return redis.call('del',KEYS[1]) else return 0 end",Long.class);
+        return new SyncCoordinator.Lease(){
+            public boolean valid(){return Long.valueOf(1).equals(redis.execute(verify,List.of(key,fence),token,n.toString()));}
+            public boolean authorize(String hash){return valid();} // no persistent graph store until phase 03
+            public void close(){try{redis.execute(release,List.of(key),token);}catch(RuntimeException ignored){/* expiry releases the lease */}}
+        };
+    }
+    public synchronized SyncCoordinator.Status status(){return coordinator==null?new SyncCoordinator.Status(SyncCoordinator.State.DEGRADED,"","DISABLED_OR_UNAVAILABLE",0,0,0,false):coordinator.status();}
+    @jakarta.annotation.PreDestroy
+    @Override public synchronized void close(){if(scheduler!=null)scheduler.shutdownNow();if(coordinator!=null)coordinator.close();}
+}

@@ -14,7 +14,11 @@
   <artifactId>sakhtyar-app</artifactId>
   <name>SakhtYar Application</name>
   <!-- Explicit CI/local-build provenance. Never derive from a random runtime Git checkout. -->
-  <properties><sakhtyar.source-commit>UNVERIFIED</sakhtyar.source-commit></properties>
+  <properties>
+    <sakhtyar.source-commit>UNVERIFIED</sakhtyar.source-commit>
+    <sakhtyar.ukg-build-id>UNVERIFIED</sakhtyar.ukg-build-id>
+    <sakhtyar.ukg-manifest-sha256>UNVERIFIED</sakhtyar.ukg-manifest-sha256>
+  </properties>
 
   <dependencies>
     <dependency><groupId>com.sakhtyar</groupId><artifactId>sakhtyar-shared-kernel</artifactId></dependency>
@@ -87,7 +91,11 @@
           <execution><goals><goal>build-info</goal></goals></execution>
         </executions>
         <configuration>
-          <additionalProperties><sourceCommit>${sakhtyar.source-commit}</sourceCommit></additionalProperties>
+          <additionalProperties>
+            <sourceCommit>${sakhtyar.source-commit}</sourceCommit>
+            <ukgBuildId>${sakhtyar.ukg-build-id}</ukgBuildId>
+            <ukgManifestSha256>${sakhtyar.ukg-manifest-sha256}</ukgManifestSha256>
+          </additionalProperties>
         </configuration>
       </plugin>
       <plugin>
@@ -96,4 +104,18 @@
       </plugin>
     </plugins>
   </build>
+  <!-- Explicit CI profile: only the validated manifest is copied; no analysis at runtime. -->
+  <profiles>
+    <profile>
+      <id>ukg-auto02-manifest</id>
+      <build>
+        <resources>
+          <resource><directory>src/main/resources</directory></resource>
+          <resource><directory>${sakhtyar.ukg-manifest-dir}</directory>
+            <includes><include>META-INF/ukg/auto02.manifest</include></includes>
+          </resource>
+        </resources>
+      </build>
+    </profile>
+  </profiles>
 </project>
