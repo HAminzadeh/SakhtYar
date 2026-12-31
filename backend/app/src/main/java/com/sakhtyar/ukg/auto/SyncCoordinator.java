@@ -45,25 +45,25 @@ public final class SyncCoordinator implements AutoCloseable {
     }
     private void run(String job){
         var cancelled=new AtomicBoolean();active.set(Thread.currentThread());long start=System.nanoTime();
-        ScheduledFuture<?> watchdog=null;
+        ScheduledFuture<?> watchdog=null;String phase="LEASE";
         try{
             watchdog=timer.schedule(()->{synchronized(commitGuard){if(status.get().state==State.RUNNING&&status.get().job.equals(job)){cancelled.set(true);Thread t=active.get();if(t!=null)t.interrupt();status.set(new Status(State.DEGRADED,job,"TIMEOUT",0,0,0,false));}}},timeout.toMillis(),TimeUnit.MILLISECONDS);
             try(Lease lease=leases.acquire(timeout.plusSeconds(30))){
                 if(lease==null||!lease.valid()){status.set(new Status(State.DEGRADED,job,"LEASE_UNAVAILABLE",0,0,0,false));return;}
-                Snapshot next=loader.load();
+                phase="LOAD";Snapshot next=loader.load();
                 if(!lease.valid()||Thread.currentThread().isInterrupted())throw new IllegalStateException("LEASE_LOST");
                 long remaining=timeout.toNanos()-(System.nanoTime()-start);
                 if(remaining<=0)throw new InterruptedException();
-                store.begin(lease.fence(),Duration.ofNanos(remaining));
+                phase="STORE_BEGIN";store.begin(lease.fence(),Duration.ofNanos(remaining));
                 try {
-                    Snapshot old=store.current();
+                    phase="STORE_READ";Snapshot old=store.current();
                     Delta delta=diff(old,next);
                     Snapshot updated=apply(old,next,delta);
                     synchronized(commitGuard){
                         if(cancelled.get()||closed.get()||Thread.currentThread().isInterrupted())throw new InterruptedException();
                         if(!lease.valid()||!lease.authorize(updated.fingerprint()))throw new IllegalStateException("LEASE_LOST");
                         boolean noOp=old!=null&&delta.empty()&&old.revision().equals(next.revision());
-                        if(!store.compareAndSet(old,noOp?old:updated))throw new IllegalStateException("STORE_CONFLICT");
+                        phase="STORE_WRITE";if(!store.compareAndSet(old,noOp?old:updated))throw new IllegalStateException("STORE_CONFLICT");
                         lastSuccessful=noOp?old:updated;
                         status.set(new Status(State.SUCCEEDED,job,"DRAFT_ONLY",delta.added().size(),delta.modified().size(),delta.removed().size(),noOp));
                     }
@@ -71,12 +71,26 @@ public final class SyncCoordinator implements AutoCloseable {
             }
         }catch(Exception e){
             synchronized(commitGuard){
-                if(!cancelled.get())status.set(new Status(e instanceof IllegalArgumentException?State.FAILED:State.DEGRADED,job,closed.get()?"CANCELLED":e instanceof java.io.IOException?"MANIFEST_REJECTED":e instanceof java.sql.SQLException?"CATALOG_BLOCKED":"SYNC_BLOCKED",0,0,0,false));
+                if(!cancelled.get())status.set(new Status(e instanceof IllegalArgumentException?State.FAILED:State.DEGRADED,job,closed.get()?"CANCELLED":failureReason(e,phase),0,0,0,false));
             }
         }finally{
             lastDurationNanos=System.nanoTime()-start;
             if(watchdog!=null)watchdog.cancel(false);active.set(null);Thread.interrupted();try{observer.accept(status.get());}catch(RuntimeException ignored){}finally{busy.set(false);}
         }
+    }
+    private static String failureReason(Exception e,String phase){
+        if("LOAD".equals(phase)){
+            if(e instanceof java.io.IOException)return "MANIFEST_REJECTED";
+            if(e instanceof java.sql.SQLException)return "CATALOG_BLOCKED";
+        }
+        // Never leak free-text exceptions, SQL, driver endpoints or credentials.
+        String message=e.getMessage();
+        if(message!=null&&Set.of("DURABLE_STORE_DISABLED","GRAPH_CONNECTION","ENGINEERING_DRAFT_DISABLED",
+                "ENGINEERING_DRAFT_ENDPOINT","ENGINEERING_DRAFT_CERT","SCHEMA_REQUIRED","SCHEMA_MISMATCH",
+                "SCHEMA_INDEX_REQUIRED","RETENTION_CAPACITY","STALE_FENCE","LEASE_LOST","STORE_CONFLICT",
+                "VERSION_INTEGRITY","STORED_COUNT","STAGE_HASH","DEADLINE").contains(message))return message;
+        return switch(phase){case "STORE_BEGIN"->"NEO4J_BEGIN_BLOCKED";case "STORE_READ"->"NEO4J_READ_BLOCKED";
+            case "STORE_WRITE"->"NEO4J_WRITE_BLOCKED";case "LEASE"->"LEASE_BLOCKED";default->"SYNC_BLOCKED";};
     }
     public void close(){
         synchronized(commitGuard){closed.set(true);Thread t=active.get();if(t!=null)t.interrupt();}

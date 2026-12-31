@@ -75,3 +75,9 @@ browser integration, full security/filter-chain integration, provider/workflow a
 plaintext search (requires reviewed safe manifest index), full historical API and
 expert approval remain prerequisites where applicable. AUTO-05 must consume an
 explicit snapshot/revision, distinguish stale/incomplete, and never infer approval.
+
+## Completion addendum
+
+See [AUTO-04-COMPLETION.md](AUTO-04-COMPLETION.md) for verified artifact launch,
+manifest/persistence diagnostics, authenticated smoke and opt-in signed local engineering
+approval. Global publication and domain agents remain unchanged and closed.

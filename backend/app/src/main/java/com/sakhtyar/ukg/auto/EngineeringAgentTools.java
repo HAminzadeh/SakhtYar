@@ -16,7 +16,7 @@ public final class EngineeringAgentTools implements AgentTool<EngineeringAgentTo
     }
 
     public record Context(String tool, String knowledgeClass, EngineeringReadModel.Impact impact,
-                          boolean mutationAllowed, boolean publicationAllowed) {
+                          boolean mutationAllowed, boolean publicationAllowed, boolean localPublicationAllowed) {
     }
 
     private final AutoSyncLifecycle lifecycle;
@@ -41,7 +41,9 @@ public final class EngineeringAgentTools implements AgentTool<EngineeringAgentTo
         return guard.run(EngineeringAccess.Capability.DEVELOPER_CONTEXT, input == null ? "" : input.scope(), "AGENT_CONTEXT", () -> {
             if (input == null) throw new EngineeringReadModel.Fault("INVALID_INPUT");
             var impact = lifecycle.readModel().impact(input.snapshot(), input.changedFactId(), input.depth(), input.limit());
-            return new Context(name(), "ENGINEERING_DRAFT", impact, false, false);
+            boolean approved = !impact.stale() && lifecycle.approved(impact.version());
+            return new Context(name(), approved ? "ENGINEERING_APPROVED_LOCAL" : "ENGINEERING_DRAFT",
+                    impact, false, false, approved);
         });
     }
 }

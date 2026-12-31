@@ -36,6 +36,9 @@ public final class AutoSyncLifecycle implements AutoCloseable {
     private volatile long observedAt;
     private volatile int catalogFacts,catalogEdges;
     private volatile String startup="NOT_STARTED";
+    private volatile String manifestState="NOT_CHECKED",manifestReason="NOT_CHECKED",manifestRevision="";
+    private volatile String persistenceState="DISABLED";
+    private final String processId=UUID.randomUUID().toString();
     private long lastManualRetryNanos;
     private volatile SyncCoordinator coordinator;
     private ScheduledExecutorService scheduler;
@@ -71,6 +74,7 @@ public final class AutoSyncLifecycle implements AutoCloseable {
                 public boolean compareAndSet(Snapshot a,Snapshot b){return false;}
             };
             if(env.getProperty("app.ukg.auto03.enabled",Boolean.class,false)){
+                persistenceState="CONFIGURED";
                 try{
                     int retention=env.getProperty("app.ukg.auto03.max-snapshots",Integer.class,20);
                     durable=new Neo4jDraftStore(()->{
@@ -78,7 +82,7 @@ public final class AutoSyncLifecycle implements AutoCloseable {
                         catch(IOException e){throw new IllegalStateException("GRAPH_CONNECTION",e);}
                     },"local",retention,env.getProperty("app.ukg.auto03.allow-schema",Boolean.class,false));
                     store=durable;
-                }catch(RuntimeException e){LOG.warn("UKG03_AUTO03 persistence=BLOCKED");}
+                }catch(RuntimeException e){persistenceState="BLOCKED";LOG.warn("UKG03_AUTO03 persistence=BLOCKED");}
             }
             coordinator=new SyncCoordinator(store,ttl->acquire(redis.getIfAvailable(),ttl),()->load(collector),Duration.ofSeconds(timeout),this::logStatus);
             scheduler=Executors.newSingleThreadScheduledExecutor(r->{var t=new Thread(r,"ukg-auto02-scheduler");t.setDaemon(true);return t;});
@@ -107,23 +111,29 @@ public final class AutoSyncLifecycle implements AutoCloseable {
         if(previous!=null)for(String id:previous.facts().keySet())if(!catalog.facts().containsKey(id))removed++;
         lastCatalogObservation=catalog;catalogFacts=catalog.facts().size();catalogEdges=catalog.edges().size();observedAt=System.currentTimeMillis()/1000;
         LOG.info("UKG03_AUTO02 catalog=READ_ONLY_OBSERVED facts={} edges={} added={} modified={} removed={} persistence=MEMORY_ONLY",catalog.facts().size(),catalog.edges().size(),added,modified,removed);
+        manifestState="CHECKING";manifestReason="CHECKING";manifestRevision="";
         BuildProperties b=build.getIfAvailable();
-        if(b==null)throw new IOException("BUILD_INFO_MISSING");
+        if(b==null)throw rejected("BUILD_INFO_MISSING");
         try(InputStream in=AutoSyncLifecycle.class.getResourceAsStream("/META-INF/ukg/auto02.manifest")){
-            if(in==null)throw new IOException("MANIFEST_MISSING");
+            if(in==null)throw rejected("MANIFEST_MISSING");
             String rev=b.get("sourceCommit"),bid=b.get("ukgBuildId"),sha=b.get("ukgManifestSha256");
-            if(rev==null||bid==null||sha==null||!bid.matches("[0-9a-f]{64}")||!sha.matches("[0-9a-f]{64}"))throw new IOException("BUILD_INFO_UNVERIFIED");
-            var artifact=BuildManifest.read(in,rev,bid,sha);
-            if(durable!=null&&!artifact.evidenceSchema())throw new IOException("MANIFEST_EVIDENCE_REQUIRED");
+            if(rev==null||!rev.matches("[0-9a-f]{40,64}")||bid==null||sha==null||!bid.matches("[0-9a-f]{64}")||!sha.matches("[0-9a-f]{64}"))throw rejected("BUILD_INFO_UNVERIFIED");
+            BuildManifest.Loaded artifact;
+            try{artifact=BuildManifest.read(in,rev,bid,sha);}
+            catch(IOException|IllegalArgumentException ex){
+                String code=ex.getMessage();
+                throw rejected(code!=null&&Set.of("MANIFEST_HASH_OR_LIMIT","MANIFEST_ENCODING","MANIFEST_PROVENANCE","MANIFEST_ORDER_OR_LIMIT","DUPLICATE_FACT","DUPLICATE_EDGE","MANIFEST_ROW","EMPTY_MANIFEST","MANIFEST_EVIDENCE").contains(code)?code:"MANIFEST_INVALID");
+            }
+            if(durable!=null&&!artifact.evidenceSchema())throw rejected("MANIFEST_EVIDENCE_REQUIRED");
             Snapshot source=artifact.snapshot();
             if(durable!=null&&source.facts().values().stream().anyMatch(f->f.evidence()==null&&!f.kind().startsWith("EXPECTED_")))
-                throw new IOException("MANIFEST_EVIDENCE_INCOMPLETE");
+                throw rejected("MANIFEST_EVIDENCE_INCOMPLETE");
             var facts=new HashMap<>(source.facts());var edges=new HashMap<>(source.edges());
             String artifactId=digest("SOURCE_ARTIFACT",rev,bid);
             if(facts.putIfAbsent(artifactId,new Fact(artifactId,"SOURCE_ARTIFACT",artifact.sourceHash(),VERSION,"SOURCE_EVIDENCE"))!=null)
-                throw new IOException("ARTIFACT_ID_COLLISION");
-            for(var e:catalog.facts().entrySet())if(facts.putIfAbsent(e.getKey(),e.getValue())!=null)throw new IOException("FACT_COLLISION");
-            for(var e:catalog.edges().entrySet())if(edges.putIfAbsent(e.getKey(),e.getValue())!=null)throw new IOException("EDGE_COLLISION");
+                throw rejected("ARTIFACT_ID_COLLISION");
+            for(var e:catalog.facts().entrySet())if(facts.putIfAbsent(e.getKey(),e.getValue())!=null)throw rejected("FACT_COLLISION");
+            for(var e:catalog.edges().entrySet())if(edges.putIfAbsent(e.getKey(),e.getValue())!=null)throw rejected("EDGE_COLLISION");
             // Historical SQL name/version matching is a candidate, not schema equivalence.
             for(var f:source.facts().values())if(f.kind().startsWith("EXPECTED_")){
                 String target=catalog.nameAliases().get(f.id());
@@ -133,15 +143,26 @@ public final class AutoSyncLifecycle implements AutoCloseable {
                 var statusEdge=new Edge(f.id(),id,"CATALOG_NAME_COMPARISON","CANDIDATE");edges.put(statusEdge.id(),statusEdge);
                 if(target!=null){var match=new Edge(f.id(),target,"CATALOG_NAME_CANDIDATE","CANDIDATE");edges.put(match.id(),match);}
             }
-            return Snapshot.of(rev,facts,edges);
+            Snapshot integrated=Snapshot.of(rev,facts,edges);
+            manifestRevision=rev;manifestReason="VERIFIED";manifestState="VERIFIED";
+            return integrated;
         }
+    }
+    private IOException rejected(String code){
+        manifestReason=code;manifestState="REJECTED";manifestRevision="";
+        LOG.warn("UKG03_AUTO04 manifest=REJECTED reason={}",code);
+        return new IOException(code);
     }
     private void logStatus(SyncCoordinator.Status s){
         var c=coordinator;
         if(s.state()==SyncCoordinator.State.SUCCEEDED&&durable!=null&&c!=null&&c.lastSuccessful()!=null){
-            readModel.accept(c.lastSuccessful());if(sourceChanged)readModel.invalidate();lastSuccessEpoch.set(System.currentTimeMillis()/1000);
+            persistenceState="ACTIVE";readModel.accept(c.lastSuccessful());if(sourceChanged)readModel.invalidate();lastSuccessEpoch.set(System.currentTimeMillis()/1000);
         }
-        if(s.state()!=SyncCoordinator.State.SUCCEEDED)readModel.invalidate();
+        if(s.state()!=SyncCoordinator.State.SUCCEEDED){
+            readModel.invalidate();
+            if(durable!=null)persistenceState=!env.getProperty("app.ukg.graph.enabled",Boolean.class,false)
+                ?"GRAPH_BOOTSTRAP_DISABLED":s.reason().equals("MANIFEST_REJECTED")?"WAITING_MANIFEST":"BLOCKED";
+        }
         var registry=meters.getIfAvailable();
         if(registry!=null&&c!=null){
             registry.timer("ukg.engineering.sync.duration","result",s.state().name()).record(Duration.ofNanos(c.lastDurationNanos()));
@@ -190,10 +211,27 @@ public final class AutoSyncLifecycle implements AutoCloseable {
     EngineeringReadModel readModel(){return readModel;}
     public record Dashboard(String startup,SyncCoordinator.Status sync,EngineeringReadModel.State snapshots,boolean stale,
                      boolean sourceChanged,boolean persistenceEnabled,boolean retryAvailable,long lastSuccessEpoch,long catalogObservedEpoch,
-                     Integer catalogFacts,Integer catalogEdges,boolean publicationAllowed){}
+                     Integer catalogFacts,Integer catalogEdges,boolean publicationAllowed,
+                     String manifestState,String manifestReason,String manifestRevision,String persistenceState,String processId,
+                     boolean localPublicationAllowed){}
     Dashboard dashboard(){
         var c=coordinator;var state=readModel.state();var st=status();boolean stale=state.stale()||sourceChanged||st.state()==SyncCoordinator.State.FAILED||st.state()==SyncCoordinator.State.DEGRADED;
-        return new Dashboard(startup,st,state,stale,sourceChanged,durable!=null,c!=null&&!c.busy(),lastSuccessEpoch.get(),observedAt,observedAt==0?null:catalogFacts,observedAt==0?null:catalogEdges,false);
+        return new Dashboard(startup,st,state,stale,sourceChanged,durable!=null,c!=null&&!c.busy(),lastSuccessEpoch.get(),observedAt,observedAt==0?null:catalogFacts,observedAt==0?null:catalogEdges,false,
+            manifestState,manifestReason,manifestRevision,persistenceState,processId,approved(state.current(),st,stale));
+    }
+    boolean approved(EngineeringReadModel.Version version){
+        var state=readModel.state();
+        return version!=null&&state.current()!=null&&version.snapshot().equals(state.current().snapshot())
+            &&approved(version,status(),state.stale()||sourceChanged);
+    }
+    private boolean approved(EngineeringReadModel.Version v,SyncCoordinator.Status st,boolean stale){
+        try{
+            if(v==null||stale||sourceChanged||st.state()!=SyncCoordinator.State.SUCCEEDED||
+               !"ACTIVE".equals(persistenceState)||!"VERIFIED".equals(manifestState)||
+               !v.revision().equals(manifestRevision)||!env.getProperty("app.ukg.auto04.local-publication-enabled",Boolean.class,false))return false;
+            return PublicationApproval.matches(env.getProperty("app.ukg.auto04.approval-file",""),
+                 env.getProperty("app.ukg.auto04.approval-public-key",""),v.revision(),v.snapshot(),v.contentHash(),v.schemaHash(),java.time.Instant.now());
+        }catch(RuntimeException invalidConfiguration){return false;}
     }
     synchronized boolean retry(){
         var c=coordinator;long now=System.nanoTime();

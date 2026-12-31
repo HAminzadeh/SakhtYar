@@ -14,6 +14,8 @@ type GraphStatus = {
   stale: boolean; sourceChanged: boolean; persistenceEnabled: boolean; retryAvailable: boolean
   lastSuccessEpoch: number; catalogObservedEpoch: number; catalogFacts: number | null; catalogEdges: number | null
   publicationAllowed: false
+  manifestState?: string; manifestReason?: string; manifestRevision?: string
+  persistenceState?: string; localPublicationAllowed?: boolean
 }
 const base = '/api/v1/admin/operations/engineering'
 const time = (epoch: number) => epoch ? new Date(epoch * 1000).toLocaleString('fa-IR') : '—'
@@ -43,13 +45,15 @@ export function EngineeringGraphPanel() {
     </Space>}>
       <Space wrap>
         <Tag color={status.stale ? 'orange' : 'green'}>{status.stale ? 'قدیمی یا ناقص' : 'به‌روز در محدوده پیش‌نویس'}</Tag>
-        <Tag color="gold">انتشار غیرمجاز</Tag>
-        <Tag>{status.persistenceEnabled ? 'ذخیره پیش‌نویس فعال' : 'ذخیره غیرفعال'}</Tag>
+        <Tag color={status.localPublicationAllowed ? 'green' : 'gold'}>{status.localPublicationAllowed ? 'دانش مهندسی محلی تأییدشده' : 'انتشار دانش غیرفعال'}</Tag>
+        <Tag color={status.persistenceState === 'ACTIVE' ? 'green' : 'orange'}>Neo4j: {status.persistenceState ?? (status.persistenceEnabled ? 'CONFIGURED' : 'DISABLED')}</Tag>
       </Space>
       {retry.isError && <Alert showIcon type="warning" message="درخواست پذیرفته نشد؛ وضعیت یا دسترسی را بررسی کنید."/>}
       {retry.isSuccess && <Alert showIcon type="info" message="درخواست پذیرفته شد؛ نتیجه از وضعیت همگام‌سازی مشخص می‌شود."/>}
       <Descriptions column={1} size="small">
         <Descriptions.Item label="راه‌اندازی / زمان‌بند">{status.startup}</Descriptions.Item>
+        <Descriptions.Item label="اعتبارسنجی Manifest">{status.manifestState ?? 'UNKNOWN'} / {status.manifestReason ?? 'UNKNOWN'}</Descriptions.Item>
+        <Descriptions.Item label="Revision فایل Manifest">{status.manifestRevision || '—'}</Descriptions.Item>
         <Descriptions.Item label="آخرین اجرا">{status.sync.state} / {status.sync.reason}</Descriptions.Item>
         <Descriptions.Item label="آخرین موفقیت">{time(status.lastSuccessEpoch)}</Descriptions.Item>
         <Descriptions.Item label="شناسه اجرا"><Typography.Text code>{status.sync.job || '—'}</Typography.Text></Descriptions.Item>

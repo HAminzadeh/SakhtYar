@@ -1,8 +1,8 @@
 openapi: 3.0.3
 info:
   title: SakhtYar engineering draft API
-  version: 1.0.0
-  description: Local/development only. All graph IDs are hashes. All views are incomplete draft evidence.
+  version: 1.1.0
+  description: Local/development only. All graph IDs are hashes. Views remain incomplete; separately signed local engineering approval never permits global publication.
 servers:
   - url: /api/v1/admin/operations/engineering
 security:
@@ -95,7 +95,7 @@ paths:
   /agent/context:
     get:
       operationId: engineeringDeveloperContext
-      description: Requires OPERATIONS_READ and AGENT_USE. No mutation or publication.
+      description: Requires OPERATIONS_READ and AGENT_USE. No mutation or global publication. Signed fresh local snapshot may be approved for local engineering use.
       parameters:
         - {name: scope, in: query, required: true, schema: {type: string, enum: [local]}}
         - {$ref: '#/components/parameters/Snapshot'}
@@ -221,10 +221,11 @@ components:
       type: object
       properties:
         tool: {type: string}
-        knowledgeClass: {type: string, enum: [ENGINEERING_DRAFT]}
+        knowledgeClass: {type: string, enum: [ENGINEERING_DRAFT, ENGINEERING_APPROVED_LOCAL]}
         impact: {$ref: '#/components/schemas/Impact'}
         mutationAllowed: {type: boolean, enum: [false]}
         publicationAllowed: {type: boolean, enum: [false]}
+        localPublicationAllowed: {type: boolean}
     Dashboard:
       type: object
       properties:
@@ -249,6 +250,12 @@ components:
         catalogFacts: {type: integer, nullable: true}
         catalogEdges: {type: integer, nullable: true}
         publicationAllowed: {type: boolean, enum: [false]}
+        localPublicationAllowed: {type: boolean}
+        manifestState: {type: string}
+        manifestReason: {type: string}
+        manifestRevision: {type: string}
+        persistenceState: {type: string}
+        processId: {type: string}
     Fault:
       type: object
       required: [code, schema]
