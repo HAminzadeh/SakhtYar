@@ -1,10 +1,12 @@
 """Single-revision UKG-03 integrated acceptance runner. No publication or database writes."""
 from __future__ import annotations
-import argparse, base64, collections, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, zipfile
+import argparse, base64, collections, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile, zipfile, time
 from pathlib import Path, PurePosixPath
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0,str(Path(__file__).resolve().parent))
 import engineering_graph as base
 import evidence_graph as ev
+import phase01_analysis as auto01
 
 HERE=Path(__file__).resolve().parent
 LIMIT=400_000
@@ -23,18 +25,43 @@ def child_env():
     allowed={'PATH','SYSTEMROOT','SYSTEMDRIVE','WINDIR','COMSPEC','PATHEXT','HOME','USERPROFILE','HOMEDRIVE','HOMEPATH','APPDATA','LOCALAPPDATA','JAVA_HOME','M2_HOME','MAVEN_HOME','TEMP','TMP','TMPDIR','LANG','LC_ALL','OS','PROCESSOR_ARCHITECTURE','NUMBER_OF_PROCESSORS','USERNAME','USER','LOGNAME'}
     return {k:v for k,v in base.safe_parser_env().items() if k.upper() in allowed}
 
+class ChildFailure(RuntimeError):
+    def __init__(self,code,reason):
+        super().__init__('child exit '+str(code));self.code=code;self.reason=reason
+
+def diagnostic_code(raw):
+    text=raw.lower()
+    for patterns,code in [
+        ((b'offline mode',b'has not been downloaded',b'cannot access central'), 'OFFLINE_CACHE_MISS'),
+        ((b'pluginresolutionexception',b'could not resolve dependencies'), 'DEPENDENCY_RESOLUTION'),
+        ((b'unsupported class file',b'release version 21 not supported',b'invalid target release'), 'JDK_MISMATCH'),
+        ((b'compilation error',b'compilation failure'), 'COMPILATION_FAILURE'),
+        ((b'there are test failures',b'assertionfailederror'), 'TEST_FAILURE')]:
+        if any(p in text for p in patterns):return code
+    return 'CHILD_FAILED_UNCLASSIFIED'
+
 def run(cmd,cwd,timeout=600,env=None):
-    # Never echo application diagnostics, connection parameters or source symbols.
+    # Only classified diagnostic codes leave this process; never raw application output.
     with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
-        p=subprocess.run([str(x) for x in cmd],cwd=cwd,env=env if env is not None else child_env(),stdout=out,stderr=err,timeout=timeout,stdin=subprocess.DEVNULL)
-        if p.returncode:raise RuntimeError('child exit '+str(p.returncode))
-        if out.tell()>80_000_000:raise ValueError('child output limit')
-        out.seek(0);return out.read()
+        with subprocess.Popen([str(x) for x in cmd],cwd=cwd,env=env if env is not None else child_env(),stdout=out,stderr=err,stdin=subprocess.DEVNULL) as p:
+            start=time.monotonic()
+            while True:
+                remaining=timeout-(time.monotonic()-start)
+                if remaining<=0:
+                    p.kill();p.wait();raise ChildFailure(124,'CHILD_TIMEOUT')
+                try:p.wait(timeout=min(15,remaining));break
+                except subprocess.TimeoutExpired:print('RUNNING child elapsed='+str(int(time.monotonic()-start))+'s',flush=True)
+            if p.returncode:
+                def tail(f):
+                    size=f.tell();f.seek(max(0,size-1000000));return f.read()
+                raise ChildFailure(p.returncode,diagnostic_code(tail(out)+tail(err)))
+            if out.tell()>80_000_000:raise ValueError('child output limit')
+            out.seek(0);return out.read()
 
 def tool(name):
     p=shutil.which(name+'.cmd') if os.name=='nt' and name in ('mvn','npm') else None
     p=p or shutil.which(name)
-    if not p:raise RuntimeError(name+' unavailable')
+    if not p:raise ChildFailure(127,'TOOL_UNAVAILABLE_'+name.upper())
     return p
 
 def snapshot_tree(repo,revision,dest):
@@ -54,7 +81,11 @@ def snapshot_tree(repo,revision,dest):
 
 def verify_tree(dest,manifest):
     for p,digest in manifest.items():
-        if sha(read(dest/p))!=digest:raise ValueError('pinned source changed during build')
+        if not (dest/p).is_file():raise ValueError('PINNED_SOURCE_MISSING')
+        if sha(read(dest/p))!=digest:raise ValueError('PINNED_SOURCE_CHANGED')
+
+def class_tree_hash(path):
+    return sha(canonical([(f.relative_to(path).as_posix(),sha(read(f,50_000_000))) for f in sorted(path.rglob('*.class'))]))
 
 def modules(snapshot):
     return sorted(p.removesuffix('/pom.xml') for p,f in snapshot['files'].items() if f['category']=='pom' and p!='backend/pom.xml')
@@ -97,7 +128,7 @@ def java_rows(raw,mod,spoon=False):
         if k=='END':
             if end is not None:raise ValueError('duplicate trailer')
             end=[int(x) for x in p[1:]];continue
-        if end is not None or k not in ('D','C','R') or len(p)!=(5 if spoon and k=='D' else 7):raise ValueError('invalid Java adapter row')
+        if end is not None or k not in (('D','C','R') if spoon else ('D','C','R','T','A','F','P','S','G','O','V')) or len(p)!=(5 if spoon and k=='D' else 7):raise ValueError('invalid Java adapter row')
         rel=decode(p[1]);parts=PurePosixPath(rel).parts
         if not parts or PurePosixPath(rel).is_absolute() or '..' in parts or '\\' in rel or not rel.endswith('.java'):raise ValueError('invalid Java source path')
         row={'kind':k,'path':mod+'/src/main/java/'+rel,'first':int(p[2]),'last':int(p[3]),'owner':decode(p[4]),'target':decode(p[5]) if len(p)>5 else '', 'offset':None if spoon else int(p[6]),'status':p[6] if spoon and k!='D' else ''}
@@ -114,7 +145,7 @@ def merge_java(overlay,by_module,spoon=False):
         for r in rows:
             if r['kind']=='D':
                 ident=overlay.anchor(r['path'],r['first'],r['last'],prefix+'_METHOD',r['owner'],r['offset']);methods[r['owner']].append(ident);local[(mod,r['owner'])].append(ident)
-            else:pending.append((mod,r))
+            elif r['kind'] in ('C','R'):pending.append((mod,r))
     stats=collections.Counter(declarations=sum(map(len,methods.values())),callSites=len(pending));call_edges=set()
     for mod,r in pending:
         src=local[(mod,r['owner'])]
@@ -173,17 +204,19 @@ def ts_merge(overlay,data):
     return {**{k:v for k,v in data.items() if k not in ('rows','covered','apiCalls')},'apiRouteCandidates':dict(api_stats)}
 
 def pom_tree(raw,dependency_json):
-    summary=ev.effective_pom_summary(raw); tree=json.loads(dependency_json);count=0
-    def walk(n,depth=0):
-        nonlocal count
+    summary=ev.effective_pom_summary(raw); tree=json.loads(dependency_json);count=0;versions=collections.defaultdict(set);cycle_candidates=0
+    def walk(n,depth=0,ancestors=()):
+        nonlocal count,cycle_candidates
         count+=1
         if count>50000 or depth>100:raise ValueError('dependency tree limit')
         coords=[n.get(k) for k in ('groupId','artifactId','version')]
         if any(not isinstance(v,str) or not v or '${' in v for v in coords):raise ValueError('unresolved tree coordinate')
-        for c in n.get('children',[]):walk(c,depth+1)
+        key=tuple(coords[:2]);versions[key].add(coords[2])
+        if key in ancestors:cycle_candidates+=1
+        for c in n.get('children',[]):walk(c,depth+1,(*ancestors,key))
     walk(tree)
     if summary['unresolvedCoordinates'] or summary['projects']!=1:raise ValueError('effective model incomplete')
-    summary.update({'dependencyNodes':count,'treeSha256':sha(dependency_json),'provenance':'LOCAL_PINNED_MAVEN_RUN'});return summary
+    summary.update({'dependencyNodes':count,'resolvedVersionDivergences':sum(len(v)>1 for v in versions.values()),'coordinateCycleCandidates':cycle_candidates,'treeSha256':sha(dependency_json),'provenance':'LOCAL_PINNED_MAVEN_RUN'});return summary
 
 def merge_maven(overlay,mod,raw,dependency_json):
     summary=pom_tree(raw,dependency_json);path=mod+'/pom.xml';last=overlay.s['files'][path]['lines']
@@ -196,7 +229,7 @@ def merge_maven(overlay,mod,raw,dependency_json):
 
 def merge_coverage(overlay,mod,raw):
     summary=ev.jacoco_summary(raw); root=ev.xml_report(re.sub(rb'<!DOCTYPE report PUBLIC "-//JACOCO//DTD Report 1\.[01]//EN" "report\.dtd">',b'',raw,count=1))
-    matched=0;missed=0;covered=0;unmapped=0;method_links=0
+    matched=0;missed=0;covered=0;unmapped=0;method_links=0;branches_missed=0;branches_covered=0
     methods=collections.defaultdict(list)
     for n in overlay.nodes.values():
         if n['kind']=='JAVAC_METHOD':methods[n['evidence']['path']].append(n)
@@ -207,10 +240,10 @@ def merge_coverage(overlay,mod,raw):
             for row in src.findall('line'):
                 line=int(row.attrib['nr']);mi=int(row.attrib['mi']);ci=int(row.attrib['ci']);mb=int(row.attrib.get('mb',0));cb=int(row.attrib.get('cb',0))
                 if min(mi,ci,mb,cb)<0:raise ValueError('negative coverage count')
-                ident=overlay.anchor(path,line,line,'JACOCO_LINE',f'mi={mi};ci={ci};mb={mb};cb={cb}');matched+=1;missed+=mi;covered+=ci
+                ident=overlay.anchor(path,line,line,'JACOCO_LINE',f'mi={mi};ci={ci};mb={mb};cb={cb}');matched+=1;missed+=mi;covered+=ci;branches_missed+=mb;branches_covered+=cb
                 owners=[n for n in methods[path] if n['evidence']['firstLine']<=line<=n['evidence']['lastLine']]
                 if len(owners)==1:overlay.edge(ident,owners[0]['id'],'JACOCO_METHOD_LINE','TEST_COVERAGE_LINE_MATCH');method_links+=1
-    return {**summary,'mappedLines':matched,'methodLineLinks':method_links,'unmappedSourceFiles':unmapped,'coveredInstructions':covered,'missedInstructions':missed,'provenance':'LOCAL_PINNED_TEST_RUN'}
+    return {**summary,'mappedLines':matched,'methodLineLinks':method_links,'unmappedSourceFiles':unmapped,'coveredInstructions':covered,'missedInstructions':missed,'missedBranches':branches_missed,'coveredBranches':branches_covered,'provenance':'LOCAL_PINNED_TEST_RUN'}
 
 # Catalogue only. No user-data rows, DDL, migrations or database writes.
 PG_SQL="""BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY;
@@ -275,7 +308,7 @@ class Runner:
         except Exception as exc:
             if saved is not None:self.overlay.nodes,self.overlay.edges=saved
             # Exception text may include paths or secret values. Only report type and known sanitized child result.
-            self.stages[name]={'status':'BLOCKED','errorType':type(exc).__name__,'step':self.step,'exitCode':int(str(exc).split()[-1]) if isinstance(exc,RuntimeError) and re.fullmatch(r'child exit [0-9]+',str(exc)) else None};print('BLOCKED '+name+' ('+type(exc).__name__+')',flush=True);return None
+            self.stages[name]={'status':'BLOCKED','errorType':type(exc).__name__,'step':self.step,'reasonCode':exc.reason if isinstance(exc,ChildFailure) else (str(exc) if re.fullmatch(r'[A-Z_]{4,80}',str(exc)) else 'INVARIANT_OR_UNCLASSIFIED'),'exitCode':int(str(exc).split()[-1]) if isinstance(exc,RuntimeError) and re.fullmatch(r'child exit [0-9]+',str(exc)) else None};print('BLOCKED '+name+' '+str(self.step)+' '+self.stages[name]['reasonCode'],flush=True);return None
     def blocked(self,name,why):self.stages[name]={'status':'NOT_RUN','reason':why}
     def maven(self,pom,*goals):
         cmd=[tool('mvn'),'-B','-ntp','-s',self.work/'config/ukg01/maven-central.xml','-gs',self.work/'config/ukg01/maven-central.xml','-Dmaven.repo.local='+str(self.a.maven_repo),'-f',pom]
@@ -293,6 +326,11 @@ class Runner:
             effective=folder/'effective.xml';tree=folder/'tree.json';cp=folder/'cp.txt'
             self.step=mod+':effective-model-and-classpath';self.maven(pom,HELP+'effective-pom','-Doutput='+str(effective),DEP+'tree','-DoutputType=json','-DoutputFile='+str(tree),DEP+'build-classpath','-DincludeScope=compile','-Dmdep.outputFile='+str(cp))
             maven[mod]=merge_maven(overlay,mod,read(effective),read(tree))
+            self.step=mod+':active-profiles';profile=folder/'profiles.txt'
+            self.maven(pom,HELP+'active-profiles','-Doutput='+str(profile))
+            if not profile.is_file():raise ValueError('MAVEN_PROFILE_REPORT_MISSING')
+            maven[mod]['activeProfileReportHash']=sha(read(profile))
+            maven[mod]['generatedJavaCount']=sum(1 for _ in (w/mod/'target/generated-sources').rglob('*.java'))
             entries=read(cp).decode().strip().split(os.pathsep) if cp.exists() and read(cp).strip() else []
             entries=[Path(p) for p in entries]
             if (w/mod/'target/classes').is_dir():entries.append(w/mod/'target/classes')
@@ -312,7 +350,7 @@ class Runner:
         self.step='integrate-java'
         spoon_stats=merge_java(overlay,spoon_rows,True);javac_stats=merge_java(overlay,javac_rows)
         if not spoon_stats['declarations'] or not javac_stats['declarations'] or not mods or len(classpaths)!=len(mods):raise ValueError('incomplete semantic declarations or module inventory')
-        return {'modules':len(mods),'classpathHashes':classpaths,'effectiveMaven':maven,'spoon':spoon_stats,'javac':javac_stats}
+        return {'modules':len(mods),'classpathHashes':classpaths,'effectiveMaven':maven,'spoon':spoon_stats,'javac':javac_stats,'attributedExtensions':auto01.enrich(overlay,javac_rows)}
     def typescript(self,overlay):
         cmd=[tool('npm'),'ci','--ignore-scripts','--no-audit','--no-fund']
         if not self.a.allow_downloads:cmd+=['--offline']
@@ -323,7 +361,7 @@ class Runner:
         self.step='typescript-typecheck'
         return ts_merge(overlay,json.loads(run([tool('node'),'--max-old-space-size=2048',HERE/'typescript-semantic.cjs',self.work],self.work,600)))
     def coverage(self,mods,overlay):
-        self.step='jacoco-reactor-test';self.maven(self.work/'backend/pom.xml',JACOCO+'prepare-agent','test',JACOCO+'report')
+        self.step='jacoco-reactor-test';class_before={m:class_tree_hash(self.work/m/'target/classes') for m in mods};self.maven(self.work/'backend/pom.xml',JACOCO+'prepare-agent','test',JACOCO+'report')
         rows={};tests=0;skips=0
         for mod in mods:
             reports=self.work/mod/'target/surefire-reports'; count=0
@@ -333,20 +371,24 @@ class Runner:
                 count+=n-skipped;tests+=n-skipped;skips+=skipped
             report=self.work/mod/'target/site/jacoco/jacoco.xml'
             if (self.work/mod/'src/test/java').is_dir() and (count==0 or not report.is_file()):raise ValueError('missing module test or coverage evidence')
-            if report.is_file():rows[mod]=merge_coverage(overlay,mod,read(report))
+            if report.is_file():
+                actual=class_tree_hash(self.work/mod/'target/classes')
+                if actual!=class_before[mod]:raise ValueError('COVERAGE_CLASS_BYTES_CHANGED')
+                rows[mod]={**merge_coverage(overlay,mod,read(report)),'classTreeHash':actual,'reportSha256':sha(read(report))}
         if not tests or not rows or not sum(x['coveredInstructions'] for x in rows.values()):raise ValueError('no executed test coverage')
         return {'executedTests':tests,'skippedTests':skips,'modules':rows}
 
 def make_report(stages,overlay,commit,manifest):
     required=('baseline','candidateLinks','pinnedWorkspace','javaMaven','typescript','jacoco','postgres','integrity')
-    blockers=[k for k in required if stages.get(k,{}).get('status')!='PASS']
+    blockers=[k for k in (*required,*(['sourceExtensions'] if 'sourceExtensions' in stages else [])) if stages.get(k,{}).get('status')!='PASS']
     # Static and partial catalog evidence cannot authorize publication. Explicit review remains mandatory.
-    return {'schema':'ukg03-finalization-report/1','toolHashes':{p.name:sha(read(p)) for p in (HERE/'complete.py',HERE/'JavaAttribution.java',HERE/'typescript-semantic.cjs',HERE.parent/'semantic-tool/src/main/java/ukg03/SemanticEvidence.java')},'commit':commit,'sourceManifestHash':sha(canonical(manifest)),'stages':stages,'graph':overlay.summary() if overlay else None,'technicalGate':'PARTIAL_NO_GO' if blockers else 'EVIDENCE_COLLECTED_REVIEW_REQUIRED','blockers':blockers,'gate':'PARTIAL_NO_GO','publicationAllowed':False,'remainingAcceptance':['runtime dispatch/DI/security mapping and graph precision','migration equivalence, historical DDL and JPA review','coverage adequacy and test-to-code limitations','human expert approval and authorized publishing implementation']}
+    return {'schema':'ukg03-finalization-report/1','toolHashes':{p.name:sha(read(p)) for p in (HERE/'complete.py',HERE/'phase01_analysis.py',HERE/'JavaAttribution.java',HERE/'typescript-semantic.cjs',HERE.parent/'semantic-tool/src/main/java/ukg03/SemanticEvidence.java')},'commit':commit,'sourceManifestHash':sha(canonical(manifest)),'stages':stages,'graph':overlay.summary() if overlay else None,'technicalGate':'PARTIAL_NO_GO' if blockers else 'EVIDENCE_COLLECTED_REVIEW_REQUIRED','blockers':blockers,'gate':'PARTIAL_NO_GO','publicationAllowed':False,'remainingAcceptance':['runtime dispatch/DI/security mapping and graph precision','migration equivalence, historical DDL and JPA review','coverage adequacy and test-to-code limitations','human expert approval and authorized publishing implementation']}
 
 def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,required=True);p.add_argument('--commit',required=True);p.add_argument('--work-parent',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--maven-repo',type=Path);p.add_argument('--execute-build',action='store_true');p.add_argument('--run-tests',action='store_true');p.add_argument('--allow-downloads',action='store_true');p.add_argument('--confirm-isolated-dev',action='store_true');p.add_argument('--confirm-dev-database',action='store_true');p.add_argument('--db-name');p.add_argument('--db-user');p.add_argument('--db-port',type=int);p.add_argument('--db-schema',default='public');a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--repo',type=Path,required=True);p.add_argument('--commit',required=True);p.add_argument('--work-parent',type=Path,required=True);p.add_argument('--report',type=Path,required=True);p.add_argument('--maven-repo',type=Path);p.add_argument('--execute-build',action='store_true');p.add_argument('--run-tests',action='store_true');p.add_argument('--allow-downloads',action='store_true');p.add_argument('--confirm-isolated-dev',action='store_true');p.add_argument('--confirm-dev-database',action='store_true');p.add_argument('--db-name');p.add_argument('--db-user');p.add_argument('--db-port',type=int);p.add_argument('--db-schema',default='public');p.add_argument('--engineering-manifest',type=Path);a=p.parse_args()
     root=a.repo.resolve();parent=a.work_parent.resolve();report=a.report.absolute()
     if parent.is_relative_to(root) or not parent.is_dir() or report.exists() or report.resolve().is_relative_to(root) or not report.parent.is_dir():p.error('new report and private work parent outside repo required')
+    if a.engineering_manifest and (a.engineering_manifest.exists() or a.engineering_manifest.resolve().is_relative_to(root) or not a.engineering_manifest.parent.is_dir() or a.engineering_manifest.resolve()==report.resolve()):p.error('new private manifest path required')
     if a.execute_build and (not a.confirm_isolated_dev or not a.maven_repo or not a.maven_repo.is_dir()):p.error('build requires isolated dev confirmation and dedicated existing Maven cache')
     if a.run_tests and not a.execute_build:p.error('test requires build')
     if a.maven_repo:
@@ -363,24 +405,33 @@ def main():
             overlay=Overlay(snap);r.overlay=overlay;r.stages['baseline']['evidence']={'files':len(snap['files']),'facts':len(snap['facts']),'edges':len(snap['edges']),'issues':len(snap['issues']),'hash':snap['contentHash'],'typescriptSyntax':'NOT_RUN; separate typecheck stage'}
             # Integrate existing structural candidates, keeping confidence explicit.
             r.stage('candidateLinks',lambda:merge_candidates(overlay,root,a.commit))
+            r.stage('sourceExtensions',lambda:{'python':auto01.python_imports(overlay,lambda path:base.git(root,'show',a.commit+':'+path).decode('utf-8-sig')),'migration':auto01.migration_summary(overlay)})
             manifest=r.stage('pinnedWorkspace',lambda:snapshot_tree(root,a.commit,work)) or {}
             if manifest:r.stages['pinnedWorkspace']['evidence']={'files':len(manifest),'hash':sha(canonical(manifest))}
             mods=modules(snap)
             if manifest and a.execute_build:
                 java_ok=r.stage('javaMaven',lambda:r.build(mods,overlay));r.stage('typescript',lambda:r.typescript(overlay))
                 if a.run_tests and java_ok:r.stage('jacoco',lambda:r.coverage(mods,overlay))
-                else:r.blocked('jacoco','explicit isolated test authorization required')
+                else:r.blocked('jacoco','javaMaven blocked' if not java_ok else 'explicit isolated test authorization required')
             else:
                 for name in ('javaMaven','typescript','jacoco'):r.blocked(name,'build not authorized or snapshot unavailable')
             if a.confirm_dev_database:r.stage('postgres',lambda:postgres(a,overlay,work))
             else:r.blocked('postgres','explicit local DEV read-only database parameters required')
             def integrity():
-                if not manifest:raise ValueError('no manifest')
+                r.step='pinned-source-hashes'
+                if not manifest:raise ValueError('NO_SOURCE_MANIFEST')
                 verify_tree(work,manifest)
-                if state()!=before:raise ValueError('Git state changed')
+                r.step='git-state'
+                if state()!=before:raise ValueError('GIT_STATE_CHANGED')
+                r.step='graph-id-and-edge-integrity'
+                auto01.validate(overlay)
                 return {'sourceUnchanged':True,'gitStateUnchanged':True}
             r.stage('integrity',integrity)
         result=make_report(r.stages,overlay,a.commit,manifest)
+        if a.engineering_manifest and overlay and r.stages.get('integrity',{}).get('status')=='PASS':
+            draft=auto01.draft_manifest(overlay,r.stages,result['sourceManifestHash'])
+            with a.engineering_manifest.open('x',encoding='utf-8') as out:json.dump(draft,out,sort_keys=True,separators=(',',':'))
+            result['engineeringManifestHash']=draft['contentHash']
         with report.open('x',encoding='utf-8') as out:json.dump(result,out,indent=2,sort_keys=True)
         print(json.dumps({'gate':result['gate'],'technicalGate':result['technicalGate'],'publicationAllowed':False,'blockers':result['blockers'],'reportSha256':sha(read(report))},sort_keys=True))
         return 2 if result['blockers'] else 0
